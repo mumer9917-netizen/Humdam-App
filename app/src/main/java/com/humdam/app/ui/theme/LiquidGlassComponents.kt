@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -712,24 +713,32 @@ fun LiquidGlassBentoTile(
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2
         )
+        Spacer(Modifier.weight(1f, fill = true))
         Spacer(Modifier.height(8.dp))
-        if (progress != null) {
-            LinearProgressIndicator(
-                progress = { progress.coerceIn(0f, 1f) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(7.dp)
-                    .clip(RoundedCornerShape(50)),
-                color = if (darkTheme) HumdamColors.SageMint else accentPrimary,
-                trackColor = if (darkTheme) Color.White.copy(alpha = 0.14f) else HumdamColors.DeepPlum.copy(alpha = 0.12f)
-            )
-        } else if (!subtitle.isNullOrBlank()) {
-            UrduSafeText(
-                text = subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 16.dp),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            if (progress != null) {
+                LinearProgressIndicator(
+                    progress = { progress.coerceIn(0f, 1f) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(7.dp)
+                        .clip(RoundedCornerShape(50)),
+                    color = if (darkTheme) HumdamColors.SageMint else accentPrimary,
+                    trackColor = if (darkTheme) Color.White.copy(alpha = 0.14f) else HumdamColors.DeepPlum.copy(alpha = 0.12f)
+                )
+            } else if (!subtitle.isNullOrBlank()) {
+                UrduSafeText(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2
+                )
+            }
         }
     }
 }
@@ -817,7 +826,7 @@ fun LiquidGlassButton(
                 shape
             )
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(
@@ -831,12 +840,12 @@ fun LiquidGlassButton(
                     tint = Color.White.copy(alpha = if (enabled) 1f else 0.72f),
                     modifier = Modifier.size(18.dp)
                 )
-                Spacer(Modifier.width(HumdamSpacing.sm))
+                Spacer(Modifier.width(6.dp))
             }
             UrduSafeText(
                 text = text,
                 color = Color.White.copy(alpha = if (enabled) 1f else 0.78f),
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.5.sp, lineHeight = 18.sp),
                 textAlign = TextAlign.Center,
                 maxLines = 2
             )
@@ -867,7 +876,7 @@ fun LiquidGlassOutlinedButton(
         enabled = enabled,
         shape = RoundedCornerShape(HumdamRadius.md),
         modifier = modifier.heightIn(min = HumdamTouchTarget.minHeight),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         border = BorderStroke(
             width = if (highContrast) 1.5.dp else 1.dp,
             color = effectiveBorder
@@ -890,12 +899,12 @@ fun LiquidGlassOutlinedButton(
                 tint = if (enabled) contentColor else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                 modifier = Modifier.size(18.dp)
             )
-            Spacer(Modifier.width(HumdamSpacing.sm))
+            Spacer(Modifier.width(6.dp))
         }
         UrduSafeText(
             text = text,
             color = if (enabled) contentColor else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.5.sp, lineHeight = 18.sp),
             textAlign = TextAlign.Center,
             maxLines = 2
         )
@@ -910,7 +919,11 @@ fun LiquidGlassChip(
     darkTheme: Boolean,
     accentPalette: AccentPalette,
     modifier: Modifier = Modifier,
-    showCheck: Boolean = false
+    showCheck: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
+    maxLines: Int = 2,
+    softWrap: Boolean = true
 ) {
     val highContrast = LocalHumdamHighContrast.current
     val accentFill = accentFillColor(accentPalette)
@@ -937,26 +950,31 @@ fun LiquidGlassChip(
         color = bgColor,
         border = BorderStroke(if (highContrast) 1.4.dp else 1.dp, borderColor)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+        Box(
+            modifier = Modifier.padding(contentPadding),
+            contentAlignment = Alignment.Center
         ) {
-            if (selected && showCheck) {
-                Icon(
-                    imageVector = Icons.Rounded.Check,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(16.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+            ) {
+                if (selected && showCheck) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                UrduSafeText(
+                    text = label,
+                    color = txtColor,
+                    style = textStyle,
+                    textAlign = TextAlign.Center,
+                    maxLines = maxLines,
+                    softWrap = softWrap
                 )
             }
-            UrduSafeText(
-                text = label,
-                color = txtColor,
-                style = MaterialTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
-                maxLines = 2
-            )
         }
     }
 }
@@ -982,7 +1000,7 @@ fun LiquidGlassTextField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { UrduSafeText(label, maxLines = 1) },
+        label = { UrduSafeText(label, maxLines = if (singleLine) 1 else 2) },
         singleLine = singleLine,
         minLines = minLines,
         isError = isError,
@@ -1390,9 +1408,19 @@ fun <T> FloatingGlassNavBar(
         }
     )
 
+    val bottomFadeBg = if (darkTheme) HumdamColors.DarkBg else HumdamColors.LightBg
+    val bottomFadeBrush = Brush.verticalGradient(
+        colors = listOf(
+            bottomFadeBg.copy(alpha = 0f),
+            bottomFadeBg.copy(alpha = 0.86f),
+            bottomFadeBg.copy(alpha = 0.98f)
+        )
+    )
+
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .background(bottomFadeBrush)
             .navigationBarsPadding()
             .padding(horizontal = HumdamSpacing.md, vertical = HumdamSpacing.sm)
     ) {
@@ -1661,15 +1689,15 @@ fun LiquidGlassFab(
 
     FloatingActionButton(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         containerColor = Color.Transparent,
         contentColor = Color.White,
         elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 10.dp),
         modifier = modifier
-            .size(56.dp)
-            .shadow(12.dp, RoundedCornerShape(18.dp))
-            .background(fabBrush, RoundedCornerShape(18.dp))
-            .border(BorderStroke(1.5.dp, fabBorder), RoundedCornerShape(18.dp))
+            .size(52.dp)
+            .shadow(12.dp, RoundedCornerShape(16.dp))
+            .background(fabBrush, RoundedCornerShape(16.dp))
+            .border(BorderStroke(1.5.dp, fabBorder), RoundedCornerShape(16.dp))
     ) {
         Box(contentAlignment = Alignment.Center) {
             icon()

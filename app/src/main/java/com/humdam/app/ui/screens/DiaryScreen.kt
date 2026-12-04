@@ -23,13 +23,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -377,10 +378,12 @@ fun DiaryScreen(
     val currentPrompt = JOURNAL_PROMPTS[promptIdx % JOURNAL_PROMPTS.size]
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .navigationBarsPadding()
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = HumdamSpacing.lg,
+            end = HumdamSpacing.lg,
+            top = HumdamSpacing.md
+        ),
         verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
     ) {
         item {
@@ -503,7 +506,7 @@ fun DiaryScreen(
                     LiquidGlassTextField(
                         value = content,
                         onValueChange = { content = it },
-                        label = if (isUrdu) "بغیر کسی جھجک کے اپنے دل کی بات لکھیں..." else "Write freely like talking to a trusted friend...",
+                        label = if (isUrdu) "اپنے دل کی بات بے جھجک لکھیں..." else "Share what's on your heart...",
                         darkTheme = darkTheme,
                         accentPalette = accentPalette,
                         singleLine = false,
@@ -643,7 +646,9 @@ fun DiaryScreen(
 
                     Spacer(Modifier.height(HumdamSpacing.md))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
                         horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -674,7 +679,9 @@ fun DiaryScreen(
                                 },
                                 darkTheme = darkTheme,
                                 icon = if (isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                         } else {
                             LiquidGlassOutlinedButton(
@@ -684,7 +691,9 @@ fun DiaryScreen(
                                     else resetComposerClean()
                                 },
                                 darkTheme = darkTheme,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                         }
 
@@ -751,7 +760,9 @@ fun DiaryScreen(
                                     recordedPath != null ||
                                     !(editingEntry?.voiceFilePath.isNullOrBlank())
                                 ),
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1.25f)
+                                .fillMaxHeight()
                         )
                     }
                 }

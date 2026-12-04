@@ -289,9 +289,8 @@ fun LegalAndFeaturesScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding()
             .verticalScroll(scroll)
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md),
+            .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
         verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
     ) {
         // Header Row with 48dp Back & Listen

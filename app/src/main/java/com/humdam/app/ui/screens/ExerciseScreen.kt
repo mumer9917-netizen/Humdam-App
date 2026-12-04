@@ -5,14 +5,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -142,10 +143,12 @@ fun ExerciseScreen(
     }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .navigationBarsPadding()
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = HumdamSpacing.lg,
+            end = HumdamSpacing.lg,
+            top = HumdamSpacing.md
+        ),
         verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
     ) {
         item {
@@ -357,7 +360,9 @@ fun ExerciseScreen(
 
                     Spacer(Modifier.height(HumdamSpacing.md))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
                         horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
                     ) {
                         val primaryLabel = when {
@@ -379,7 +384,9 @@ fun ExerciseScreen(
                             },
                             accentPalette = prefs.accentPalette,
                             icon = if (isRunning) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
 
                         LiquidGlassOutlinedButton(
@@ -398,13 +405,17 @@ fun ExerciseScreen(
                             enabled = isRunning || remainingSeconds < current.duration_seconds,
                             icon = Icons.Rounded.Stop,
                             contentColor = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                     }
 
                     Spacer(Modifier.height(HumdamSpacing.sm))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
                         horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
                     ) {
                         LiquidGlassOutlinedButton(
@@ -416,7 +427,9 @@ fun ExerciseScreen(
                             },
                             darkTheme = darkTheme,
                             icon = Icons.Rounded.Refresh,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
 
                         LiquidGlassOutlinedButton(
@@ -428,7 +441,9 @@ fun ExerciseScreen(
                             },
                             darkTheme = darkTheme,
                             icon = Icons.Rounded.Close,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                     }
                 }

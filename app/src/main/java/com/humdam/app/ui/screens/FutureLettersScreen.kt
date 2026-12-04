@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -150,10 +149,12 @@ fun FutureLettersScreen(
     }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .navigationBarsPadding()
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = HumdamSpacing.lg,
+            end = HumdamSpacing.lg,
+            top = HumdamSpacing.md
+        ),
         verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
     ) {
         item {

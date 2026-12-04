@@ -8,14 +8,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -78,6 +79,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.humdam.app.data.ConversationHistoryEntity
 import com.humdam.app.data.ConversationStyle
 import com.humdam.app.data.DailyHabitEntity
@@ -345,8 +347,7 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .navigationBarsPadding()
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md)
+            .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md)
             .then(
                 if (flashHighlight) {
                     val flashBorder = if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
@@ -512,7 +513,9 @@ fun HomeScreen(
                     )
                     Spacer(Modifier.height(HumdamSpacing.sm))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
                         horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
                     ) {
                         LiquidGlassOutlinedButton(
@@ -524,7 +527,9 @@ fun HomeScreen(
                                 onRecordCheckIn(activeCheckInPeriod, chosen, "")
                             },
                             darkTheme = darkTheme,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                         LiquidGlassButton(
                             text = if (isUrdu) "ہمدم کو بتائیں" else "Send Reply",
@@ -537,7 +542,9 @@ fun HomeScreen(
                             },
                             accentPalette = prefs.accentPalette,
                             icon = Icons.Rounded.Send,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                     }
                 }
@@ -648,24 +655,32 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     val tabItems = listOf(
-                        ProgressTab.WATER to (if (isUrdu) "پانی" else "Water"),
-                        ProgressTab.MEALS to (if (isUrdu) "کھانا" else "Meals"),
-                        ProgressTab.EXERCISE to (if (isUrdu) "ورزش" else "Exercise"),
-                        ProgressTab.DIARY to (if (isUrdu) "ڈائری" else "Diary")
+                        Triple(ProgressTab.WATER, if (isUrdu) "پانی" else "Water", if (isUrdu) 1f else 0.90f),
+                        Triple(ProgressTab.MEALS, if (isUrdu) "کھانا" else "Meals", if (isUrdu) 1f else 0.90f),
+                        Triple(ProgressTab.EXERCISE, if (isUrdu) "ورزش" else "Exercise", if (isUrdu) 1f else 1.28f),
+                        Triple(ProgressTab.DIARY, if (isUrdu) "ڈائری" else "Diary", if (isUrdu) 1f else 0.92f)
                     )
-                    tabItems.forEach { (tab, label) ->
+                    tabItems.forEach { (tab, label, colWeight) ->
                         LiquidGlassChip(
                             label = label,
                             selected = activeProgressTab == tab,
                             onClick = { activeProgressTab = tab },
                             darkTheme = darkTheme,
                             accentPalette = prefs.accentPalette,
-                            modifier = Modifier.weight(1f),
-                            showCheck = false
+                            modifier = Modifier
+                                .weight(colWeight)
+                                .fillMaxHeight(),
+                            showCheck = false,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+                            textStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -674,7 +689,9 @@ fun HomeScreen(
             Spacer(Modifier.height(HumdamSpacing.md))
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
                 horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
             ) {
                 LiquidGlassBentoTile(
@@ -686,7 +703,9 @@ fun HomeScreen(
                     accentPalette = prefs.accentPalette,
                     onClick = { activeProgressTab = ProgressTab.WATER },
                     progress = waterRatio,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 )
                 LiquidGlassBentoTile(
                     title = if (isUrdu) "کھانے کی ترتیب" else "Meals Check-in",
@@ -697,14 +716,18 @@ fun HomeScreen(
                     accentPalette = prefs.accentPalette,
                     onClick = { activeProgressTab = ProgressTab.MEALS },
                     progress = mealsRatio,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 )
             }
 
             Spacer(Modifier.height(HumdamSpacing.sm))
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
                 horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
             ) {
                 LiquidGlassBentoTile(
@@ -716,7 +739,9 @@ fun HomeScreen(
                     accentPalette = prefs.accentPalette,
                     onClick = { activeProgressTab = ProgressTab.EXERCISE },
                     progress = exerciseRatio,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 )
                 LiquidGlassBentoTile(
                     title = if (isUrdu) "ذاتی ڈائری" else "Daily Reflection",
@@ -729,7 +754,9 @@ fun HomeScreen(
                     darkTheme = darkTheme,
                     accentPalette = prefs.accentPalette,
                     onClick = { activeProgressTab = ProgressTab.DIARY },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 )
             }
 
@@ -754,7 +781,9 @@ fun HomeScreen(
                         )
                         Spacer(Modifier.height(HumdamSpacing.md))
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Max),
                             horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
                         ) {
                             LiquidGlassOutlinedButton(
@@ -769,7 +798,9 @@ fun HomeScreen(
                                 darkTheme = darkTheme,
                                 icon = Icons.Rounded.Remove,
                                 enabled = todayHabit.waterGlasses > 0,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                             LiquidGlassButton(
                                 text = if (isUrdu) "+1 گلاس" else "+1 Glass",
@@ -780,7 +811,9 @@ fun HomeScreen(
                                 },
                                 accentPalette = prefs.accentPalette,
                                 icon = Icons.Rounded.Add,
-                                modifier = Modifier.weight(1.4f)
+                                modifier = Modifier
+                                    .weight(1.4f)
+                                    .fillMaxHeight()
                             )
                         }
                     }
@@ -819,10 +852,9 @@ fun HomeScreen(
                     }
 
                     ProgressTab.EXERCISE -> {
-                        Row(
+                        Column(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
                         ) {
                             UrduSafeText(
                                 text = if (isUrdu) {
@@ -830,13 +862,14 @@ fun HomeScreen(
                                 } else {
                                     "Completed ${completedExerciseIdsToday.size} adaptive routines today."
                                 },
-                                modifier = Modifier.weight(1f)
+                                style = MaterialTheme.typography.bodyMedium
                             )
-                            Spacer(Modifier.width(HumdamSpacing.sm))
                             LiquidGlassButton(
-                                text = if (isUrdu) "تمام مشقیں" else "Open Exercises",
+                                text = if (isUrdu) "تمام مشقیں دیکھیں" else "Open Exercises",
                                 onClick = { onStartRecommendedExercise(null) },
-                                accentPalette = prefs.accentPalette
+                                accentPalette = prefs.accentPalette,
+                                icon = Icons.Rounded.AccessibilityNew,
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }

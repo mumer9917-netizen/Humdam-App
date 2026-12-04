@@ -11,9 +11,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -390,7 +392,9 @@ fun OnboardingScreens(
                         Spacer(Modifier.height(HumdamSpacing.lg))
 
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Max),
                             horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
                         ) {
                             LiquidGlassOutlinedButton(
@@ -398,7 +402,9 @@ fun OnboardingScreens(
                                 onClick = { step = 1 },
                                 darkTheme = darkTheme,
                                 icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                             LiquidGlassButton(
                                 text = if (isUrdu) "آگے بڑھیں" else "Continue",
@@ -406,7 +412,9 @@ fun OnboardingScreens(
                                 accentPalette = initialPrefs.accentPalette,
                                 icon = Icons.AutoMirrored.Rounded.ArrowForward,
                                 enabled = agreed,
-                                modifier = Modifier.weight(1.35f)
+                                modifier = Modifier
+                                    .weight(1.35f)
+                                    .fillMaxHeight()
                             )
                         }
                     }
@@ -585,7 +593,9 @@ fun OnboardingScreens(
                         Spacer(Modifier.height(HumdamSpacing.lg))
 
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Max),
                             horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
                         ) {
                             LiquidGlassOutlinedButton(
@@ -593,7 +603,9 @@ fun OnboardingScreens(
                                 onClick = { step = 2 },
                                 darkTheme = darkTheme,
                                 icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(0.90f)
+                                    .fillMaxHeight()
                             )
                             LiquidGlassButton(
                                 text = if (isUrdu) "میرا ڈیش بورڈ کھولیں" else "Open My Dashboard",
@@ -610,7 +622,9 @@ fun OnboardingScreens(
                                 },
                                 accentPalette = initialPrefs.accentPalette,
                                 icon = Icons.Rounded.AutoAwesome,
-                                modifier = Modifier.weight(1.5f)
+                                modifier = Modifier
+                                    .weight(1.75f)
+                                    .fillMaxHeight()
                             )
                         }
                     }

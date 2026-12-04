@@ -153,9 +153,8 @@ fun MoodTrackerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.md),
+            .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
         verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
     ) {
         // Header with Back Action
