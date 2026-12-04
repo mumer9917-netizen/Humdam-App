@@ -31,8 +31,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Pre-installed Android SDK (API 35)
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMGR="$(command -v sdkmanager || ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | tail -n 1)"
+          echo "Using sdkmanager: $SDKMGR"
+          set +o pipefail
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-35" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then
+            "$SDKMGR" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          fi
+          ls -la "$SDK_ROOT/platforms" "$SDK_ROOT/build-tools"
 
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -47,6 +59,13 @@ jobs:
 
       - name: Build Debug APK
         run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Stage Debug APK Output
+        run: |
+          mkdir -p dist-apk
+          DEBUG_APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          cp "$DEBUG_APK" dist-apk/Humdam-v4.2.0-Debug.apk
+          ls -lh dist-apk/
 
       - name: Decode Optional Release Signing Keystore
         id: signing
@@ -75,11 +94,8 @@ jobs:
           HUMDAM_KEY_PASSWORD: ${{ secrets.HUMDAM_KEY_PASSWORD }}
         run: gradle :app:bundleRelease --no-daemon --stacktrace
 
-      - name: Stage Clean Named APK Outputs
+      - name: Stage Optional Signed Release APK Output
         run: |
-          mkdir -p dist-apk
-          DEBUG_APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
-          cp "$DEBUG_APK" dist-apk/Humdam-v4.2.0-Debug.apk
           if [ "${{ steps.signing.outputs.signed }}" = "true" ] && [ -f app/build/outputs/apk/release/app-release.apk ]; then
             cp app/build/outputs/apk/release/app-release.apk dist-apk/Humdam.apk
           fi
@@ -87,7 +103,7 @@ jobs:
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() && hashFiles('dist-apk/Humdam-v4.2.0-Debug.apk') != '' }}
         with:
           name: humdam-v4.2.0-debug-apk
           path: dist-apk/Humdam-v4.2.0-Debug.apk
