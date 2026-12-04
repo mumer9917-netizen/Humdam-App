@@ -340,7 +340,8 @@ fun UrduSafeText(
     color: Color = Color.Unspecified,
     fontWeight: FontWeight? = null,
     textAlign: TextAlign? = null,
-    maxLines: Int = Int.MAX_VALUE
+    maxLines: Int = Int.MAX_VALUE,
+    softWrap: Boolean = true
 ) {
     val containsUrdu = text.any { it in '\u0600'..'\u06FF' }
     val resolvedStyle = if (containsUrdu) {
@@ -373,6 +374,7 @@ fun UrduSafeText(
         fontWeight = fontWeight,
         textAlign = textAlign,
         maxLines = maxLines,
+        softWrap = softWrap,
         overflow = TextOverflow.Ellipsis
     )
 }
@@ -1229,7 +1231,7 @@ fun LiquidGlassEmptyState(
     icon: ImageVector,
     title: String,
     message: String,
-    accentColor: Color,
+    accentColor: Color = MaterialTheme.colorScheme.primary,
     modifier: Modifier = Modifier
 ) {
     LiquidGlassCard(darkTheme = darkTheme, modifier = modifier.fillMaxWidth()) {
