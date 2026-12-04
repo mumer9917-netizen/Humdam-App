@@ -321,7 +321,15 @@ class HumdamNotificationWorker(
                 )
                 .build()
 
-            NotificationManagerCompat.from(context).notify(notifId, notification)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            ) {
+                try {
+                    NotificationManagerCompat.from(context).notify(notifId, notification)
+                } catch (_: SecurityException) {
+                    // Notification permission revoked concurrently by user
+                }
+            }
         }
 
         fun showGentleNotification(
@@ -416,7 +424,15 @@ class HumdamNotificationWorker(
                 .setAutoCancel(true)
                 .build()
 
-            NotificationManagerCompat.from(context).notify(notifId, notification)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            ) {
+                try {
+                    NotificationManagerCompat.from(context).notify(notifId, notification)
+                } catch (_: SecurityException) {
+                    // Notification permission revoked concurrently by user
+                }
+            }
         }
 
         fun scheduleCapsuleUnlock(
