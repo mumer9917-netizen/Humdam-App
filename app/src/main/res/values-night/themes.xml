@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Humdam" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/humdam_amoled_black</item>
+        <item name="android:colorBackground">@color/humdam_amoled_black</item>
+        <item name="colorPrimary">@color/humdam_primary</item>
+        <item name="colorAccent">@color/humdam_secondary</item>
+    </style>
+</resources>

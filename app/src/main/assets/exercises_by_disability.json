@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "disability_type": "wheelchair",
+    "disability_title_ur": "وہیل چیئر صارفین",
+    "disability_title_en": "Wheelchair Users",
+    "time_of_day": "morning",
+    "title_ur": "گردن اور کندھوں کا ہلکا تناؤ کم کرنا",
+    "title_en": "Seated Neck & Shoulder Release",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "وہیل چیئر پر کمر سیدھی کر کے آرام سے بیٹھیں۔",
+      "گہرا سانس لیتے ہوئے کندھوں کو آہستہ سے اوپر اٹھائیں اور 3 سیکنڈ روکیں۔",
+      "سانس چھوڑتے ہوئے کندھوں کو ڈھیلا چھوڑ دیں۔ 5 بار دہرائیں۔"
+    ],
+    "steps_en": [
+      "Sit comfortably upright in your wheelchair.",
+      "Inhale deeply and gently raise your shoulders for 3 seconds.",
+      "Exhale slowly and drop your shoulders to release tension. Repeat 5 times."
+    ],
+    "accessibility_cue_ur": "صوتی گائیڈ اور ہلکی وائبریشن کے ساتھ",
+    "accessibility_cue_en": "Voice guidance paired with gentle vibration cues",
+    "safety_note_ur": "کسی بھی مرحلے پر تکلیف محسوس ہو تو فوراً رک جائیں اور آرام کریں۔",
+    "safety_note_en": "If you feel discomfort at any point, stop immediately and rest."
+  },
+  {
+    "id": 2,
+    "disability_type": "wheelchair",
+    "disability_title_ur": "وہیل چیئر صارفین",
+    "disability_title_en": "Wheelchair Users",
+    "time_of_day": "afternoon",
+    "title_ur": "بیٹھے ہوئے کلائی اور بازو کی اسٹریچنگ",
+    "title_en": "Seated Wrist & Forearm Relief",
+    "duration_seconds": 75,
+    "steps_ur": [
+      "دونوں ہاتھ سامنے پھیلائیں اور انگلیوں کو آہستہ سے کھولیں اور بند کریں۔",
+      "دونوں کلائیوں کو آہستہ سے دائرے میں 5 بار دائیں اور 5 بار بائیں گھمائیں۔",
+      "بازوؤں کو گود میں رکھ کر گہرا سانس لیں اور آرام محسوس کریں۔"
+    ],
+    "steps_en": [
+      "Extend both hands gently forward and open and close your fingers softly.",
+      "Rotate both wrists slowly 5 times clockwise and 5 times counterclockwise.",
+      "Rest your arms in your lap and take one calm, deep breath."
+    ],
+    "accessibility_cue_ur": "وہیل چیئر چلانے سے کلائیوں کی تھکن کم کرنے کے لیے موزوں",
+    "accessibility_cue_en": "Designed to ease wrist fatigue from propelling a wheelchair",
+    "safety_note_ur": "کلائیوں کو جھٹکے سے نہ گھمائیں، صرف آرام دہ دائرے میں حرکت دیں۔",
+    "safety_note_en": "Never jerk your wrists; rotate only within a comfortable range."
+  },
+  {
+    "id": 3,
+    "disability_type": "wheelchair",
+    "disability_title_ur": "وہیل چیئر صارفین",
+    "disability_title_en": "Wheelchair Users",
+    "time_of_day": "evening",
+    "title_ur": "سینہ کھولنے والا پرُسکون سانس",
+    "title_en": "Seated Chest-Opening Breath",
+    "duration_seconds": 90,
+    "steps_ur": [
+      "وہیل چیئر کے بریک لاک کر کے آرام سے ٹیک لگائیں۔",
+      "دونوں کہنیاں ہلکی سی پیچھے لے جا کر سینہ کھولیں اور 4 سیکنڈ سانس اندر کھینچیں۔",
+      "آہستہ سے 6 سیکنڈ میں سانس باہر چھوڑیں اور کمر کو آرام دیں۔"
+    ],
+    "steps_en": [
+      "Lock your wheelchair brakes and settle comfortably upright.",
+      "Draw your elbows gently back to open your chest as you inhale for 4 seconds.",
+      "Exhale slowly over 6 seconds and soften your upper back."
+    ],
+    "accessibility_cue_ur": "شام کی کمر اور سینے کی جکڑن دور کرنے کے لیے",
+    "accessibility_cue_en": "Ideal for releasing evening upper-back and chest tightness",
+    "safety_note_ur": "کمر میں کھنچاؤ محسوس ہو تو کہنیوں کو کم پیچھے لے جائیں۔",
+    "safety_note_en": "If your back feels strained, draw your elbows back slightly less."
+  },
+  {
+    "id": 4,
+    "disability_type": "wheelchair",
+    "disability_title_ur": "وہیل چیئر صارفین",
+    "disability_title_en": "Wheelchair Users",
+    "time_of_day": "night",
+    "title_ur": "رات کا اوپری جسم کا آرام",
+    "title_en": "Night Seated Upper-Body Unwind",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "دونوں ہاتھ دل پر رکھیں اور آنکھیں ہلکی سی بند کریں۔",
+      "ٹھوڑی کو ہلکا سا سینے کی طرف جھکائیں تاکہ گردن کا پچھلا حصہ پُرسکون ہو۔",
+      "تین لمبے سانس لیں اور آج کی تمام تھکن جانے دیں۔"
+    ],
+    "steps_en": [
+      "Rest both hands gently over your heart and soften your gaze.",
+      "Tilt your chin slightly downward to release the back of your neck.",
+      "Take three unhurried breaths and let today’s weight settle."
+    ],
+    "accessibility_cue_ur": "نیند سے پہلے ذہن اور گردن کو پرسکون کرنے کے لیے",
+    "accessibility_cue_en": "Calms the neck and mind gently before bedtime",
+    "safety_note_ur": "سر چکرانے کی صورت میں سر فوراً سیدھا کر لیں۔",
+    "safety_note_en": "Lift your head upright right away if you feel any dizziness."
+  },
+  {
+    "id": 5,
+    "disability_type": "visual",
+    "disability_title_ur": "بصری معذوری",
+    "disability_title_en": "Visual Care",
+    "time_of_day": "morning",
+    "title_ur": "آواز کے ساتھ صبح کی سانس اور توازن",
+    "title_en": "Audio-Guided Morning Grounding Breath",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "آرام دہ حالت میں بیٹھیں یا لیٹیں اور اپنے پاؤں یا جسم کا سہارا محسوس کریں۔",
+      "صوتی گائیڈ کے ساتھ 4 سیکنڈ ناک سے گہرا سانس اندر لیں۔",
+      "2 سیکنڈ سانس روکیں اور 6 سیکنڈ منہ سے آہستہ باہر چھوڑیں۔"
+    ],
+    "steps_en": [
+      "Sit or lie comfortably and notice the solid surface supporting your body.",
+      "Following the voice cue, inhale steadily through your nose for 4 seconds.",
+      "Pause softly for 2 seconds, then exhale smoothly for 6 seconds."
+    ],
+    "accessibility_cue_ur": "مکمل صوتی رہنمائی (TalkBack / TTS) کے ساتھ",
+    "accessibility_cue_en": "Full spoken step cues compatible with TalkBack and TTS",
+    "safety_note_ur": "سانس روکنے میں بے چینی ہو تو بغیر روکے صرف آہستہ سانس لیں۔",
+    "safety_note_en": "If holding your breath feels uneasy, skip the pause and breathe smoothly."
+  },
+  {
+    "id": 6,
+    "disability_type": "visual",
+    "disability_title_ur": "بصری معذوری",
+    "disability_title_en": "Visual Care",
+    "time_of_day": "afternoon",
+    "title_ur": "پامنگ — آنکھوں اور ماتھے کا سکون",
+    "title_en": "Warm Palming & Forehead Relaxation",
+    "duration_seconds": 75,
+    "steps_ur": [
+      "دونوں ہتھیلیوں کو آہستہ سے آپس میں رگڑ کر ہلکا گرم کریں۔",
+      "بند آنکھوں اور پیشانی پر بغیر دباؤ کے ہتھیلیوں کا کپ سا بنا کر رکھیں۔",
+      "ہتھیلیوں کی گرمائش محسوس کرتے ہوئے 5 گہرے سانس لیں۔"
+    ],
+    "steps_en": [
+      "Rub both palms together gently until they feel pleasantly warm.",
+      "Cup your warm palms lightly over your closed eyes and brow without pressing.",
+      "Take 5 slow breaths while noticing the soothing warmth."
+    ],
+    "accessibility_cue_ur": "صوتی گائیڈ ہر مرحلے کا وقت خود بتائے گا",
+    "accessibility_cue_en": "Spoken cues announce each step transition automatically",
+    "safety_note_ur": "آنکھوں کے ڈیلوں پر بالکل دباؤ نہ ڈالیں۔",
+    "safety_note_en": "Never press your palms directly against your eyes."
+  },
+  {
+    "id": 7,
+    "disability_type": "visual",
+    "disability_title_ur": "بصری معذوری",
+    "disability_title_en": "Visual Care",
+    "time_of_day": "evening",
+    "title_ur": "حسی توجہ اور عضلاتی سکون",
+    "title_en": "Audio-Guided Sensory Calm Scan",
+    "duration_seconds": 90,
+    "steps_ur": [
+      "اپنے اردگرد کی تین پرامن آوازوں یا ہوا کے لمس کو غور سے سنیں اور محسوس کریں۔",
+      "ماتھے، جبڑے اور کندھوں کے پٹھوں کو ایک ایک کر کے بالکل ڈھیلا چھوڑ دیں۔",
+      "ہمدم کے ساتھ آہستہ سانس لیں اور خود کو محفوظ محسوس کریں۔"
+    ],
+    "steps_en": [
+      "Notice two calm sounds around you or the gentle air against your skin.",
+      "Soften your forehead, unclench your jaw, and drop your shoulders one by one.",
+      "Breathe calmly with Humdam and rest in this quiet safety."
+    ],
+    "accessibility_cue_ur": "بینائی کی ضرورت کے بغیر مکمل صوتی سیشن",
+    "accessibility_cue_en": "100% non-visual session guided clearly by voice and pacing",
+    "safety_note_ur": "کسی بھی وقت کرسی یا بستر کا سہارا لے کر آرام سے بیٹھیں۔",
+    "safety_note_en": "Rest against a supportive chair or bed cushion at any time."
+  },
+  {
+    "id": 8,
+    "disability_type": "visual",
+    "disability_title_ur": "بصری معذوری",
+    "disability_title_en": "Visual Care",
+    "time_of_day": "night",
+    "title_ur": "نیند سے پہلے صوتی آرام",
+    "title_en": "Night Voice-Guided Body Rest",
+    "duration_seconds": 90,
+    "steps_ur": [
+      "تکیے پر سر آرام سے رکھیں اور ہاتھ پیٹ پر رکھیں۔",
+      "سانس اندر لیتے وقت پیٹ کو ہلکا سا اوپر اٹھتا محسوس کریں۔",
+      "سانس باہر چھوڑتے وقت دل میں شکر کا ایک لفظ دوہرائیں۔"
+    ],
+    "steps_en": [
+      "Rest your head comfortably and place one hand lightly on your abdomen.",
+      "Notice your hand rise gently as you inhale slowly.",
+      "As you exhale, silently offer one word of kindness to yourself."
+    ],
+    "accessibility_cue_ur": "آواز کی دھیمی رفتار اور پرسکون وقفوں کے ساتھ",
+    "accessibility_cue_en": "Slow-paced voice rhythm with calm pauses before sleep",
+    "safety_note_ur": "فون کو بستر کے قریب محفوظ جگہ رکھ کر صرف آواز سنیں۔",
+    "safety_note_en": "Place your phone safely beside you and simply follow the audio."
+  },
+  {
+    "id": 9,
+    "disability_type": "physical",
+    "disability_title_ur": "جسمانی معذوری",
+    "disability_title_en": "Physical Comfort",
+    "time_of_day": "morning",
+    "title_ur": "کم تھکن والا صبح کا سانس اور ہاتھوں کی حرکت",
+    "title_en": "Low-Fatigue Gentle Breath & Finger Mobility",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "جس حالت میں آپ آرام سے ہیں (بیٹھے یا لیٹے)، اسی میں رہیں۔",
+      "ہاتھوں کی انگلیوں کو آہستہ سے کھولیں اور نرمی سے مٹھی بند کریں، 4 بار۔",
+      "دو گہرے سانس لیں اور جسم کو بغیر زور لگائے بیدار کریں۔"
+    ],
+    "steps_en": [
+      "Stay in whichever position feels most supported and comfortable.",
+      "Open your fingers softly, then curl them into a loose fist 4 times.",
+      "Draw two easy, deep breaths to wake your body without strain."
+    ],
+    "accessibility_cue_ur": "کم توانائی اور محدود حرکت کے لیے موزوں",
+    "accessibility_cue_en": "Tailored for low energy and gentle limited-range mobility",
+    "safety_note_ur": "صرف اتنی حرکت کریں جو بغیر درد کے ممکن ہو۔",
+    "safety_note_en": "Move only within a comfortable, completely pain-free range."
+  },
+  {
+    "id": 10,
+    "disability_type": "physical",
+    "disability_title_ur": "جسمانی معذوری",
+    "disability_title_en": "Physical Comfort",
+    "time_of_day": "afternoon",
+    "title_ur": "پیٹ سے گہرا سانس (ڈایافرامیٹک ریلیکس)",
+    "title_en": "Gentle Diaphragmatic Breathing",
+    "duration_seconds": 75,
+    "steps_ur": [
+      "کمر یا سر کے پیچھے تکیہ رکھ کر پورا سہارا لیں۔",
+      "ناک سے آہستہ 4 سیکنڈ تک سانس اندر لیں تاکہ پسلیوں میں نرمی آئے۔",
+      "ہونٹوں کو ہلکا سا گول کر کے 6 سیکنڈ میں سانس باہر نکالیں۔"
+    ],
+    "steps_en": [
+      "Support your back or neck fully with cushions so your muscles can rest.",
+      "Inhale smoothly through your nose for 4 seconds.",
+      "Purse your lips softly and exhale for 6 seconds without forcing."
+    ],
+    "accessibility_cue_ur": "بغیر جسمانی مشقت کے آکسیجن اور سکون بڑھانے کے لیے",
+    "accessibility_cue_en": "Boosts oxygen and calm without physical exertion",
+    "safety_note_ur": "اگر سانس پھولے تو اپنی قدرتی رفتار پر واپس آ جائیں۔",
+    "safety_note_en": "Return to your natural breathing pace anytime if short of breath."
+  },
+  {
+    "id": 11,
+    "disability_type": "physical",
+    "disability_title_ur": "جسمانی معذوری",
+    "disability_title_en": "Physical Comfort",
+    "time_of_day": "evening",
+    "title_ur": "جوڑوں کا نرم آرام اور گرمائش",
+    "title_en": "Gentle Joint Relaxation & Pause",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "اپنے ٹخنوں یا کلائیوں کو صرف اتنا ہلائیں جتنا آرام سے ممکن ہو۔",
+      "ہر حرکت کے بعد 5 سیکنڈ کا مکمل وقفہ دیں اور پٹھوں کو ڈھیلا چھوڑیں۔",
+      "اپنے جسم کا شکریہ ادا کریں کہ اس نے آج آپ کا ساتھ دیا۔"
+    ],
+    "steps_en": [
+      "Make tiny, pain-free circles with only the joints that feel comfortable today.",
+      "Pause for 5 full seconds after each movement to let muscles soften.",
+      "Silently thank your body for carrying you through today."
+    ],
+    "accessibility_cue_ur": "جوڑوں کے درد یا تھکن میں نرم وقفے کے ساتھ",
+    "accessibility_cue_en": "Includes generous recovery pauses for tender or tired joints",
+    "safety_note_ur": "درد یا کھنچاؤ محسوس ہو تو اس جوڑ کی حرکت ترک کر کے صرف سانس پر توجہ دیں۔",
+    "safety_note_en": "Skip any joint that feels sore and focus gently on your breath instead."
+  },
+  {
+    "id": 12,
+    "disability_type": "physical",
+    "disability_title_ur": "جسمانی معذوری",
+    "disability_title_en": "Physical Comfort",
+    "time_of_day": "night",
+    "title_ur": "چہرے اور جبڑے کا تناؤ ختم کرنا",
+    "title_en": "Facial & Jaw Tension Release",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "دانتوں کے درمیان ہلکا سا فاصلہ رکھیں اور زبان کو نیچے آرام دیں۔",
+      "بھنوؤں کو ہلکا سا اوپر اٹھائیں، پھر بالکل ڈھیلا چھوڑ دیں۔",
+      "تین پُرسکون سانسوں کے ساتھ رات کے آرام کا آغاز کریں۔"
+    ],
+    "steps_en": [
+      "Allow a tiny space between your teeth and let your tongue rest softly.",
+      "Gently lift your eyebrows for two seconds, then smooth them completely.",
+      "Take three slow breaths to welcome restful sleep."
+    ],
+    "accessibility_cue_ur": "مکمل آرام دہ حالت میں بغیر کسی حرکت کے",
+    "accessibility_cue_en": "Zero-strain relaxation performed entirely at rest",
+    "safety_note_ur": "یہ مشق مکمل طور پر محفوظ اور بغیر دباؤ کے ہے۔",
+    "safety_note_en": "Completely gentle with zero physical pressure required."
+  },
+  {
+    "id": 13,
+    "disability_type": "hearing_speech",
+    "disability_title_ur": "سماعت و گویائی کی معذوری",
+    "disability_title_en": "Hearing & Speech",
+    "time_of_day": "morning",
+    "title_ur": "بصری اور وائبریشن باکس بریدنگ",
+    "title_en": "Visual & Haptic 4-4-4 Box Breathing",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "اسکرین پر روشن دائرے کے ساتھ 4 سیکنڈ سانس اندر لیں (1 وائبریشن پر آغاز)۔",
+      "4 سیکنڈ سانس روکیں جب رنگ نیلے سے سبز ہو۔",
+      "اگلی ہلکی وائبریشن پر 4 سیکنڈ میں سانس باہر چھوڑیں۔"
+    ],
+    "steps_en": [
+      "Follow the expanding visual ring and inhale for 4 seconds on the first haptic pulse.",
+      "Hold gently for 4 seconds while the indicator ring turns emerald.",
+      "Exhale smoothly for 4 seconds when the next gentle vibration cues."
+    ],
+    "accessibility_cue_ur": "واضح بصری رنگ، ٹائمر رنگ اور ہلکی وائبریشن کے اشارے",
+    "accessibility_cue_en": "High-clarity visual progress ring and subtle haptic pulses",
+    "safety_note_ur": "آواز کی ضرورت نہیں؛ صرف رنگ اور وائبریشن کی رفتار دیکھیں۔",
+    "safety_note_en": "No audio needed; follow the visual ring colors and vibration rhythm."
+  },
+  {
+    "id": 14,
+    "disability_type": "hearing_speech",
+    "disability_title_ur": "سماعت و گویائی کی معذوری",
+    "disability_title_en": "Hearing & Speech",
+    "time_of_day": "afternoon",
+    "title_ur": "گردن اور کاندھوں کا بصری پوسچر ری سیٹ",
+    "title_en": "Visual-Cued Neck & Posture Reset",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "تحریری ہدایت دیکھ کر کمر سیدھی کریں اور موبائل آنکھوں کی سطح پر رکھیں۔",
+      "دائیں کان کو آہستہ سے دائیں کندھے کی طرف 10 سیکنڈ جھکائیں۔",
+      "وائبریشن اشارے پر بائیں طرف 10 سیکنڈ دہرائیں۔"
+    ],
+    "steps_en": [
+      "Sit tall and hold your phone near eye level to read comfortably.",
+      "Gently tilt your right ear toward your right shoulder for 10 seconds.",
+      "At the gentle vibration cue, switch calmly to the left side for 10 seconds."
+    ],
+    "accessibility_cue_ur": "مرحلہ وار تحریری کارڈ اور ہیپٹک ٹائمر",
+    "accessibility_cue_en": "Step-by-step text cards paired with a haptic timer",
+    "safety_note_ur": "گردن کو زبردستی نہ جھکائیں، صرف ہلکا کھنچاؤ کافی ہے۔",
+    "safety_note_en": "Keep the neck stretch mild; never force your head downward."
+  },
+  {
+    "id": 15,
+    "disability_type": "hearing_speech",
+    "disability_title_ur": "سماعت و گویائی کی معذوری",
+    "disability_title_en": "Hearing & Speech",
+    "time_of_day": "evening",
+    "title_ur": "ہاتھوں اور آنکھوں کی شام کی راحت",
+    "title_en": "Visual & Haptic Hand-Eye Unwind",
+    "duration_seconds": 75,
+    "steps_ur": [
+      "اشاراتی زبان یا ٹائپنگ سے تھکے ہاتھوں کو میز پر سیدھا پھیلائیں۔",
+      "ہر انگلی کو ہلکا سا پھیلا کر 5 سیکنڈ رکھیں، پھر آرام دیں۔",
+      "دور کھڑکی یا دیوار کے کسی نقطے کو 15 سیکنڈ دیکھ کر آنکھوں کو سکون دیں۔"
+    ],
+    "steps_en": [
+      "Rest your hands flat after typing or signing all day.",
+      "Spread all fingers wide for 5 seconds, then release completely.",
+      "Look softly toward a distant object for 15 seconds to rest your eyes."
+    ],
+    "accessibility_cue_ur": "مکمل بصری و ہیپٹک گائیڈنس بغیر کسی آڈیو انحصار کے",
+    "accessibility_cue_en": "Visual and haptic relaxation with zero reliance on sound",
+    "safety_note_ur": "انگلیاں نرم رکھیں؛ کسی جوڑ میں تکلیف ہو تو رک جائیں۔",
+    "safety_note_en": "Keep fingers relaxed and pause if any joint feels tight."
+  },
+  {
+    "id": 16,
+    "disability_type": "hearing_speech",
+    "disability_title_ur": "سماعت و گویائی کی معذوری",
+    "disability_title_en": "Hearing & Speech",
+    "time_of_day": "night",
+    "title_ur": "وائبریشن کے ساتھ پرسکون شب بریدنگ",
+    "title_en": "Haptic-Paced Night Calming Breath",
+    "duration_seconds": 60,
+    "steps_ur": [
+      "فون ہتھیلی میں ہلکے سے پکڑیں تاکہ صرف وائبریشن محسوس ہو۔",
+      "پہلی وائبریشن پر 4 سیکنڈ گہرا سانس اندر لیں۔",
+      "دوسری وائبریشن پر 6 سیکنڈ آہستہ سانس باہر چھوڑ کر آنکھیں موند لیں۔"
+    ],
+    "steps_en": [
+      "Hold your device lightly in your palm to feel the gentle rhythmic pulse.",
+      "Inhale steadily for 4 seconds on the single soft pulse.",
+      "Exhale slowly for 6 seconds on the double pulse and let your eyelids rest."
+    ],
+    "accessibility_cue_ur": "رات کی نیند کے لیے پرسکون ہیپٹک رفتار",
+    "accessibility_cue_en": "Soft haptic sleep cadence designed for evening calm",
+    "safety_note_ur": "آرام دہ محسوس نہ ہو تو ٹائمر بند کر کے قدرتی سانس لیں۔",
+    "safety_note_en": "Pause the timer anytime and simply breathe at your natural pace."
+  }
+]

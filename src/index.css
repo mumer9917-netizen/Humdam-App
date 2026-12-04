@@ -1,0 +1,322 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/NotoNaskhArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/NotoNaskhArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-urdu: 'Noto Naskh Arabic', serif;
+    --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --humdam-accent: #493052;
+    --humdam-accent-dark: #331f3a;
+    --humdam-accent-light: #b9a5d6;
+    --humdam-accent-soft: rgba(73, 48, 82, 0.13);
+    --humdam-accent-glow: rgba(185, 165, 214, 0.36);
+  }
+
+  html {
+    font-family: var(--font-latin);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[data-en-font='rounded'] {
+    --font-latin: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  html[data-en-font='editorial'] {
+    --font-latin: 'Lora', Georgia, serif;
+  }
+
+  html[data-font-scale='0.9'] {
+    font-size: 14.4px;
+  }
+
+  html[data-font-scale='1'] {
+    font-size: 16px;
+  }
+
+  html[data-font-scale='1.15'] {
+    font-size: 18px;
+  }
+
+  html[data-font-scale='1.3'] {
+    font-size: 20px;
+  }
+
+  html[data-accent='sage'] {
+    --humdam-accent: #2e5e48;
+    --humdam-accent-dark: #1f4433;
+    --humdam-accent-light: #a8c9b5;
+    --humdam-accent-soft: rgba(46, 94, 72, 0.14);
+    --humdam-accent-glow: rgba(168, 201, 181, 0.36);
+  }
+
+  html[data-accent='lavender'] {
+    --humdam-accent: #5e4c85;
+    --humdam-accent-dark: #433463;
+    --humdam-accent-light: #cbbce8;
+    --humdam-accent-soft: rgba(94, 76, 133, 0.14);
+    --humdam-accent-glow: rgba(185, 165, 214, 0.4);
+  }
+
+  html[data-accent='sand'] {
+    --humdam-accent: #8f6239;
+    --humdam-accent-dark: #684423;
+    --humdam-accent-light: #e2be96;
+    --humdam-accent-soft: rgba(143, 98, 57, 0.14);
+    --humdam-accent-glow: rgba(226, 190, 150, 0.36);
+  }
+
+  html[data-accent='rose'] {
+    --humdam-accent: #91415a;
+    --humdam-accent-dark: #6b2b40;
+    --humdam-accent-light: #e3a3b7;
+    --humdam-accent-soft: rgba(145, 65, 90, 0.14);
+    --humdam-accent-glow: rgba(227, 163, 183, 0.34);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f7f4f8;
+    color: #302538;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark body {
+    background-color: #000000;
+    color: #f5f0f7;
+  }
+}
+
+/* Clean Urdu Naskh typography with generous line-height & vertical clearance */
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 1.85;
+  padding-top: 0.06em;
+  padding-bottom: 0.08em;
+}
+
+.font-urdu-scaled {
+  font-family: var(--font-urdu);
+  font-size: 1.08em;
+  line-height: 1.88;
+  padding-top: 0.06em;
+  padding-bottom: 0.08em;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+/* Humdam Liquid Glass Ambient Mesh Backgrounds (Deep Plum, Soft Lavender, Sage Mint) */
+.humdam-ambient-bg {
+  background-color: #f7f4f8;
+  color: #302538;
+  background-image:
+    radial-gradient(at 12% 16%, rgba(185, 165, 214, 0.36) 0px, transparent 52%),
+    radial-gradient(at 88% 14%, rgba(168, 201, 181, 0.34) 0px, transparent 50%),
+    radial-gradient(at 80% 84%, rgba(185, 165, 214, 0.24) 0px, transparent 54%),
+    radial-gradient(at 18% 86%, var(--humdam-accent-glow) 0px, transparent 52%),
+    linear-gradient(155deg, #f7f4f8 0%, #f1ecf4 52%, #eff5f2 100%);
+}
+
+html.dark .humdam-ambient-bg {
+  background-color: #000000;
+  color: #f5f0f7;
+  background-image:
+    radial-gradient(at 14% 16%, rgba(73, 48, 82, 0.34) 0px, transparent 52%),
+    radial-gradient(at 86% 18%, rgba(185, 165, 214, 0.11) 0px, transparent 48%),
+    radial-gradient(at 80% 84%, rgba(168, 201, 181, 0.08) 0px, transparent 50%),
+    radial-gradient(at 18% 85%, color-mix(in srgb, var(--humdam-accent) 22%, transparent) 0px, transparent 52%),
+    linear-gradient(180deg, #000000 0%, #050408 55%, #000000 100%);
+}
+
+/* Humdam Specular Liquid Glass Cards */
+.liquid-glass-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(247, 244, 248, 0.76) 100%);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1.25px solid rgba(73, 48, 82, 0.12);
+  box-shadow:
+    0 12px 34px -12px rgba(48, 37, 56, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
+}
+
+html.dark .liquid-glass-card {
+  background: linear-gradient(180deg, rgba(13, 11, 18, 0.94) 0%, rgba(7, 6, 11, 0.92) 100%);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1.25px solid rgba(185, 165, 214, 0.24);
+  box-shadow:
+    0 16px 38px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(185, 165, 214, 0.16);
+}
+
+.liquid-glass-inset {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(73, 48, 82, 0.13);
+}
+
+html.dark .liquid-glass-inset {
+  background: rgba(22, 19, 31, 0.88);
+  border: 1px solid rgba(185, 165, 214, 0.20);
+}
+
+.liquid-glass-bar {
+  background: rgba(250, 247, 252, 0.88);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1.25px solid rgba(73, 48, 82, 0.14);
+  box-shadow:
+    0 10px 28px -10px rgba(48, 37, 56, 0.13),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+}
+
+html.dark .liquid-glass-bar {
+  background: rgba(13, 11, 18, 0.92);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1.25px solid rgba(185, 165, 214, 0.24);
+  box-shadow:
+    0 14px 32px -10px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 0 rgba(185, 165, 214, 0.16);
+}
+
+.liquid-glass-floating-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(247, 244, 248, 0.88) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1.25px solid rgba(73, 48, 82, 0.15);
+  box-shadow:
+    0 16px 38px -10px rgba(48, 37, 56, 0.18),
+    inset 0 1px 0 0 #ffffff;
+}
+
+html.dark .liquid-glass-floating-nav {
+  background: linear-gradient(180deg, rgba(13, 11, 18, 0.96) 0%, rgba(6, 5, 10, 0.95) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1.25px solid rgba(185, 165, 214, 0.28);
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(185, 165, 214, 0.20);
+}
+
+/* Dynamic Accent Helpers */
+.humdam-accent-btn {
+  background: linear-gradient(135deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(185, 165, 214, 0.45);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--humdam-accent-dark) 50%, transparent);
+}
+
+.humdam-accent-btn:hover {
+  filter: brightness(1.08);
+}
+
+.humdam-accent-text {
+  color: var(--humdam-accent);
+}
+
+html.dark .humdam-accent-text {
+  color: var(--humdam-accent-light);
+}
+
+.humdam-accent-soft {
+  background-color: var(--humdam-accent-soft);
+  border-color: color-mix(in srgb, var(--humdam-accent) 40%, transparent);
+}
+
+html.dark .humdam-accent-soft {
+  background-color: color-mix(in srgb, var(--humdam-accent-light) 16%, transparent);
+  border-color: color-mix(in srgb, var(--humdam-accent-light) 46%, transparent);
+}
+
+.liquid-glass-fab {
+  background: linear-gradient(135deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 28px -6px color-mix(in srgb, var(--humdam-accent-dark) 58%, transparent),
+    0 4px 12px -2px color-mix(in srgb, var(--humdam-accent-light) 32%, transparent);
+}
+
+.liquid-glass-fab:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes voiceWavePulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-bar {
+  animation: voiceWavePulse 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* High Contrast Theme Hardening (Light + Dark) */
+html[data-high-contrast='true'] .liquid-glass-card,
+html[data-high-contrast='true'] .liquid-glass-bar,
+html[data-high-contrast='true'] .liquid-glass-floating-nav {
+  background: #ffffff;
+  border: 2px solid rgba(48, 37, 56, 0.5);
+  box-shadow: 0 12px 28px -10px rgba(48, 37, 56, 0.24);
+}
+
+html[data-high-contrast='true'] .liquid-glass-inset {
+  background: #f7f4f8;
+  border: 1.5px solid rgba(48, 37, 56, 0.36);
+}
+
+html.dark[data-high-contrast='true'] .liquid-glass-card,
+html.dark[data-high-contrast='true'] .liquid-glass-bar,
+html.dark[data-high-contrast='true'] .liquid-glass-floating-nav {
+  background: #0a080e;
+  border: 2px solid rgba(185, 165, 214, 0.72);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.88);
+}
+
+html.dark[data-high-contrast='true'] .liquid-glass-inset {
+  background: #14101c;
+  border: 1.5px solid rgba(185, 165, 214, 0.48);
+}
+
+html[data-high-contrast='true'] button:focus-visible,
+html[data-high-contrast='true'] input:focus-visible,
+html[data-high-contrast='true'] textarea:focus-visible {
+  outline: 3px solid var(--humdam-accent) !important;
+  outline-offset: 2px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ہمدم — Humdam",
+  "description": "100% Offline Motivation, Self-Care, Voice Journaling & Future Letters Companion in Liquid Glass UI.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
