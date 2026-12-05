@@ -342,13 +342,20 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* 1. Accent Palette, Theme & Typography */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-6">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <Palette className="h-4 w-4 humdam-accent-text" />
-            <span>
-              {language === 'en' ? 'App Accent Color Palette' : 'ایپ کا بنیادی رنگ'}
-            </span>
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+              <Palette className="h-4 w-4 humdam-accent-text" />
+              <span>
+                {language === 'en' ? 'App Theme Palettes (6 Options)' : 'ایپ تھیم پیلیٹس (6 آپشنز)'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              {language === 'en'
+                ? 'Each tri-color palette transforms backgrounds, cards, buttons, and highlights across the app.'
+                : 'ہر تھیم میں 3 منتخب رنگ شامل ہیں جو پوری ایپ کے بٹن، کارڈز اور بیک گراؤنڈ پر لاگو ہوتے ہیں۔'}
+            </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {ACCENT_PALETTES.map((palette) => {
               const active = preferences.accentPalette === palette.id;
               return (
@@ -356,21 +363,37 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   key={palette.id}
                   type="button"
                   onClick={() => onUpdatePreferences({ accentPalette: palette.id })}
-                  className={`min-h-[54px] p-3 rounded-2xl border text-start transition-all flex items-center gap-2.5 ${
+                  className={`min-h-[64px] p-3 rounded-2xl border text-start transition-all flex flex-col justify-between gap-2 ${
                     active
                       ? 'humdam-accent-soft shadow-sm ring-1 ring-current'
-                      : 'bg-white/60 dark:bg-white/8 border-white/80 dark:border-white/15 hover:bg-white/85 dark:hover:bg-white/15'
+                      : 'bg-white/65 dark:bg-white/8 border-white/85 dark:border-white/15 hover:bg-white/90 dark:hover:bg-white/15'
                   }`}
                 >
-                  <span
-                    className="h-6 w-6 rounded-full shrink-0 border border-white shadow-sm flex items-center justify-center"
-                    style={{
-                      background: `linear-gradient(135deg, ${palette.swatchHex}, ${palette.darkSwatchHex})`,
-                    }}
-                  >
-                    {active && <Check className="h-3.5 w-3.5 text-white" />}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-tight">
+                  <div className="w-full flex items-center justify-between gap-2">
+                    <div className="flex items-center -space-x-1.5 rtl:space-x-reverse">
+                      <span
+                        className="h-5 w-5 rounded-full border border-black/15 dark:border-white/45 shadow-xs"
+                        style={{ backgroundColor: palette.baseHex }}
+                      />
+                      <span
+                        className="h-5 w-5 rounded-full border border-black/15 dark:border-white/45 shadow-xs"
+                        style={{ backgroundColor: palette.swatchHex }}
+                      />
+                      <span
+                        className="h-5 w-5 rounded-full border border-black/15 dark:border-white/45 shadow-xs"
+                        style={{ backgroundColor: palette.sparkHex }}
+                      />
+                    </div>
+                    {active && (
+                      <span
+                        className="h-5 w-5 rounded-full flex items-center justify-center text-white shrink-0"
+                        style={{ backgroundColor: 'var(--humdam-accent)' }}
+                      >
+                        <Check className="h-3 w-3" />
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-tight">
                     {language === 'en' ? palette.nameEn : palette.nameUr}
                   </span>
                 </button>

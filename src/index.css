@@ -21,11 +21,16 @@
   :root {
     --font-urdu: 'Noto Naskh Arabic', serif;
     --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --humdam-accent: #493052;
-    --humdam-accent-dark: #331f3a;
-    --humdam-accent-light: #b9a5d6;
-    --humdam-accent-soft: rgba(73, 48, 82, 0.13);
-    --humdam-accent-glow: rgba(185, 165, 214, 0.36);
+    --humdam-accent: #1558c9;
+    --humdam-accent-dark: #0a327a;
+    --humdam-accent-light: #7cb2ff;
+    --humdam-accent-spark: #d4ff24;
+    --humdam-accent-secondary: #1558c9;
+    --humdam-accent-soft: rgba(21, 88, 201, 0.13);
+    --humdam-accent-glow: rgba(212, 255, 36, 0.24);
+    --humdam-light-bg: #f2f6fd;
+    --humdam-dark-bg: #030407;
+    --humdam-dark-surface: #0b111e;
   }
 
   html {
@@ -58,49 +63,95 @@
     font-size: 20px;
   }
 
-  html[data-accent='sage'] {
-    --humdam-accent: #2e5e48;
-    --humdam-accent-dark: #1f4433;
-    --humdam-accent-light: #a8c9b5;
-    --humdam-accent-soft: rgba(46, 94, 72, 0.14);
-    --humdam-accent-glow: rgba(168, 201, 181, 0.36);
+  html[data-accent='cobalt_lime'] {
+    --humdam-accent: #1558c9;
+    --humdam-accent-dark: #0a327a;
+    --humdam-accent-light: #7cb2ff;
+    --humdam-accent-spark: #d4ff24;
+    --humdam-accent-secondary: #1558c9;
+    --humdam-accent-soft: rgba(21, 88, 201, 0.13);
+    --humdam-accent-glow: rgba(212, 255, 36, 0.24);
+    --humdam-light-bg: #f2f6fd;
+    --humdam-dark-bg: #030407;
+    --humdam-dark-surface: #0b111e;
   }
 
-  html[data-accent='lavender'] {
-    --humdam-accent: #5e4c85;
-    --humdam-accent-dark: #433463;
-    --humdam-accent-light: #cbbce8;
-    --humdam-accent-soft: rgba(94, 76, 133, 0.14);
-    --humdam-accent-glow: rgba(185, 165, 214, 0.4);
+  html[data-accent='orchid_eggplant'] {
+    --humdam-accent: #400849;
+    --humdam-accent-dark: #28042f;
+    --humdam-accent-light: #e780de;
+    --humdam-accent-spark: #ff5a0a;
+    --humdam-accent-secondary: #e780de;
+    --humdam-accent-soft: rgba(64, 8, 73, 0.14);
+    --humdam-accent-glow: rgba(231, 128, 222, 0.32);
+    --humdam-light-bg: #fcf4fc;
+    --humdam-dark-bg: #0a030d;
+    --humdam-dark-surface: #17081c;
   }
 
-  html[data-accent='sand'] {
-    --humdam-accent: #8f6239;
-    --humdam-accent-dark: #684423;
-    --humdam-accent-light: #e2be96;
-    --humdam-accent-soft: rgba(143, 98, 57, 0.14);
-    --humdam-accent-glow: rgba(226, 190, 150, 0.36);
+  html[data-accent='sage_burgundy'] {
+    --humdam-accent: #590907;
+    --humdam-accent-dark: #390504;
+    --humdam-accent-light: #ead2b5;
+    --humdam-accent-spark: #590907;
+    --humdam-accent-secondary: #a5a79b;
+    --humdam-accent-soft: rgba(89, 9, 7, 0.12);
+    --humdam-accent-glow: rgba(165, 167, 155, 0.34);
+    --humdam-light-bg: #faf4ec;
+    --humdam-dark-bg: #0c0807;
+    --humdam-dark-surface: #191210;
   }
 
-  html[data-accent='rose'] {
-    --humdam-accent: #91415a;
-    --humdam-accent-dark: #6b2b40;
-    --humdam-accent-light: #e3a3b7;
-    --humdam-accent-soft: rgba(145, 65, 90, 0.14);
-    --humdam-accent-glow: rgba(227, 163, 183, 0.34);
+  html[data-accent='emerald_tangerine'] {
+    --humdam-accent: #0f5c45;
+    --humdam-accent-dark: #083b2b;
+    --humdam-accent-light: #5ce0b1;
+    --humdam-accent-spark: #f28c28;
+    --humdam-accent-secondary: #0f5c45;
+    --humdam-accent-soft: rgba(15, 92, 69, 0.13);
+    --humdam-accent-glow: rgba(242, 140, 40, 0.24);
+    --humdam-light-bg: #f5fbf8;
+    --humdam-dark-bg: #040b08;
+    --humdam-dark-surface: #0a1813;
+  }
+
+  html[data-accent='navy_coral'] {
+    --humdam-accent: #141b2d;
+    --humdam-accent-dark: #0b101d;
+    --humdam-accent-light: #ff8379;
+    --humdam-accent-spark: #ff5a4e;
+    --humdam-accent-secondary: #f4f1ea;
+    --humdam-accent-soft: rgba(255, 90, 78, 0.14);
+    --humdam-accent-glow: rgba(255, 90, 78, 0.26);
+    --humdam-light-bg: #f4f1ea;
+    --humdam-dark-bg: #0b101c;
+    --humdam-dark-surface: #141b2d;
+  }
+
+  html[data-accent='jet_cherry'] {
+    --humdam-accent: #c8102e;
+    --humdam-accent-dark: #8a081d;
+    --humdam-accent-light: #ff6e82;
+    --humdam-accent-spark: #c8102e;
+    --humdam-accent-secondary: #888993;
+    --humdam-accent-soft: rgba(200, 16, 46, 0.13);
+    --humdam-accent-glow: rgba(136, 137, 147, 0.28);
+    --humdam-light-bg: #f4f4f6;
+    --humdam-dark-bg: #0b0b0c;
+    --humdam-dark-surface: #161619;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #f7f4f8;
-    color: #302538;
+    background-color: var(--humdam-light-bg);
+    color: #161820;
     transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html.dark body {
-    background-color: #000000;
-    color: #f5f0f7;
+    background-color: var(--humdam-dark-bg);
+    color: #f4f3f7;
   }
 }
 
@@ -124,107 +175,111 @@
   font-family: var(--font-latin);
 }
 
-/* Humdam Liquid Glass Ambient Mesh Backgrounds (Deep Plum, Soft Lavender, Sage Mint) */
+/* Humdam Liquid Glass Dynamic Tri-Color Ambient Mesh Backgrounds */
 .humdam-ambient-bg {
-  background-color: #f7f4f8;
-  color: #302538;
+  background-color: var(--humdam-light-bg);
+  color: #161820;
   background-image:
-    radial-gradient(at 12% 16%, rgba(185, 165, 214, 0.36) 0px, transparent 52%),
-    radial-gradient(at 88% 14%, rgba(168, 201, 181, 0.34) 0px, transparent 50%),
-    radial-gradient(at 80% 84%, rgba(185, 165, 214, 0.24) 0px, transparent 54%),
-    radial-gradient(at 18% 86%, var(--humdam-accent-glow) 0px, transparent 52%),
-    linear-gradient(155deg, #f7f4f8 0%, #f1ecf4 52%, #eff5f2 100%);
+    radial-gradient(at 12% 16%, color-mix(in srgb, var(--humdam-accent) 18%, transparent) 0px, transparent 52%),
+    radial-gradient(at 88% 14%, color-mix(in srgb, var(--humdam-accent-light) 24%, transparent) 0px, transparent 50%),
+    radial-gradient(at 80% 84%, var(--humdam-accent-glow) 0px, transparent 54%),
+    radial-gradient(at 18% 86%, color-mix(in srgb, var(--humdam-accent-secondary) 16%, transparent) 0px, transparent 52%),
+    linear-gradient(155deg, var(--humdam-light-bg) 0%, color-mix(in srgb, var(--humdam-light-bg) 92%, var(--humdam-accent-light)) 100%);
 }
 
 html.dark .humdam-ambient-bg {
-  background-color: #000000;
-  color: #f5f0f7;
+  background-color: var(--humdam-dark-bg);
+  color: #f4f3f7;
   background-image:
-    radial-gradient(at 14% 16%, rgba(73, 48, 82, 0.34) 0px, transparent 52%),
-    radial-gradient(at 86% 18%, rgba(185, 165, 214, 0.11) 0px, transparent 48%),
-    radial-gradient(at 80% 84%, rgba(168, 201, 181, 0.08) 0px, transparent 50%),
+    radial-gradient(at 14% 16%, color-mix(in srgb, var(--humdam-accent) 30%, transparent) 0px, transparent 52%),
+    radial-gradient(at 86% 18%, color-mix(in srgb, var(--humdam-accent-light) 16%, transparent) 0px, transparent 48%),
+    radial-gradient(at 80% 84%, color-mix(in srgb, var(--humdam-accent-spark) 14%, transparent) 0px, transparent 50%),
     radial-gradient(at 18% 85%, color-mix(in srgb, var(--humdam-accent) 22%, transparent) 0px, transparent 52%),
-    linear-gradient(180deg, #000000 0%, #050408 55%, #000000 100%);
+    linear-gradient(180deg, var(--humdam-dark-bg) 0%, var(--humdam-dark-surface) 55%, var(--humdam-dark-bg) 100%);
 }
 
 /* Humdam Specular Liquid Glass Cards */
 .liquid-glass-card {
   position: relative;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(247, 244, 248, 0.76) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, color-mix(in srgb, var(--humdam-light-bg) 82%, transparent) 100%);
   backdrop-filter: blur(24px) saturate(145%);
   -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1.25px solid rgba(73, 48, 82, 0.12);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent) 16%, transparent);
   box-shadow:
-    0 12px 34px -12px rgba(48, 37, 56, 0.12),
+    0 12px 34px -12px rgba(15, 20, 32, 0.12),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
 }
 
 html.dark .liquid-glass-card {
-  background: linear-gradient(180deg, rgba(13, 11, 18, 0.94) 0%, rgba(7, 6, 11, 0.92) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--humdam-dark-surface) 94%, transparent) 0%, color-mix(in srgb, var(--humdam-dark-bg) 92%, transparent) 100%);
   backdrop-filter: blur(26px) saturate(145%);
   -webkit-backdrop-filter: blur(26px) saturate(145%);
-  border: 1.25px solid rgba(185, 165, 214, 0.24);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent-light) 26%, transparent);
   box-shadow:
     0 16px 38px -12px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 0 rgba(185, 165, 214, 0.16);
+    inset 0 1px 0 0 color-mix(in srgb, var(--humdam-accent-light) 16%, transparent);
 }
 
 .liquid-glass-inset {
-  background: rgba(255, 255, 255, 0.66);
-  border: 1px solid rgba(73, 48, 82, 0.13);
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid color-mix(in srgb, var(--humdam-accent) 16%, transparent);
 }
 
 html.dark .liquid-glass-inset {
-  background: rgba(22, 19, 31, 0.88);
-  border: 1px solid rgba(185, 165, 214, 0.20);
+  background: color-mix(in srgb, var(--humdam-dark-surface) 88%, #1f2433);
+  border: 1px solid color-mix(in srgb, var(--humdam-accent-light) 22%, transparent);
 }
 
 .liquid-glass-bar {
-  background: rgba(250, 247, 252, 0.88);
+  background: color-mix(in srgb, var(--humdam-light-bg) 86%, rgba(255, 255, 255, 0.92));
   backdrop-filter: blur(26px) saturate(155%);
   -webkit-backdrop-filter: blur(26px) saturate(155%);
-  border: 1.25px solid rgba(73, 48, 82, 0.14);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent) 16%, transparent);
   box-shadow:
-    0 10px 28px -10px rgba(48, 37, 56, 0.13),
+    0 10px 28px -10px rgba(15, 20, 32, 0.13),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
 }
 
 html.dark .liquid-glass-bar {
-  background: rgba(13, 11, 18, 0.92);
+  background: color-mix(in srgb, var(--humdam-dark-surface) 92%, transparent);
   backdrop-filter: blur(26px) saturate(155%);
   -webkit-backdrop-filter: blur(26px) saturate(155%);
-  border: 1.25px solid rgba(185, 165, 214, 0.24);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent-light) 26%, transparent);
   box-shadow:
     0 14px 32px -10px rgba(0, 0, 0, 0.76),
-    inset 0 1px 0 0 rgba(185, 165, 214, 0.16);
+    inset 0 1px 0 0 color-mix(in srgb, var(--humdam-accent-light) 16%, transparent);
 }
 
 .liquid-glass-floating-nav {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(247, 244, 248, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, color-mix(in srgb, var(--humdam-light-bg) 90%, transparent) 100%);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1.25px solid rgba(73, 48, 82, 0.15);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent) 18%, transparent);
   box-shadow:
-    0 16px 38px -10px rgba(48, 37, 56, 0.18),
+    0 16px 38px -10px rgba(15, 20, 32, 0.18),
     inset 0 1px 0 0 #ffffff;
 }
 
 html.dark .liquid-glass-floating-nav {
-  background: linear-gradient(180deg, rgba(13, 11, 18, 0.96) 0%, rgba(6, 5, 10, 0.95) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--humdam-dark-surface) 96%, transparent) 0%, color-mix(in srgb, var(--humdam-dark-bg) 95%, transparent) 100%);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1.25px solid rgba(185, 165, 214, 0.28);
+  border: 1.25px solid color-mix(in srgb, var(--humdam-accent-light) 28%, transparent);
   box-shadow:
     0 20px 44px -10px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 0 rgba(185, 165, 214, 0.20);
+    inset 0 1px 0 0 color-mix(in srgb, var(--humdam-accent-light) 20%, transparent);
 }
 
 /* Dynamic Accent Helpers */
 .humdam-accent-btn {
   background: linear-gradient(135deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
   color: #ffffff;
-  border: 1px solid rgba(185, 165, 214, 0.45);
+  border: 1px solid color-mix(in srgb, var(--humdam-accent-light) 45%, transparent);
   box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--humdam-accent-dark) 50%, transparent);
+}
+
+html.dark .humdam-accent-btn {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--humdam-accent) 82%, #ffffff) 0%, var(--humdam-accent) 100%);
 }
 
 .humdam-accent-btn:hover {
@@ -241,17 +296,17 @@ html.dark .humdam-accent-text {
 
 .humdam-accent-soft {
   background-color: var(--humdam-accent-soft);
-  border-color: color-mix(in srgb, var(--humdam-accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--humdam-accent) 42%, transparent);
 }
 
 html.dark .humdam-accent-soft {
   background-color: color-mix(in srgb, var(--humdam-accent-light) 16%, transparent);
-  border-color: color-mix(in srgb, var(--humdam-accent-light) 46%, transparent);
+  border-color: color-mix(in srgb, var(--humdam-accent-light) 48%, transparent);
 }
 
 .liquid-glass-fab {
   background: linear-gradient(135deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border: 1.5px solid color-mix(in srgb, var(--humdam-accent-spark) 72%, rgba(255, 255, 255, 0.85));
   box-shadow:
     0 12px 28px -6px color-mix(in srgb, var(--humdam-accent-dark) 58%, transparent),
     0 4px 12px -2px color-mix(in srgb, var(--humdam-accent-light) 32%, transparent);

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#493052</color>
-    <color name="humdam_primary">#493052</color>
-    <color name="humdam_secondary">#B9A5D6</color>
-    <color name="humdam_accent">#A8C9B5</color>
-    <color name="humdam_amoled_black">#000000</color>
-    <color name="humdam_dark_bg">#000000</color>
-    <color name="humdam_dark_surface">#0D0B12</color>
-    <color name="humdam_light_bg">#F7F4F8</color>
+    <color name="ic_launcher_background">#030407</color>
+    <color name="humdam_primary">#1558C9</color>
+    <color name="humdam_secondary">#7CB2FF</color>
+    <color name="humdam_accent">#D4FF24</color>
+    <color name="humdam_amoled_black">#030407</color>
+    <color name="humdam_dark_bg">#030407</color>
+    <color name="humdam_dark_surface">#0B111E</color>
+    <color name="humdam_light_bg">#F2F6FD</color>
 </resources>

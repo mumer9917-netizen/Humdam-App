@@ -155,10 +155,13 @@ import com.humdam.app.ui.theme.LiquidGlassFab
 import com.humdam.app.ui.theme.LiquidGlassInsetSurface
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
+import com.humdam.app.ui.theme.LocalHumdamAccentPalette
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentButtonGradient
 import com.humdam.app.ui.theme.accentDarkColor
 import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
+import com.humdam.app.ui.theme.accentReadableSparkColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.util.CheckInReplyCategory
 import com.humdam.app.util.DeviceTimeManager
@@ -940,7 +943,9 @@ private fun PinPadKey(
         darkTheme -> Color.White.copy(alpha = 0.11f)
         else -> Color.White.copy(alpha = 0.72f)
     }
-    val border = if (darkTheme) HumdamColors.SoftLavender.copy(alpha = 0.26f) else HumdamColors.DeepPlum.copy(alpha = 0.22f)
+    val activePalette = LocalHumdamAccentPalette.current
+    val primaryTint = accentPrimaryColor(activePalette, darkTheme)
+    val border = primaryTint.copy(alpha = if (darkTheme) 0.30f else 0.22f)
     Box(
         modifier = modifier
             .heightIn(min = 56.dp)
@@ -1219,8 +1224,9 @@ private fun MainHumdamApp(
         )
     }
 
-    val pillContainerBg = if (darkTheme) HumdamColors.DarkSurfaceHigh.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.82f)
-    val pillContainerBorder = if (darkTheme) HumdamColors.SoftLavender.copy(alpha = 0.28f) else HumdamColors.DeepPlum.copy(alpha = 0.22f)
+    val pillContainerBg = if (darkTheme) Color(prefs.accentPalette.darkSurfaceHex).copy(alpha = 0.88f) else Color.White.copy(alpha = 0.84f)
+    val pillContainerBorder = accentPrimary.copy(alpha = if (darkTheme) 0.32f else 0.24f)
+    val activePillGradient = accentButtonGradient(prefs.accentPalette, darkTheme)
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -1270,7 +1276,7 @@ private fun MainHumdamApp(
                             val selected = prefs.languageMode == mode
                             val pillMod = if (selected) {
                                 Modifier.background(
-                                    Brush.linearGradient(listOf(accentFill, accentDark)),
+                                    Brush.linearGradient(activePillGradient),
                                     RoundedCornerShape(50)
                                 )
                             } else {
@@ -1316,7 +1322,7 @@ private fun MainHumdamApp(
                                 .clip(RoundedCornerShape(50))
                                 .then(
                                     if (lightSelected) Modifier.background(
-                                        Brush.linearGradient(listOf(accentFill, accentDark)),
+                                        Brush.linearGradient(activePillGradient),
                                         RoundedCornerShape(50)
                                     ) else Modifier
                                 )
@@ -1341,7 +1347,7 @@ private fun MainHumdamApp(
                                 .clip(RoundedCornerShape(50))
                                 .then(
                                     if (!lightSelected) Modifier.background(
-                                        Brush.linearGradient(listOf(accentFill, accentDark)),
+                                        Brush.linearGradient(activePillGradient),
                                         RoundedCornerShape(50)
                                     ) else Modifier
                                 )
@@ -1368,7 +1374,7 @@ private fun MainHumdamApp(
                             .then(
                                 if (showSettings && activeLegalSection == null) {
                                     Modifier.background(
-                                        Brush.linearGradient(listOf(accentFill, accentDark)),
+                                        Brush.linearGradient(activePillGradient),
                                         RoundedCornerShape(13.dp)
                                     )
                                 } else {
@@ -1949,8 +1955,8 @@ private fun MainHumdamApp(
 
     if (showQuickActions) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        val mintTint = if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
-        val lavenderTint = if (darkTheme) HumdamColors.SoftLavender else HumdamColors.DeepPlum
+        val mintTint = accentReadableSparkColor(prefs.accentPalette, darkTheme)
+        val lavenderTint = accentPrimary
         ModalBottomSheet(
             onDismissRequest = { showQuickActions = false },
             sheetState = sheetState,
@@ -1962,10 +1968,7 @@ private fun MainHumdamApp(
                         .padding(top = 12.dp, bottom = 6.dp)
                         .size(width = 44.dp, height = 4.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(
-                            if (darkTheme) HumdamColors.SoftLavender.copy(alpha = 0.45f)
-                            else HumdamColors.DeepPlum.copy(alpha = 0.24f)
-                        )
+                        .background(accentPrimary.copy(alpha = if (darkTheme) 0.45f else 0.24f))
                 )
             }
         ) {

@@ -2,7 +2,13 @@ export type LanguageMode = 'ur' | 'en';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 
-export type AccentPaletteId = 'plum' | 'sage' | 'lavender' | 'sand' | 'rose';
+export type AccentPaletteId =
+  | 'cobalt_lime'
+  | 'orchid_eggplant'
+  | 'sage_burgundy'
+  | 'emerald_tangerine'
+  | 'navy_coral'
+  | 'jet_cherry';
 
 export type EnglishTypographyStyle = 'modern' | 'rounded' | 'editorial';
 

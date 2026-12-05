@@ -71,10 +71,17 @@ export function verifyUserRecoveryKey(
 }
 
 function normalizeAccentPalette(raw: unknown): AccentPaletteId {
-  if (raw === 'sage' || raw === 'lavender' || raw === 'sand' || raw === 'rose') {
+  if (
+    raw === 'cobalt_lime' ||
+    raw === 'orchid_eggplant' ||
+    raw === 'sage_burgundy' ||
+    raw === 'emerald_tangerine' ||
+    raw === 'navy_coral' ||
+    raw === 'jet_cherry'
+  ) {
     return raw;
   }
-  return 'plum';
+  return 'cobalt_lime';
 }
 
 export function migrateLegacyPinPreferences(prefs: UserPreferences): UserPreferences {
@@ -155,7 +162,7 @@ export function createDefaultState(): HumdamAppState {
       // First launch starts in English cleanly
       language: 'en',
       theme: 'system',
-      accentPalette: 'plum',
+      accentPalette: 'cobalt_lime',
       englishFont: 'modern',
       conversationStyle: 'friendly',
       fontScale: 1,

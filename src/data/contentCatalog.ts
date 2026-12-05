@@ -54,45 +54,66 @@ export interface AccentPaletteMeta {
   id: AccentPaletteId;
   nameEn: string;
   nameUr: string;
+  baseHex: string;
   swatchHex: string;
   darkSwatchHex: string;
+  sparkHex: string;
 }
 
 export const ACCENT_PALETTES: AccentPaletteMeta[] = [
   {
-    id: 'plum',
-    nameEn: 'Deep Plum',
-    nameUr: 'گہرا آلوچہ',
-    swatchHex: '#493052',
-    darkSwatchHex: '#331F3A',
+    id: 'cobalt_lime',
+    nameEn: 'Midnight Cobalt',
+    nameUr: 'مڈنائٹ کوبالٹ',
+    baseHex: '#030407',
+    swatchHex: '#1558C9',
+    darkSwatchHex: '#0A327A',
+    sparkHex: '#D4FF24',
   },
   {
-    id: 'sage',
-    nameEn: 'Soft Sage Green',
-    nameUr: 'نرم سبز',
-    swatchHex: '#2E7D6B',
-    darkSwatchHex: '#1B5E4E',
+    id: 'orchid_eggplant',
+    nameEn: 'Orchid Eggplant',
+    nameUr: 'آرکید ایگ پلانٹ',
+    baseHex: '#400849',
+    swatchHex: '#E780DE',
+    darkSwatchHex: '#28042F',
+    sparkHex: '#FF5A0A',
   },
   {
-    id: 'lavender',
-    nameEn: 'Serene Lavender',
-    nameUr: 'ہلکا بنفشی',
-    swatchHex: '#7C69EF',
-    darkSwatchHex: '#5243AA',
+    id: 'sage_burgundy',
+    nameEn: 'Sage & Burgundy',
+    nameUr: 'سیج برگنڈی',
+    baseHex: '#A5A79B',
+    swatchHex: '#EAD2B5',
+    darkSwatchHex: '#390504',
+    sparkHex: '#590907',
   },
   {
-    id: 'sand',
-    nameEn: 'Warm Sand',
-    nameUr: 'گرم ریتلا',
-    swatchHex: '#B47B44',
-    darkSwatchHex: '#8C5A2B',
+    id: 'emerald_tangerine',
+    nameEn: 'Emerald Citrus',
+    nameUr: 'زمردی کینو',
+    baseHex: '#0F5C45',
+    swatchHex: '#FFFFFF',
+    darkSwatchHex: '#083B2B',
+    sparkHex: '#F28C28',
   },
   {
-    id: 'rose',
-    nameEn: 'Gentle Rose',
-    nameUr: 'نرم گلابی',
-    swatchHex: '#C95D78',
-    darkSwatchHex: '#9A3B54',
+    id: 'navy_coral',
+    nameEn: 'Ink Navy & Coral',
+    nameUr: 'انک نیوی کورل',
+    baseHex: '#141B2D',
+    swatchHex: '#F4F1EA',
+    darkSwatchHex: '#0B101D',
+    sparkHex: '#FF5A4E',
+  },
+  {
+    id: 'jet_cherry',
+    nameEn: 'Jet Cherry',
+    nameUr: 'جیٹ بلیک چیری',
+    baseHex: '#0B0B0C',
+    swatchHex: '#888993',
+    darkSwatchHex: '#8A081D',
+    sparkHex: '#C8102E',
   },
 ];
 

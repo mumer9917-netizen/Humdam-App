@@ -64,7 +64,7 @@ jobs:
         run: |
           mkdir -p dist-apk
           DEBUG_APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
-          cp "$DEBUG_APK" dist-apk/Humdam-v4.2.2-Debug.apk
+          cp "$DEBUG_APK" dist-apk/Humdam-v4.2.3-Debug.apk
           ls -lh dist-apk/
 
       - name: Decode Optional Release Signing Keystore
@@ -103,23 +103,23 @@ jobs:
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && hashFiles('dist-apk/Humdam-v4.2.2-Debug.apk') != '' }}
+        if: ${{ !cancelled() && hashFiles('dist-apk/Humdam-v4.2.3-Debug.apk') != '' }}
         with:
-          name: humdam-v4.2.2-debug-apk
-          path: dist-apk/Humdam-v4.2.2-Debug.apk
+          name: humdam-v4.2.3-debug-apk
+          path: dist-apk/Humdam-v4.2.3-Debug.apk
           if-no-files-found: error
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: humdam-v4.2.2-release-apk
+          name: humdam-v4.2.3-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
       - name: Upload Release AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: humdam-v4.2.2-release-aab
+          name: humdam-v4.2.3-release-aab
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 
@@ -127,29 +127,29 @@ jobs:
         if: github.event_name != 'pull_request' && steps.signing.outputs.signed == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v4.2.2
-          name: Humdam v4.2.2 (Signed Release APK)
+          tag_name: v4.2.3
+          name: Humdam v4.2.3 (Signed Release APK)
           draft: false
           prerelease: false
           generate_release_notes: true
           files: |
             dist-apk/Humdam.apk
-            dist-apk/Humdam-v4.2.2-Debug.apk
+            dist-apk/Humdam-v4.2.3-Debug.apk
 
       - name: Publish Debug-Signed Pre-Release APK to GitHub Release
         if: github.event_name != 'pull_request' && steps.signing.outputs.signed != 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v4.2.2-debug
-          name: Humdam v4.2.2 (Debug-Signed Installable APK)
+          tag_name: v4.2.3-debug
+          name: Humdam v4.2.3 (Debug-Signed Installable APK)
           body: |
             Direct installable Android APK built from verified source code.
-            - **File:** `Humdam-v4.2.2-Debug.apk` (Debug-signed so you can install directly on Android phones)
+            - **File:** `Humdam-v4.2.3-Debug.apk` (Debug-signed so you can install directly on Android phones)
             - **Note:** Release APK/AAB require signing secrets (`HUMDAM_KEYSTORE_BASE64`, `HUMDAM_KEYSTORE_PASSWORD`, `HUMDAM_KEY_ALIAS`, `HUMDAM_KEY_PASSWORD`) in GitHub Actions Secrets to publish a signed production release.
           draft: false
           prerelease: true
           files: |
-            dist-apk/Humdam-v4.2.2-Debug.apk
+            dist-apk/Humdam-v4.2.3-Debug.apk
 
       - name: Upload Lint Report (on failure)
         uses: actions/upload-artifact@v4

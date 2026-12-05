@@ -496,7 +496,7 @@ private fun buildWeeklySummaryPdfBytes(report: WeeklyProgressReportData): ByteAr
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     val headingPaint = Paint().apply {
-        color = android.graphics.Color.parseColor("#493052")
+        color = android.graphics.Color.parseColor("#1558C9")
         textSize = 14f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }

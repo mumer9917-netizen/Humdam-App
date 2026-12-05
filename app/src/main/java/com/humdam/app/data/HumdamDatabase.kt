@@ -105,19 +105,102 @@ enum class AccentPalette(
     val titleUr: String,
     val primaryHex: Long,
     val darkHex: Long,
-    val lightTintHex: Long
+    val lightTintHex: Long,
+    val baseHex: Long,
+    val secondaryHex: Long,
+    val sparkHex: Long,
+    val lightBgHex: Long,
+    val darkBgHex: Long,
+    val darkSurfaceHex: Long
 ) {
-    PLUM("plum", "Deep Plum", "گہرا آلوچہ", 0xFF493052, 0xFF331F3A, 0xFFB9A5D6),
-    SAGE("sage", "Sage Mint", "سیج منٹ", 0xFF3A6B56, 0xFF244939, 0xFFA8C9B5),
-    LAVENDER("lavender", "Soft Lavender", "نرم بنفشی", 0xFF6B538C, 0xFF4E3A69, 0xFFD1C2EA),
-    SAND("sand", "Warm Sand", "گرم ریتلا", 0xFF9C6635, 0xFF744821, 0xFFE8C39E),
-    ROSE("rose", "Velvet Rose", "مخملی گلابی", 0xFF9E4760, 0xFF752F44, 0xFFF2B5C6);
+    COBALT_LIME(
+        id = "cobalt_lime",
+        titleEn = "Midnight Cobalt",
+        titleUr = "مڈنائٹ کوبالٹ",
+        primaryHex = 0xFF1558C9,
+        darkHex = 0xFF0A327A,
+        lightTintHex = 0xFF7CB2FF,
+        baseHex = 0xFF030407,
+        secondaryHex = 0xFF1558C9,
+        sparkHex = 0xFFD4FF24,
+        lightBgHex = 0xFFF2F6FD,
+        darkBgHex = 0xFF030407,
+        darkSurfaceHex = 0xFF0B111E
+    ),
+    ORCHID_EGGPLANT(
+        id = "orchid_eggplant",
+        titleEn = "Orchid Eggplant",
+        titleUr = "آرکید ایگ پلانٹ",
+        primaryHex = 0xFF400849,
+        darkHex = 0xFF28042F,
+        lightTintHex = 0xFFE780DE,
+        baseHex = 0xFF400849,
+        secondaryHex = 0xFFE780DE,
+        sparkHex = 0xFFFF5A0A,
+        lightBgHex = 0xFFFCF4FC,
+        darkBgHex = 0xFF0A030D,
+        darkSurfaceHex = 0xFF17081C
+    ),
+    SAGE_BURGUNDY(
+        id = "sage_burgundy",
+        titleEn = "Sage & Burgundy",
+        titleUr = "سیج برگنڈی",
+        primaryHex = 0xFF590907,
+        darkHex = 0xFF390504,
+        lightTintHex = 0xFFEAD2B5,
+        baseHex = 0xFFA5A79B,
+        secondaryHex = 0xFFEAD2B5,
+        sparkHex = 0xFF590907,
+        lightBgHex = 0xFFFAF4EC,
+        darkBgHex = 0xFF0C0807,
+        darkSurfaceHex = 0xFF191210
+    ),
+    EMERALD_TANGERINE(
+        id = "emerald_tangerine",
+        titleEn = "Emerald Citrus",
+        titleUr = "زمردی کینو",
+        primaryHex = 0xFF0F5C45,
+        darkHex = 0xFF083B2B,
+        lightTintHex = 0xFF5CE0B1,
+        baseHex = 0xFF0F5C45,
+        secondaryHex = 0xFFFFFFFF,
+        sparkHex = 0xFFF28C28,
+        lightBgHex = 0xFFF5FBF8,
+        darkBgHex = 0xFF040B08,
+        darkSurfaceHex = 0xFF0A1813
+    ),
+    NAVY_CORAL(
+        id = "navy_coral",
+        titleEn = "Ink Navy & Coral",
+        titleUr = "انک نیوی کورل",
+        primaryHex = 0xFF141B2D,
+        darkHex = 0xFF0B101D,
+        lightTintHex = 0xFFFF8379,
+        baseHex = 0xFF141B2D,
+        secondaryHex = 0xFFF4F1EA,
+        sparkHex = 0xFFFF5A4E,
+        lightBgHex = 0xFFF4F1EA,
+        darkBgHex = 0xFF0B101C,
+        darkSurfaceHex = 0xFF141B2D
+    ),
+    JET_CHERRY(
+        id = "jet_cherry",
+        titleEn = "Jet Cherry",
+        titleUr = "جیٹ بلیک چیری",
+        primaryHex = 0xFFC8102E,
+        darkHex = 0xFF8A081D,
+        lightTintHex = 0xFFFF6E82,
+        baseHex = 0xFF0B0B0C,
+        secondaryHex = 0xFF888993,
+        sparkHex = 0xFFC8102E,
+        lightBgHex = 0xFFF4F4F6,
+        darkBgHex = 0xFF0B0B0C,
+        darkSurfaceHex = 0xFF161619
+    );
 
     companion object {
-        fun fromId(id: String?): AccentPalette = when (id?.lowercase()) {
-            "azure", "plum" -> PLUM
-            else -> entries.firstOrNull { it.id.equals(id, ignoreCase = true) } ?: PLUM
-        }
+        fun fromId(id: String?): AccentPalette =
+            entries.firstOrNull { it.id.equals(id, ignoreCase = true) } ?: COBALT_LIME
     }
 }
 
@@ -682,7 +765,7 @@ data class UserPrefs(
     val preferredName: String = "",
     val languageMode: LanguageMode = LanguageMode.ENGLISH,
     val themeMode: ThemeMode = ThemeMode.LIGHT,
-    val accentPalette: AccentPalette = AccentPalette.PLUM,
+    val accentPalette: AccentPalette = AccentPalette.COBALT_LIME,
     val englishFont: EnglishTypographyStyle = EnglishTypographyStyle.MODERN,
     val conversationStyle: ConversationStyle = ConversationStyle.FRIENDLY,
     val checkInsEnabled: Boolean = true,

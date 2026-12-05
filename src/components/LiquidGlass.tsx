@@ -52,7 +52,7 @@ export const LiquidGlassFab: React.FC<LiquidGlassFabProps> = ({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className={`liquid-glass-fab fixed z-30 flex h-14 w-14 items-center justify-center rounded-2xl text-white transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#493052] dark:focus-visible:outline-[#B9A5D6] ${className}`}
+      className={`liquid-glass-fab fixed z-30 flex h-14 w-14 items-center justify-center rounded-2xl text-white transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--humdam-accent)] dark:focus-visible:outline-[var(--humdam-accent-light)] ${className}`}
     >
       <Plus className="h-6 w-6 stroke-[2.5]" />
     </button>
@@ -103,7 +103,7 @@ export function FloatingGlassNavBar<T extends string>({
                 <span
                   aria-hidden="true"
                   className="absolute top-1 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full"
-                  style={{ backgroundColor: 'var(--humdam-accent)' }}
+                  style={{ backgroundColor: 'var(--humdam-accent-spark)' }}
                 />
               )}
               <Icon className="h-5 w-5 shrink-0" />
@@ -140,7 +140,11 @@ export const HumdamLogoBadge: React.FC<HumdamLogoBadgeProps> = ({
 
   return (
     <div
-      className={`${boxDims} ${className} shrink-0 flex items-center justify-center bg-[#493052] border border-white/65 dark:border-[#B9A5D6]/40 shadow-md overflow-hidden`}
+      className={`${boxDims} ${className} shrink-0 flex items-center justify-center border shadow-md overflow-hidden`}
+      style={{
+        background: 'linear-gradient(135deg, var(--humdam-accent), var(--humdam-accent-dark))',
+        borderColor: 'color-mix(in srgb, var(--humdam-accent-spark) 55%, rgba(255,255,255,0.65))',
+      }}
     >
       {imgError ? (
         <span className="font-urdu text-xl font-bold text-white leading-none">ہ</span>
@@ -254,7 +258,7 @@ export const LiquidGlassStatusBanner: React.FC<LiquidGlassStatusBannerProps> = (
   className = '',
 }) => {
   const toneStyles: Record<HumdamBannerTone, string> = {
-    info: 'bg-[#B9A5D6]/20 border-[#493052]/30 dark:border-[#B9A5D6]/40 text-[#302538] dark:text-[#F5F0F7]',
+    info: 'humdam-accent-soft border humdam-accent-text',
     success: 'bg-[#A8C9B5]/25 border-[#2E5E48]/35 dark:border-[#A8C9B5]/45 text-[#2E5E48] dark:text-[#A8C9B5]',
     warning: 'bg-amber-500/15 border-amber-600/40 text-amber-900 dark:text-amber-100',
     error: 'bg-rose-600/15 border-rose-600/40 text-rose-900 dark:text-rose-100',
@@ -310,7 +314,7 @@ export const HumdamSwitch: React.FC<HumdamSwitchProps> = ({
       aria-checked={checked}
       aria-label={ariaLabel}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border-2 p-0.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#493052] dark:focus-visible:outline-[#B9A5D6] ${
+      className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border-2 p-0.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--humdam-accent)] dark:focus-visible:outline-[var(--humdam-accent-light)] ${
         checked
           ? 'border-transparent'
           : 'bg-slate-300/80 dark:bg-slate-700/80 border-slate-500/45 dark:border-white/30'

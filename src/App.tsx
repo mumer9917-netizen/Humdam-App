@@ -186,7 +186,7 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-accent', accentPalette || 'plum');
+    root.setAttribute('data-accent', accentPalette || 'cobalt_lime');
     root.setAttribute('data-en-font', englishFont || 'modern');
     root.setAttribute('data-font-scale', String(fontScale ?? 1));
     root.setAttribute('data-high-contrast', highContrast ? 'true' : 'false');
@@ -737,7 +737,7 @@ export default function App() {
       {/* Friendly Notification Preview Banner */}
       {reminderBanner && (
         <div className="max-w-3xl w-full mx-auto px-4 pt-4">
-          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3 ring-2 ring-[#493052]/35 dark:ring-[#B9A5D6]/45">
+          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3 ring-2 ring-[var(--humdam-accent)]/35 dark:ring-[var(--humdam-accent-light)]/45">
             <div className="flex items-start gap-3">
               <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" />
               <div>
@@ -967,7 +967,7 @@ export default function App() {
               <div className="flex justify-center sm:hidden -mt-1">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-11 rounded-full bg-[#493052]/25 dark:bg-[#B9A5D6]/35"
+                  className="h-1.5 w-11 rounded-full bg-slate-900/20 dark:bg-white/30"
                 />
               </div>
 
@@ -975,10 +975,10 @@ export default function App() {
                 <div className="flex items-center gap-2.5">
                   <HumdamLogoBadge size="sm" />
                   <div>
-                    <h2 className="text-base font-bold text-[#302538] dark:text-[#F5F0F7]">
+                    <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                       {language === 'en' ? 'Quick Actions' : 'فوری عمل'}
                     </h2>
-                    <p className="text-[11px] text-[#5C4F66] dark:text-[#C8BED1]">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300">
                       {language === 'en'
                         ? 'Jump straight to any offline companion tool'
                         : 'کسی بھی آف لائن سہولت پر فوراً جائیں'}
@@ -989,7 +989,7 @@ export default function App() {
                   type="button"
                   onClick={() => setShowQuickActionSheet(false)}
                   aria-label="Close"
-                  className="min-h-[38px] min-w-[38px] rounded-xl bg-white/60 dark:bg-white/10 border border-[#493052]/15 dark:border-[#B9A5D6]/25 flex items-center justify-center text-[#5C4F66] dark:text-[#C8BED1]"
+                  className="min-h-[38px] min-w-[38px] rounded-xl bg-white/70 dark:bg-white/10 border border-slate-900/15 dark:border-white/20 flex items-center justify-center text-slate-600 dark:text-slate-200"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1002,7 +1002,7 @@ export default function App() {
                     setActiveHub('mood_tracker');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <Smile className="h-4 w-4 humdam-accent-text" />
@@ -1016,7 +1016,7 @@ export default function App() {
                     setActiveHub('daily_timeline');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <CalendarClock className="h-4 w-4 humdam-accent-text" />
@@ -1030,7 +1030,7 @@ export default function App() {
                     setActiveHub('smart_voice');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <Mic className="h-4 w-4 humdam-accent-text" />
@@ -1044,7 +1044,7 @@ export default function App() {
                     setActiveHub('weekly_report');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <BarChart3 className="h-4 w-4 humdam-accent-text" />
@@ -1058,7 +1058,7 @@ export default function App() {
                     setActiveHub('trusted_contacts');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <PhoneCall className="h-4 w-4 humdam-accent-text" />
@@ -1073,7 +1073,7 @@ export default function App() {
                     setActiveTab('exercises');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <Accessibility className="h-4 w-4 humdam-accent-text" />
@@ -1089,7 +1089,7 @@ export default function App() {
                     setActiveTab('journal');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <BookHeart className="h-4 w-4 humdam-accent-text" />
@@ -1105,7 +1105,7 @@ export default function App() {
                     setActiveTab('capsules');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-[#F7F4F8]/90 dark:bg-white/8 border border-[#493052]/12 dark:border-[#B9A5D6]/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] transition-all"
+                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
                     <Mail className="h-4 w-4 humdam-accent-text" />
