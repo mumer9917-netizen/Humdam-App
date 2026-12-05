@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -18,10 +17,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -253,15 +253,15 @@ fun LegalAndFeaturesScreen(
                 )
             ),
             FeatureCategoryBlock(
-                titleEn = "5. Themes, RTL/LTR, Privacy Lock & Offline Backup",
+                titleEn = "5. Light & Dark Themes, RTL/LTR, Privacy Lock & Offline Backup",
                 titleUr = "5. تھیم، اردو/انگریزی، پرائیویسی لاک اور بیک اپ",
                 bulletsEn = listOf(
-                    "Pure AMOLED Black (#000000) Dark Mode & soft Daylight Light Mode paired with 5 accent palettes, adjustable font sizes, high contrast, and reduced motion.",
+                    "Minimalist neutral Light (#F4F5F8) & Dark (#0F1117) themes with single slate accent (#1E293B), adjustable font sizes, high contrast, and reduced motion.",
                     "Full bilingual Urdu (RTL with Noto Naskh Arabic font) and English (LTR) switching across every screen.",
                     "4-digit Privacy PIN, optional Biometric unlock, offline Security Question & 8-character Recovery Key, plus full JSON Backup & Merge/Replace Restore."
                 ),
                 bulletsUr = listOf(
-                    "خالص AMOLED سیاہ (#000000) ڈارک موڈ اور نرم لائٹ موڈ، 5 رنگوں کی تھیمز، فونٹ سائز، ہائی کنٹراسٹ اور کم حرکت کے اختیارات۔",
+                    "سادہ لائٹ (#F4F5F8) اور ڈارک (#0F1117) تھیمز، واضح فونٹ سائز، ہائی کنٹراسٹ اور کم حرکت کے اختیارات۔",
                     "مکمل اردو (RTL نستعلیق/نسخ فونٹ) اور انگریزی (LTR) کی فوری تبدیلی تمام اسکرینز پر۔",
                     "4 ہندسوں کا پرائیویسی پن، بائیومیٹرک ان لاک، آف لائن سیکیورٹی سوال و ریکوری کی، اور مکمل JSON بیک اپ و بحالی۔"
                 )
@@ -291,7 +291,7 @@ fun LegalAndFeaturesScreen(
             .fillMaxSize()
             .verticalScroll(scroll)
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         // Header Row with 48dp Back & Listen
         Row(
@@ -301,6 +301,7 @@ fun LegalAndFeaturesScreen(
         ) {
             LiquidGlassInsetSurface(
                 darkTheme = darkTheme,
+                showBorder = true,
                 contentPadding = PaddingValues(0.dp),
                 modifier = Modifier.size(48.dp)
             ) {
@@ -340,6 +341,7 @@ fun LegalAndFeaturesScreen(
             if (accessibilityHelper != null) {
                 LiquidGlassInsetSurface(
                     darkTheme = darkTheme,
+                    showBorder = true,
                     contentPadding = PaddingValues(0.dp),
                     modifier = Modifier
                         .size(48.dp)
@@ -405,10 +407,7 @@ fun LegalAndFeaturesScreen(
         }
 
         // Section Banner Summary Card
-        LiquidGlassCard(
-            darkTheme = darkTheme,
-            accentHighlight = if (activeSection == LegalSection.PRIVACY) mintAccent else accentPrimary
-        ) {
+        LiquidGlassCard(darkTheme = darkTheme) {
             Row(
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
@@ -417,11 +416,11 @@ fun LegalAndFeaturesScreen(
                     imageVector = when (activeSection) {
                         LegalSection.TERMS -> Icons.Rounded.Gavel
                         LegalSection.PRIVACY -> Icons.Rounded.PrivacyTip
-                        LegalSection.FEATURES -> Icons.Rounded.AutoAwesome
+                        LegalSection.FEATURES -> Icons.Rounded.FactCheck
                     },
                     contentDescription = null,
                     tint = if (activeSection == LegalSection.PRIVACY) mintAccent else accentPrimary,
-                    modifier = Modifier.size(26.dp)
+                    modifier = Modifier.size(22.dp)
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     UrduSafeText(
@@ -509,18 +508,18 @@ fun LegalAndFeaturesScreen(
                             color = accentPrimary,
                             modifier = Modifier.semantics { heading() }
                         )
-                        Spacer(Modifier.height(HumdamSpacing.sm))
-                        Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
+                        Spacer(Modifier.height(HumdamSpacing.md))
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             val items = if (isUrdu) block.bulletsUr else block.bulletsEn
-                            items.forEach { bullet ->
-                                LiquidGlassInsetSurface(
-                                    darkTheme = darkTheme,
-                                    contentPadding = PaddingValues(HumdamSpacing.md),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    UrduSafeText(
-                                        text = "• $bullet",
-                                        style = MaterialTheme.typography.bodyMedium
+                            items.forEachIndexed { idx, bullet ->
+                                UrduSafeText(
+                                    text = "• $bullet",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                if (idx < items.lastIndex) {
+                                    HorizontalDivider(
+                                        modifier = Modifier.padding(vertical = HumdamSpacing.md),
+                                        color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
                                     )
                                 }
                             }

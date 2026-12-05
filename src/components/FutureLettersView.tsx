@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, BellOff, Calendar, Clock, Lock, MailOpen, Sparkles, Trash2 } from 'lucide-react';
+import { Bell, BellOff, Calendar, Clock, Lock, MailOpen, Trash2 } from 'lucide-react';
 import type { FutureLetter, LanguageMode } from '../types/humdam';
 import {
   addDaysToToday,
@@ -49,7 +49,6 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
     }
   }, [openComposerInitially]);
 
-  // Keep live countdown badges fresh every minute
   useEffect(() => {
     const id = window.setInterval(() => setTick((t) => t + 1), 60000);
     return () => window.clearInterval(id);
@@ -117,7 +116,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
   const viewingLetter = letters.find((l) => l.id === activeLetterId);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 px-1">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -130,7 +129,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
           <p className="text-sm text-slate-600 dark:text-slate-300">
             <BiText
               language={language}
-              en="Seal warm notes inside frosted capsules until your chosen day arrives."
+              en="Seal warm notes inside private capsules until your chosen day arrives."
               ur="آنے والے کل کے لیے پیار بھرے خطوط تاریخ مقرر کر کے مقفل کریں"
             />
           </p>
@@ -139,7 +138,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
         <button
           type="button"
           onClick={() => setShowComposer((v) => !v)}
-          className="min-h-[44px] px-4 py-2 rounded-2xl humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
+          className="min-h-[42px] px-4 py-2 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
         >
           {showComposer
             ? language === 'en'
@@ -161,40 +160,42 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
 
       {/* Filter Bar (All / Ready / Sealed) */}
       {letters.length > 0 && (
-        <div className="grid grid-cols-3 gap-2">
-          {(
-            [
-              {
-                id: 'all',
-                en: `All (${letters.length})`,
-                ur: `سب (${letters.length})`,
-              },
-              {
-                id: 'ready',
-                en: `Ready (${readyLetters.length})`,
-                ur: `تیار (${readyLetters.length})`,
-              },
-              {
-                id: 'sealed',
-                en: `Sealed (${sealedLetters.length})`,
-                ur: `مقفل (${sealedLetters.length})`,
-              },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilterMode(tab.id)}
-              className={`min-h-[40px] px-2.5 rounded-xl text-xs font-semibold text-center border transition-colors ${
-                filterMode === tab.id
-                  ? 'humdam-accent-btn'
-                  : 'bg-white/65 dark:bg-white/10 border-[#493052]/12 dark:border-[#B9A5D6]/20 text-[#302538] dark:text-[#F5F0F7]'
-              }`}
-            >
-              {language === 'en' ? tab.en : tab.ur}
-            </button>
-          ))}
-        </div>
+        <LiquidGlassCard className="p-2">
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                {
+                  id: 'all',
+                  en: `All (${letters.length})`,
+                  ur: `سب (${letters.length})`,
+                },
+                {
+                  id: 'ready',
+                  en: `Ready (${readyLetters.length})`,
+                  ur: `تیار (${readyLetters.length})`,
+                },
+                {
+                  id: 'sealed',
+                  en: `Sealed (${sealedLetters.length})`,
+                  ur: `مقفل (${sealedLetters.length})`,
+                },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilterMode(tab.id)}
+                className={`min-h-[38px] px-2.5 rounded-lg text-xs font-semibold text-center transition-colors duration-150 ease-out ${
+                  filterMode === tab.id
+                    ? 'humdam-accent-btn'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]'
+                }`}
+              >
+                {language === 'en' ? tab.en : tab.ur}
+              </button>
+            ))}
+          </div>
+        </LiquidGlassCard>
       )}
 
       {showComposer && (
@@ -209,7 +210,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                   ? 'Letter title (e.g., To me next season)'
                   : 'خط کا عنوان (مثلاً: اگلے موسم کے میرے نام)'
               }
-              className="w-full min-h-[46px] px-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6]"
+              className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200"
             />
 
             <textarea
@@ -221,12 +222,12 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                   ? 'Dear future me, hope your day is calm and bright...'
                   : 'پیارے مستقبل کے میں، امید ہے آج تم مسکرا رہے ہو...'
               }
-              className="w-full p-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6] leading-relaxed"
+              className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200 leading-relaxed"
             />
 
             <div className="space-y-2.5 pt-1">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
-                <Calendar className="h-4 w-4 humdam-accent-text" />
+                <Calendar className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 <span>
                   {language === 'en' ? 'Choose Unlock Date' : 'خط کھلنے کی تاریخ منتخب کریں'}
                 </span>
@@ -241,10 +242,10 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                       key={p.days}
                       type="button"
                       onClick={() => setUnlockDate(target)}
-                      className={`min-h-[38px] px-3 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
+                      className={`min-h-[38px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out whitespace-nowrap ${
                         active
                           ? 'humdam-accent-btn'
-                          : 'bg-white/60 dark:bg-white/10 text-slate-800 dark:text-slate-100 border-white/80 dark:border-white/20'
+                          : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-[#2A303C]'
                       }`}
                     >
                       {language === 'en' ? p.en : p.ur}
@@ -257,7 +258,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                   min={today}
                   value={unlockDate}
                   onChange={(e) => setUnlockDate(e.target.value)}
-                  className="min-h-[38px] px-3 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-medium text-slate-900 dark:text-white tabular-nums"
+                  className="min-h-[38px] px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-medium text-slate-900 dark:text-white tabular-nums"
                 />
               </div>
 
@@ -265,16 +266,16 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setReminderOnSeal((v) => !v)}
-                  className={`min-h-[38px] px-3.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 transition-colors ${
+                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-colors duration-150 ease-out ${
                     reminderOnSeal
-                      ? 'humdam-accent-soft humdam-accent-text'
-                      : 'bg-white/60 dark:bg-white/10 border-white/80 dark:border-white/20 text-slate-700 dark:text-slate-200'
+                      ? 'humdam-accent-btn'
+                      : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {reminderOnSeal ? (
-                    <Bell className="h-3.5 w-3.5" />
+                    <Bell className="h-4 w-4" strokeWidth={1.75} />
                   ) : (
-                    <BellOff className="h-3.5 w-3.5" />
+                    <BellOff className="h-4 w-4" strokeWidth={1.75} />
                   )}
                   <span>
                     {language === 'en'
@@ -293,7 +294,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
               <button
                 type="submit"
                 disabled={!content.trim()}
-                className="min-h-[46px] px-6 rounded-2xl humdam-accent-btn text-sm font-semibold disabled:opacity-45 disabled:cursor-not-allowed transition-all"
+                className="min-h-[44px] px-6 rounded-lg humdam-accent-btn text-sm font-semibold disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {language === 'en' ? 'Seal Time Capsule' : 'ٹائم کیپسول مقفل کریں'}
               </button>
@@ -302,19 +303,19 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
         </LiquidGlassCard>
       )}
 
-      {/* Smooth Reveal Card when Opened */}
+      {/* Reveal Card when Opened */}
       {viewingLetter && (
-        <LiquidGlassCard as="article" className="p-6 sm:p-7 space-y-4 ring-2 ring-[#2E5E48]/45 dark:ring-[#A8C9B5]/60">
-          <div className="flex items-start justify-between gap-3 border-b border-slate-400/20 dark:border-white/15 pb-3">
+        <LiquidGlassCard as="article" className="p-6 sm:p-7 space-y-4 border-emerald-500/50">
+          <div className="flex items-start justify-between gap-3 border-b border-[#E5E7EB] dark:border-[#262A34] pb-3">
             <div className="space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2E5E48] dark:text-[#A8C9B5]">
-                <Sparkles className="h-4 w-4" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                <MailOpen className="h-4 w-4" strokeWidth={1.75} />
                 <span>{language === 'en' ? 'Time Capsule Revealed' : 'ٹائم کیپسول کھل گیا'}</span>
               </div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 {viewingLetter.title}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {language === 'en' ? 'Written on' : 'تحریر کی تاریخ'}{' '}
                 {formatReadableDate(viewingLetter.createdAt, language)}
               </p>
@@ -322,7 +323,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveLetterId(null)}
-              className="min-h-[38px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold text-slate-800 dark:text-slate-100"
+              className="min-h-[38px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-100"
             >
               {language === 'en' ? 'Close' : 'بند کریں'}
             </button>
@@ -341,10 +342,10 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {readyLetters.map((letter) => (
-              <LiquidGlassCard key={letter.id} className="p-5 flex items-center justify-between gap-3 border-[#2E5E48]/35 dark:border-[#A8C9B5]/45">
+              <LiquidGlassCard key={letter.id} className="p-5 flex items-center justify-between gap-3 border-emerald-500/40">
                 <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 text-[#2E5E48] dark:text-[#A8C9B5] text-xs font-bold">
-                    <MailOpen className="h-4 w-4 shrink-0" />
+                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-bold">
+                    <MailOpen className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     <span>
                       {letter.openedAt
                         ? language === 'en'
@@ -358,7 +359,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                   <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">
                     {letter.title}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {formatReadableDate(letter.createdAt, language)}
                   </p>
                 </div>
@@ -370,7 +371,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                       onOpenLetter(letter.id);
                       setActiveLetterId(letter.id);
                     }}
-                    className="min-h-[40px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold whitespace-nowrap"
+                    className="min-h-[38px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold whitespace-nowrap"
                   >
                     {language === 'en' ? 'Reveal' : 'کھولیں'}
                   </button>
@@ -382,9 +383,9 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                         : setConfirmDeleteId(letter.id)
                     }
                     aria-label="Delete letter"
-                    className="min-h-[40px] min-w-[40px] rounded-xl text-slate-500 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center"
+                    className="min-h-[38px] min-w-[38px] rounded-lg text-slate-500 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center transition-colors duration-150 ease-out"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                 </div>
               </LiquidGlassCard>
@@ -393,7 +394,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
         </div>
       )}
 
-      {/* Sealed Envelope Cards with Live Countdown Badges */}
+      {/* Sealed Envelope Cards */}
       {filterMode !== 'ready' && (
         <div className="space-y-3">
           <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 px-1">
@@ -417,7 +418,7 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 text-xs font-bold humdam-accent-text">
-                          <Lock className="h-3.5 w-3.5 shrink-0" />
+                          <Lock className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                           <span>{language === 'en' ? 'Sealed Envelope' : 'مقفل لفافہ'}</span>
                         </div>
                         <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">
@@ -433,14 +434,14 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                               onDeleteLetter(letter.id);
                               setConfirmDeleteId(null);
                             }}
-                            className="min-h-[34px] px-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold"
+                            className="min-h-[34px] px-2.5 rounded-lg bg-rose-600 text-white text-xs font-semibold"
                           >
                             {language === 'en' ? 'Delete' : 'حذف'}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="min-h-[34px] px-2.5 rounded-xl bg-white/65 dark:bg-white/10 text-xs"
+                            className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs"
                           >
                             {language === 'en' ? 'Cancel' : 'نہیں'}
                           </button>
@@ -463,16 +464,16 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                                   ? 'یاددہانی آن'
                                   : 'یاددہانی بند'
                               }
-                              className={`min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center transition-colors ${
+                              className={`min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center transition-colors duration-150 ease-out ${
                                 reminderOn
-                                  ? 'humdam-accent-soft humdam-accent-text'
+                                  ? 'bg-[#F1F5F9] dark:bg-[#21252F] humdam-accent-text'
                                   : 'text-slate-400 dark:text-slate-500 hover:text-slate-700'
                               }`}
                             >
                               {reminderOn ? (
-                                <Bell className="h-4 w-4" />
+                                <Bell className="h-4 w-4" strokeWidth={1.75} />
                               ) : (
-                                <BellOff className="h-4 w-4" />
+                                <BellOff className="h-4 w-4" strokeWidth={1.75} />
                               )}
                             </button>
                           )}
@@ -480,23 +481,22 @@ export const FutureLettersView: React.FC<FutureLettersViewProps> = ({
                             type="button"
                             onClick={() => setConfirmDeleteId(letter.id)}
                             aria-label="Delete sealed letter"
-                            className="min-h-[38px] min-w-[38px] rounded-xl text-slate-500 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center"
+                            className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-rose-600 dark:text-slate-300 flex items-center justify-center transition-colors duration-150 ease-out"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                           </button>
                         </div>
                       )}
                     </div>
 
-                    {/* Live Countdown Badge & Unlock Date */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-400/15 dark:border-white/10">
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl humdam-accent-soft border text-xs font-bold humdam-accent-text tabular-nums" dir="ltr">
-                        <Clock className="h-3.5 w-3.5" />
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E5E7EB] dark:border-[#262A34]">
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-bold humdam-accent-text tabular-nums" dir="ltr">
+                        <Clock className="h-4 w-4" strokeWidth={1.75} />
                         <span>
                           {cd.days}d : {cd.hours}h : {cd.mins}m
                         </span>
                       </div>
-                      <span className="text-xs text-slate-600 dark:text-slate-300 tabular-nums" dir="ltr">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums" dir="ltr">
                         {language === 'en' ? 'Unlocks' : 'تاریخ'}: {letter.unlockDate}
                       </span>
                     </div>

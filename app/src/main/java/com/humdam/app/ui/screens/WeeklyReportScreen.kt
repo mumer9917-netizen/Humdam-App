@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -61,13 +60,13 @@ import com.humdam.app.data.ExerciseLogEntity
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.data.MoodEntryEntity
 import com.humdam.app.ui.theme.HumdamBannerTone
+import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassBentoTile
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
 import com.humdam.app.ui.theme.LiquidGlassChip
 import com.humdam.app.ui.theme.LiquidGlassEmptyState
-import com.humdam.app.ui.theme.LiquidGlassInsetSurface
 import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassProgressBar
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
@@ -98,7 +97,7 @@ fun WeeklyReportScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val isUrdu = languageMode == LanguageMode.URDU
-    val accentPrimary = accentPrimaryColor(accentPalette)
+    val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
     val today = remember { LocalDate.now() }
     val weekStarts = remember(today) { Phase2Analytics.availableWeekStarts(today, weeksCount = 12) }
 
@@ -158,7 +157,7 @@ fun WeeklyReportScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -269,67 +268,71 @@ fun WeeklyReportScreen(
                 }
             )
         } else {
-            // Bento Summary Metrics
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
-            ) {
-                LiquidGlassBentoTile(
-                    title = if (isUrdu) "غالب موڈ" else "Dominant Mood",
-                    value = report.dominantMood?.let {
-                        if (isUrdu) it.labelUr else it.labelEn
-                    } ?: (if (isUrdu) "${report.moodEntriesCount} بار" else "—"),
-                    subtitle = if (isUrdu) "${report.moodEntriesCount} موڈ اندراج" else "${report.moodEntriesCount} mood logs",
-                    icon = Icons.Rounded.Mood,
-                    selected = true,
-                    darkTheme = darkTheme,
-                    accentPalette = accentPalette,
-                    onClick = {},
-                    modifier = Modifier.weight(1f)
-                )
-                LiquidGlassBentoTile(
-                    title = if (isUrdu) "ڈائری و آواز" else "Diary & Voice",
-                    value = "${report.diaryTextCount + report.voiceNoteCount}",
-                    subtitle = if (isUrdu) "${report.diaryTextCount} تحریر · ${report.voiceNoteCount} آواز" else "${report.diaryTextCount} text · ${report.voiceNoteCount} voice",
-                    icon = Icons.Rounded.Book,
-                    selected = false,
-                    darkTheme = darkTheme,
-                    accentPalette = accentPalette,
-                    onClick = {},
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            // Bento Summary Metrics inside unified surface
+            LiquidGlassCard(darkTheme = darkTheme) {
+                Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
+                    ) {
+                        LiquidGlassBentoTile(
+                            title = if (isUrdu) "غالب موڈ" else "Dominant Mood",
+                            value = report.dominantMood?.let {
+                                if (isUrdu) it.labelUr else it.labelEn
+                            } ?: (if (isUrdu) "${report.moodEntriesCount} بار" else "—"),
+                            subtitle = if (isUrdu) "${report.moodEntriesCount} موڈ اندراج" else "${report.moodEntriesCount} mood logs",
+                            icon = Icons.Rounded.Mood,
+                            selected = false,
+                            darkTheme = darkTheme,
+                            accentPalette = accentPalette,
+                            onClick = {},
+                            modifier = Modifier.weight(1f)
+                        )
+                        LiquidGlassBentoTile(
+                            title = if (isUrdu) "ڈائری و آواز" else "Diary & Voice",
+                            value = "${report.diaryTextCount + report.voiceNoteCount}",
+                            subtitle = if (isUrdu) "${report.diaryTextCount} تحریر · ${report.voiceNoteCount} آواز" else "${report.diaryTextCount} text · ${report.voiceNoteCount} voice",
+                            icon = Icons.Rounded.Book,
+                            selected = false,
+                            darkTheme = darkTheme,
+                            accentPalette = accentPalette,
+                            onClick = {},
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
-            ) {
-                LiquidGlassBentoTile(
-                    title = if (isUrdu) "مکمل ورزشیں" else "Exercises Done",
-                    value = "${report.exercisesCompletedCount}",
-                    subtitle = if (isUrdu) "آسان و محفوظ سیشن" else "Adaptive sessions",
-                    icon = Icons.Rounded.AccessibilityNew,
-                    selected = false,
-                    darkTheme = darkTheme,
-                    accentPalette = accentPalette,
-                    onClick = {},
-                    modifier = Modifier.weight(1f)
-                )
-                LiquidGlassBentoTile(
-                    title = if (isUrdu) "چیک ان و پانی" else "Check-Ins & Water",
-                    value = "${report.checkInsCount}",
-                    subtitle = if (isUrdu) {
-                        String.format(Locale.ENGLISH, "%.1f گلاس اوسط", report.averageWaterGlasses)
-                    } else {
-                        String.format(Locale.ENGLISH, "%.1f glasses avg/day", report.averageWaterGlasses)
-                    },
-                    icon = Icons.Rounded.WaterDrop,
-                    selected = false,
-                    darkTheme = darkTheme,
-                    accentPalette = accentPalette,
-                    onClick = {},
-                    modifier = Modifier.weight(1f)
-                )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
+                    ) {
+                        LiquidGlassBentoTile(
+                            title = if (isUrdu) "مکمل ورزشیں" else "Exercises Done",
+                            value = "${report.exercisesCompletedCount}",
+                            subtitle = if (isUrdu) "آسان و محفوظ سیشن" else "Adaptive sessions",
+                            icon = Icons.Rounded.AccessibilityNew,
+                            selected = false,
+                            darkTheme = darkTheme,
+                            accentPalette = accentPalette,
+                            onClick = {},
+                            modifier = Modifier.weight(1f)
+                        )
+                        LiquidGlassBentoTile(
+                            title = if (isUrdu) "چیک ان و پانی" else "Check-Ins & Water",
+                            value = "${report.checkInsCount}",
+                            subtitle = if (isUrdu) {
+                                String.format(Locale.ENGLISH, "%.1f گلاس اوسط", report.averageWaterGlasses)
+                            } else {
+                                String.format(Locale.ENGLISH, "%.1f glasses avg/day", report.averageWaterGlasses)
+                            },
+                            icon = Icons.Rounded.WaterDrop,
+                            selected = false,
+                            darkTheme = darkTheme,
+                            accentPalette = accentPalette,
+                            onClick = {},
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
             }
 
             // Daily Activity & Mood Chart Card
@@ -358,6 +361,7 @@ fun WeeklyReportScreen(
                         .height(130.dp)
                 ) {
                     val gap = 10.dp.toPx()
+                    val radiusPx = 4.dp.toPx()
                     val count = report.dailyBreakdown.size.coerceAtLeast(1)
                     val barW = ((size.width - gap * (count - 1)) / count).coerceAtLeast(6f)
                     report.dailyBreakdown.forEachIndexed { idx, day ->
@@ -366,7 +370,7 @@ fun WeeklyReportScreen(
                             color = trackColor,
                             topLeft = Offset(x, 0f),
                             size = Size(barW, size.height),
-                            cornerRadius = CornerRadius(barW / 2f, barW / 2f)
+                            cornerRadius = CornerRadius(radiusPx, radiusPx)
                         )
                         if (day.totalActivities > 0) {
                             val h = (size.height * (day.totalActivities.toFloat() / maxActs)).coerceAtLeast(16f)
@@ -374,7 +378,7 @@ fun WeeklyReportScreen(
                                 color = accentPrimary,
                                 topLeft = Offset(x, size.height - h),
                                 size = Size(barW, h),
-                                cornerRadius = CornerRadius(barW / 2f, barW / 2f)
+                                cornerRadius = CornerRadius(radiusPx, radiusPx)
                             )
                         }
                     }
@@ -468,7 +472,7 @@ fun WeeklyReportScreen(
                 }
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = HumdamSpacing.sm),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                    color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
                 )
                 LiquidGlassButton(
                     text = if (isUrdu) "PDF رپورٹ محفوظ کریں" else "Export Weekly PDF",
@@ -491,22 +495,22 @@ private fun buildWeeklySummaryPdfBytes(report: WeeklyProgressReportData): ByteAr
     val canvas = page.canvas
 
     val titlePaint = Paint().apply {
-        color = android.graphics.Color.parseColor("#302538")
+        color = android.graphics.Color.parseColor("#0F172A")
         textSize = 20f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     val headingPaint = Paint().apply {
-        color = android.graphics.Color.parseColor("#1558C9")
+        color = android.graphics.Color.parseColor("#1E293B")
         textSize = 14f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     val bodyPaint = Paint().apply {
-        color = android.graphics.Color.parseColor("#43364D")
+        color = android.graphics.Color.parseColor("#334155")
         textSize = 12f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
     }
     val notePaint = Paint().apply {
-        color = android.graphics.Color.parseColor("#5C4F66")
+        color = android.graphics.Color.parseColor("#475569")
         textSize = 10f
     }
 

@@ -1,13 +1,20 @@
-# Humdam (ہمدم) v4.2.0 — Phase 3 Production Release Notes
+# Humdam (ہمدم) v4.2.4 — Minimalist Redesign & Layout Release
 
 **Package ID:** `com.humdam.app`  
-**Version Code:** `6` | **Version Name:** `4.2.0`  
+**Version Code:** `10` | **Version Name:** `4.2.4`  
 **Android Compatibility:** Android 8.0+ (`minSdk = 26`, `targetSdk = 35`, `compileSdk = 35`)  
 **Offline Guarantee:** Zero `INTERNET` permission, zero telemetry, zero remote servers.
 
 ---
 
-## Highlights in v4.2.0
+## Highlights in v4.2.4
+
+1. **Minimalist Neutral UI Across Web & Native Android**:
+   - Neutral `#F4F5F8` light / `#0F1117` dark canvas, `#FFFFFF` / `#181B22` cards, single `#1E293B` slate accent, `1dp`/`1px` hairline dividers, nested corner hierarchy (`16dp` outer / `8dp` inner), `24dp` section spacing, consistent line icons, zero decorative gradients/glows, and zero looping animations.
+2. **Mobile Layout & Touch Fixes**:
+   - Fixed Diary button row so `"Save Privately"` and `"Record Voice"` stay crisp on one line (`maxLines = 1`), and expanded `navClearance` (`196.dp`) so bottom cards scroll cleanly past the floating navigation bar and Quick Actions FAB.
+
+## Previous Highlights (v4.2.0)
 
 1. **Safer Offline Backup Merge & Restore**:
    - Restoring with **Merge with Existing** now accurately preserves and deduplicates Exercise Logs, Micro Wins, Daily Habits, and Quote Favorites/Read state without resetting your Weekly Report or streak data, and prevents duplicate primary Trusted Contacts.

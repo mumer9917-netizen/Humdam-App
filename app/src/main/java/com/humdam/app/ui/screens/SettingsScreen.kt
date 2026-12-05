@@ -11,8 +11,6 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,22 +23,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessibilityNew
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Forum
@@ -49,7 +44,6 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.RestartAlt
@@ -59,6 +53,7 @@ import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -100,13 +95,11 @@ import com.humdam.app.data.UserPrefs
 import com.humdam.app.ui.theme.ExerciseVectorIcon
 import com.humdam.app.ui.theme.HumdamBannerTone
 import com.humdam.app.ui.theme.HumdamColors
-import com.humdam.app.ui.theme.HumdamRadius
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
 import com.humdam.app.ui.theme.LiquidGlassChip
 import com.humdam.app.ui.theme.LiquidGlassInsetSurface
-import com.humdam.app.ui.theme.LiquidGlassLoadingState
 import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassSectionHeader
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
@@ -114,7 +107,6 @@ import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LtrIsolated
 import com.humdam.app.ui.theme.UrduSafeText
 import com.humdam.app.ui.theme.accentPrimaryColor
-import com.humdam.app.ui.theme.accentSparkColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.ui.theme.humdamSwitchColors
 import com.humdam.app.util.HumdamNotificationWorker
@@ -254,7 +246,7 @@ fun SettingsScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         LiquidGlassSectionHeader(
             title = if (isUrdu) "ترتیبات اور تعارف" else "Settings & Preferences",
@@ -329,116 +321,7 @@ fun SettingsScreen(
             }
         }
 
-        // 2. Accent Color Picker (6 Custom Tri-Color Palettes)
-        LiquidGlassCard(darkTheme = darkTheme) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm),
-                modifier = Modifier.semantics { heading() }
-            ) {
-                Icon(Icons.Rounded.Palette, contentDescription = null, tint = accentPrimary)
-                UrduSafeText(
-                    text = if (isUrdu) "رنگوں کا انتخاب (6 تھیمز)" else "App Theme Palettes (6 Options)",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            UrduSafeText(
-                text = if (isUrdu) {
-                    "ہر تھیم میں 3 منتخب رنگ شامل ہیں جو پوری ایپ کے بٹن، کارڈز اور بیک گراؤنڈ پر لاگو ہوتے ہیں۔"
-                } else {
-                    "Each tri-color palette transforms backgrounds, cards, buttons, and highlights across the app."
-                },
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(HumdamSpacing.md))
-            Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
-                AccentPalette.entries.chunked(2).forEach { rowPalettes ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
-                    ) {
-                        rowPalettes.forEach { palette ->
-                            val selected = prefs.accentPalette == palette
-                            val cardAccent = if (darkTheme) Color(palette.lightTintHex) else Color(palette.primaryHex)
-                            val sparkCol = accentSparkColor(palette)
-                            val swatchBorder = if (darkTheme) Color.White.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.18f)
-                            LiquidGlassInsetSurface(
-                                darkTheme = darkTheme,
-                                selected = selected,
-                                accentColor = cardAccent,
-                                cornerRadius = HumdamRadius.md,
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
-                                onClick = {
-                                    onUpdatePrefs(prefs.copy(accentPalette = palette))
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 82.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(24.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(palette.baseHex))
-                                                .border(1.2.dp, swatchBorder, CircleShape)
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .size(24.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(palette.secondaryHex))
-                                                .border(1.2.dp, swatchBorder, CircleShape)
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .size(24.dp)
-                                                .clip(CircleShape)
-                                                .background(sparkCol)
-                                                .border(1.2.dp, swatchBorder, CircleShape)
-                                        )
-                                    }
-                                    if (selected) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(22.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(cardAccent),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.Check,
-                                                contentDescription = if (isUrdu) "منتخب" else "Selected",
-                                                tint = if (darkTheme) Color(palette.darkBgHex) else Color.White,
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                UrduSafeText(
-                                    text = if (isUrdu) palette.titleUr else palette.titleEn,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                                    color = if (selected) cardAccent else MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // 3. Theme Mode, Font Size, English Typography, High Contrast & Reduced Motion
+        // 2. Theme Mode, Font Size, English Typography, High Contrast & Reduced Motion
         LiquidGlassCard(darkTheme = darkTheme) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -1232,11 +1115,24 @@ fun SettingsScreen(
             )
             if (isBackupBusy) {
                 Spacer(Modifier.height(HumdamSpacing.sm))
-                LiquidGlassLoadingState(
-                    darkTheme = darkTheme,
-                    message = if (isUrdu) "بیک اپ فائل پراسیس ہو رہی ہے..." else "Preparing backup package...",
-                    accentPalette = prefs.accentPalette
-                )
+                LiquidGlassInsetSurface(darkTheme = darkTheme, modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = accentPrimary,
+                            strokeWidth = 2.dp
+                        )
+                        UrduSafeText(
+                            text = if (isUrdu) "بیک اپ فائل پراسیس ہو رہی ہے..." else "Preparing backup package...",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
             }
             Spacer(Modifier.height(HumdamSpacing.md))
             Row(
@@ -1383,7 +1279,7 @@ fun SettingsScreen(
                     text = if (isUrdu) "ایپ کی مکمل خصوصیات (App Features)" else "App Features",
                     onClick = { onOpenLegalSection(LegalSection.FEATURES) },
                     darkTheme = darkTheme,
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = Icons.Rounded.FactCheck,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

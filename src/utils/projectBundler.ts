@@ -217,14 +217,14 @@ export function downloadPortableOfflineHtml(): void {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Humdam — ہمدم v${pkg.version} (Portable Offline Edition)</title>
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(145deg, #F7F4F8, #EFEBF3, #EEF5F1); color: #302538; padding: 20px; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f5f8; color: #0f172a; padding: 24px; }
   .wrap { max-width: 900px; margin: 0 auto; }
-  .card { background: rgba(255,255,255,0.88); border: 1.25px solid rgba(73,48,82,0.14); border-radius: 24px; padding: 20px; margin-bottom: 16px; box-shadow: 0 12px 32px -12px rgba(48,37,56,0.14); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  button { border: 1px solid rgba(73,48,82,0.22); background: #fff; color: #302538; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-weight: 600; }
-  button.active { background: #493052; color: #fff; border-color: #493052; }
-  .meta { font-size: 12px; color: #493052; font-weight: 700; margin-bottom: 6px; }
-  .note { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(73,48,82,0.12); font-size: 14px; color: #5C4F66; }
+  .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  button { border: 1px solid #e5e7eb; background: #ffffff; color: #0f172a; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 180ms ease-out; }
+  button.active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+  .meta { font-size: 12px; color: #475569; font-weight: 600; margin-bottom: 4px; }
+  .note { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #475569; }
 </style>
 </head>
 <body>

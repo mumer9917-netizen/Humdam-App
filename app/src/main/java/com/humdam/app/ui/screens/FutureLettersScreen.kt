@@ -17,11 +17,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MailOutline
+import androidx.compose.material.icons.rounded.MarkEmailRead
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Schedule
@@ -155,7 +155,7 @@ fun FutureLettersScreen(
             end = HumdamSpacing.lg,
             top = HumdamSpacing.md
         ),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
@@ -347,15 +347,14 @@ fun FutureLettersScreen(
         openedLetter?.let { letter ->
             item {
                 LiquidGlassCard(
-                    darkTheme = darkTheme,
-                    accentHighlight = unlockedTone
+                    darkTheme = darkTheme
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.AutoAwesome,
+                            imageVector = Icons.Rounded.MarkEmailRead,
                             contentDescription = null,
                             tint = unlockedTone,
                             modifier = Modifier.size(16.dp)
@@ -584,8 +583,7 @@ private fun CapsuleCard(
 ) {
     val unlockedTone = if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
     LiquidGlassCard(
-        darkTheme = darkTheme,
-        accentHighlight = if (canOpen) unlockedTone else null
+        darkTheme = darkTheme
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -618,7 +616,7 @@ private fun CapsuleCard(
                             Row(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(HumdamRadius.sm))
-                                    .background(accentPrimary.copy(alpha = 0.14f))
+                                    .background(if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInsetSelected)
                                     .padding(horizontal = 8.dp, vertical = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)

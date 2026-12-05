@@ -351,12 +351,12 @@ fun HomeScreen(
             .then(
                 if (flashHighlight) {
                     val flashBorder = if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
-                    Modifier.border(3.dp, flashBorder.copy(alpha = 0.78f), RoundedCornerShape(24.dp))
+                    Modifier.border(2.dp, flashBorder, RoundedCornerShape(HumdamRadius.lg))
                 } else {
                     Modifier
                 }
             ),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         // 0. Unboxed Greeting & Active Profile Strip (identical to Web HomeDashboard.tsx)
         Column(
@@ -405,8 +405,7 @@ fun HomeScreen(
 
         // 0.5 SMART COMPANION CHECK-IN CARD (100% OFFLINE CONVERSATION ENGINE)
         LiquidGlassCard(
-            darkTheme = darkTheme,
-            accentHighlight = accentPrimary
+            darkTheme = darkTheme
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -650,7 +649,7 @@ fun HomeScreen(
 
             LiquidGlassInsetSurface(
                 darkTheme = darkTheme,
-                cornerRadius = HumdamRadius.md,
+                cornerRadius = HumdamRadius.sm,
                 contentPadding = PaddingValues(4.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -1322,49 +1321,56 @@ fun HomeScreen(
                 Spacer(Modifier.height(HumdamSpacing.md))
 
                 Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
-                    recommendedExercises.take(4).forEach { ex ->
+                    recommendedExercises.take(4).forEachIndexed { idx, ex ->
                         val done = completedExerciseIdsToday.contains(ex.id)
-                        LiquidGlassInsetSurface(
-                            darkTheme = darkTheme,
-                            onClick = { onStartRecommendedExercise(ex.id) },
-                            modifier = Modifier.fillMaxWidth()
+                        if (idx > 0) {
+                            HorizontalDivider(
+                                color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(HumdamRadius.sm))
+                                .clickable { onStartRecommendedExercise(ex.id) }
+                                .padding(vertical = 8.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
+                            ExerciseVectorIcon(category = ex.disability_type, tint = accentPrimary)
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
-                                ExerciseVectorIcon(category = ex.disability_type, tint = accentPrimary)
-                                Column(modifier = Modifier.weight(1f)) {
-                                    UrduSafeText(
-                                        text = if (isUrdu) ex.title_ur else ex.title_en,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1
-                                    )
-                                    val meta = buildString {
-                                        append("${ex.duration_seconds}s · ${localizedTimeOfDay(ex.time_of_day, isUrdu)}")
-                                        if (done) {
-                                            append(" · ")
-                                            append(if (isUrdu) "مکمل" else "Done")
-                                        }
+                                UrduSafeText(
+                                    text = if (isUrdu) ex.title_ur else ex.title_en,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                                val meta = buildString {
+                                    append("${ex.duration_seconds}s · ${localizedTimeOfDay(ex.time_of_day, isUrdu)}")
+                                    if (done) {
+                                        append(" · ")
+                                        append(if (isUrdu) "مکمل" else "Done")
                                     }
-                                    UrduSafeText(
-                                        text = meta,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = if (done) {
-                                            if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.70f)
-                                        }
-                                    )
                                 }
-                                LiquidGlassButton(
-                                    text = if (isUrdu) "شروع" else "Start",
-                                    onClick = { onStartRecommendedExercise(ex.id) },
-                                    accentPalette = prefs.accentPalette
+                                UrduSafeText(
+                                    text = meta,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (done) {
+                                        if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    }
                                 )
                             }
+                            LiquidGlassButton(
+                                text = if (isUrdu) "شروع" else "Start",
+                                onClick = { onStartRecommendedExercise(ex.id) },
+                                accentPalette = prefs.accentPalette,
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -1657,8 +1663,9 @@ fun HomeScreen(
         ModalBottomSheet(
             onDismissRequest = { showSavedQuotesSheet = false },
             sheetState = sheetState,
-            containerColor = if (darkTheme) HumdamColors.DarkDialogSurface else Color(0xFFFAF7FC),
-            contentColor = MaterialTheme.colorScheme.onSurface
+            containerColor = if (darkTheme) HumdamColors.DarkDialogSurface else HumdamColors.LightSurface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = RoundedCornerShape(topStart = HumdamRadius.lg, topEnd = HumdamRadius.lg)
         ) {
             Column(
                 modifier = Modifier

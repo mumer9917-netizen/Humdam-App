@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Gavel,
+  ListChecks,
   ShieldCheck,
-  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import pkg from '../../package.json';
 import type { LanguageMode } from '../types/humdam';
-import { LiquidGlassCard, LiquidGlassInset } from './LiquidGlass';
+import { LiquidGlassCard } from './LiquidGlass';
 
 export type LegalSectionId = 'terms' | 'privacy' | 'features';
 
@@ -205,16 +205,16 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
       ],
     },
     {
-      titleEn: '5. Security, AMOLED Dark Mode, Bilingual RTL & Offline Backup',
-      titleUr: '5. سیکیورٹی، خالص ڈارک موڈ، اردو RTL اور آف لائن بیک اپ',
+      titleEn: '5. Security, Minimalist Themes, Bilingual RTL & Offline Backup',
+      titleUr: '5. سیکیورٹی، صاف تھیم، اردو RTL اور آف لائن بیک اپ',
       bulletsEn: [
         'App Lock with salted PIN hashing, optional Android Biometric unlock, Security Question, and one-time 8-character Recovery Key.',
-        'Pure AMOLED Dark Mode (#000000) with purple accents alongside soft Light Mode, 5 palettes, 4 text scales, and High Contrast borders.',
+        'Clean Light & Dark neutral modes with single high-contrast accent, 4 text scales, and High Contrast borders.',
         'Full English LTR and Urdu RTL layout switching plus portable JSON backup & merge/replace restore.',
       ],
       bulletsUr: [
         'محفوظ پن ہیشنگ، اختیاری فنگرپرنٹ لاک، حفاظتی سوال اور آف لائن ریکوری کلید۔',
-        'خالص AMOLED سیاہ ڈارک موڈ (#000000) پرپل تھیم کے ساتھ، آرام دہ لائٹ موڈ، 5 رنگ اور 4 ٹیکسٹ سائز۔',
+        'آرام دہ لائٹ اور ڈارک تھیم، واضح ٹائپوگرافی، 4 ٹیکسٹ سائز اور ہائی کنٹراسٹ بارڈرز۔',
         'مکمل انگریزی LTR اور اردو RTL ترتیب اور محفوظ JSON بیک اپ و بحالی۔',
       ],
     },
@@ -274,8 +274,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5 pb-24 md:pb-8">
-      {/* Header Row with Back & Optional Read Aloud */}
+    <div className="max-w-4xl mx-auto space-y-6 pb-24 md:pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
@@ -288,20 +287,20 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
               onBack();
             }}
             aria-label={isEn ? 'Back to Settings' : 'ترتیبات پر واپس جائیں'}
-            className="min-h-[48px] min-w-[48px] rounded-2xl bg-white/75 dark:bg-white/10 border border-[#493052]/15 dark:border-[#B9A5D6]/25 flex items-center justify-center text-[#302538] dark:text-[#F5F0F7] shrink-0 hover:bg-white dark:hover:bg-white/20 transition-colors"
+            className="min-h-[44px] min-w-[44px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-900 dark:text-slate-100 shrink-0 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
           >
-            <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
+            <ArrowLeft className="h-5 w-5 rtl:rotate-180" strokeWidth={1.75} />
           </button>
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-0.5">
             <h1
-              className={`text-xl sm:text-2xl font-bold text-[#302538] dark:text-[#F5F0F7] leading-snug ${
+              className={`text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 leading-snug ${
                 !isEn ? 'font-urdu' : ''
               }`}
             >
               {headerTitle}
             </h1>
             <p
-              className={`text-xs sm:text-sm text-[#5C4F66] dark:text-[#CBC2D6] leading-relaxed ${
+              className={`text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed ${
                 !isEn ? 'font-urdu' : ''
               }`}
             >
@@ -313,12 +312,12 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         <button
           type="button"
           onClick={handleToggleSpeak}
-          className="min-h-[48px] px-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-[#493052]/15 dark:border-[#B9A5D6]/25 text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7] flex items-center gap-2 hover:bg-white dark:hover:bg-white/20 transition-colors shrink-0"
+          className="min-h-[44px] px-4 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out shrink-0"
         >
           {isSpeaking ? (
-            <VolumeX className="h-4 w-4 humdam-accent-text" />
+            <VolumeX className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
           ) : (
-            <Volume2 className="h-4 w-4 humdam-accent-text" />
+            <Volume2 className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
           )}
           <span>
             {isSpeaking
@@ -332,47 +331,49 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         </button>
       </div>
 
-      {/* Section Switcher Pills */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <button
-          type="button"
-          onClick={() => setSection('terms')}
-          className={`min-h-[48px] px-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
-            section === 'terms'
-              ? 'humdam-accent-btn'
-              : 'bg-white/70 dark:bg-white/8 border-[#493052]/15 dark:border-[#B9A5D6]/22 text-[#302538] dark:text-[#F5F0F7] hover:bg-white dark:hover:bg-white/15'
-          }`}
-        >
-          <Gavel className="h-4 w-4 shrink-0" />
-          <span>{isEn ? 'Terms & Conditions' : 'شرائط و ضوابط'}</span>
-        </button>
+      {/* Section Switcher */}
+      <LiquidGlassCard className="p-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => setSection('terms')}
+            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+              section === 'terms'
+                ? 'humdam-accent-btn'
+                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+            }`}
+          >
+            <Gavel className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span>{isEn ? 'Terms & Conditions' : 'شرائط و ضوابط'}</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setSection('privacy')}
-          className={`min-h-[48px] px-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
-            section === 'privacy'
-              ? 'humdam-accent-btn'
-              : 'bg-white/70 dark:bg-white/8 border-[#493052]/15 dark:border-[#B9A5D6]/22 text-[#302538] dark:text-[#F5F0F7] hover:bg-white dark:hover:bg-white/15'
-          }`}
-        >
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>{isEn ? 'Privacy Policy' : 'پرائیویسی پالیسی'}</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setSection('privacy')}
+            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+              section === 'privacy'
+                ? 'humdam-accent-btn'
+                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+            }`}
+          >
+            <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span>{isEn ? 'Privacy Policy' : 'پرائیویسی پالیسی'}</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setSection('features')}
-          className={`min-h-[48px] px-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
-            section === 'features'
-              ? 'humdam-accent-btn'
-              : 'bg-white/70 dark:bg-white/8 border-[#493052]/15 dark:border-[#B9A5D6]/22 text-[#302538] dark:text-[#F5F0F7] hover:bg-white dark:hover:bg-white/15'
-          }`}
-        >
-          <Sparkles className="h-4 w-4 shrink-0" />
-          <span>{isEn ? 'App Features' : 'ایپ کی خصوصیات'}</span>
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => setSection('features')}
+            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+              section === 'features'
+                ? 'humdam-accent-btn'
+                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+            }`}
+          >
+            <ListChecks className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span>{isEn ? 'App Features' : 'ایپ کی خصوصیات'}</span>
+          </button>
+        </div>
+      </LiquidGlassCard>
 
       {/* Main Content */}
       {section === 'features' ? (
@@ -386,17 +387,16 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
               >
                 {isEn ? block.titleEn : block.titleUr}
               </h2>
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
                 {(isEn ? block.bulletsEn : block.bulletsUr).map((bullet, i) => (
-                  <LiquidGlassInset key={i} className="p-3.5">
-                    <p
-                      className={`text-xs sm:text-sm text-[#302538] dark:text-[#F5F0F7] leading-relaxed ${
-                        !isEn ? 'font-urdu' : ''
-                      }`}
-                    >
-                      {bullet}
-                    </p>
-                  </LiquidGlassInset>
+                  <p
+                    key={i}
+                    className={`py-2.5 first:pt-1 last:pb-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed ${
+                      !isEn ? 'font-urdu' : ''
+                    }`}
+                  >
+                    {bullet}
+                  </p>
                 ))}
               </div>
             </LiquidGlassCard>
@@ -414,7 +414,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
                 {isEn ? clause.titleEn : clause.titleUr}
               </h2>
               <p
-                className={`text-xs sm:text-sm text-[#302538] dark:text-[#F5F0F7] leading-relaxed whitespace-pre-line ${
+                className={`text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line ${
                   !isEn ? 'font-urdu' : ''
                 }`}
               >
@@ -425,13 +425,13 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         </div>
       )}
 
-      {/* Honest Creator & Version Footer */}
+      {/* Creator & Version Footer */}
       <LiquidGlassCard className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="text-xs font-bold humdam-accent-text">
             {isEn ? 'Humdam · ہمدم' : 'ہمدم · Humdam'}
           </div>
-          <div className="text-xs sm:text-sm font-semibold text-[#302538] dark:text-[#F5F0F7]">
+          <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
             {isEn
               ? 'Created by Muhammad Aliyaan Umar'
               : 'تخلیق کار: محمد عالیان عمر'}
@@ -439,7 +439,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         </div>
         <span
           dir="ltr"
-          className="px-3 py-1.5 rounded-xl bg-[#A8C9B5]/25 border border-[#2E5E48]/30 dark:border-[#A8C9B5]/40 text-xs font-bold tabular-nums text-[#2E5E48] dark:text-[#A8C9B5]"
+          className="px-3 py-1 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-bold tabular-nums text-slate-800 dark:text-slate-200"
         >
           {installedVersion}
         </span>

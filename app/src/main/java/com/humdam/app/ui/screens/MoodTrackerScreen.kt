@@ -67,6 +67,7 @@ import com.humdam.app.data.AccentPalette
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.data.MoodEntryEntity
 import com.humdam.app.ui.theme.HumdamBannerTone
+import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.HumdamRadius
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassBentoTile
@@ -155,7 +156,7 @@ fun MoodTrackerScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         // Header with Back Action
         Row(
@@ -399,7 +400,8 @@ fun MoodTrackerScreen(
                         "اوپر سے آج کی کیفیت درج کریں تاکہ ہفتہ وار اور ماہانہ رجحان نظر آسکے۔"
                     } else {
                         "Log your first check-in above to unlock your personal mood trend chart."
-                    }
+                    },
+                    inCard = true
                 )
             } else {
                 Row(
@@ -620,24 +622,25 @@ fun MoodTrackerScreen(
                                 val isTodayCell = cellDate == today
 
                                 val cellBg = when {
-                                    isSelectedDay -> accentPrimary.copy(alpha = 0.22f)
+                                    isSelectedDay -> if (darkTheme) HumdamColors.DarkInsetSelected else HumdamColors.LightInsetSelected
                                     latestDayMood != null -> Color(latestDayMood.colorHex).copy(alpha = 0.14f)
-                                    darkTheme -> Color.White.copy(alpha = 0.05f)
-                                    else -> Color.White.copy(alpha = 0.55f)
+                                    darkTheme -> HumdamColors.DarkSurfaceHigh
+                                    else -> HumdamColors.LightInset
                                 }
                                 val cellBorder = when {
                                     isSelectedDay -> accentPrimary
-                                    isTodayCell -> accentPrimary.copy(alpha = 0.55f)
-                                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                                    isTodayCell -> accentPrimary.copy(alpha = 0.65f)
+                                    darkTheme -> HumdamColors.DarkBorder
+                                    else -> HumdamColors.LightBorder
                                 }
 
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .aspectRatio(1f)
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(RoundedCornerShape(HumdamRadius.sm))
                                         .background(cellBg)
-                                        .border(if (isSelectedDay) 1.5.dp else 1.dp, cellBorder, RoundedCornerShape(12.dp))
+                                        .border(if (isSelectedDay) 1.5.dp else 1.dp, cellBorder, RoundedCornerShape(HumdamRadius.sm))
                                         .clickable {
                                             selectedCalendarDate = if (isSelectedDay) null else cellDate
                                         },
@@ -688,7 +691,8 @@ fun MoodTrackerScreen(
                         "اوپر سے نیا موڈ درج کریں یا کیلنڈر سے دوسرا دن منتخب کریں۔"
                     } else {
                         "Save a check-in above or tap another day on the calendar."
-                    }
+                    },
+                    inCard = true
                 )
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
@@ -697,7 +701,7 @@ fun MoodTrackerScreen(
                         val optColor = Color(opt.colorHex)
                         LiquidGlassInsetSurface(
                             darkTheme = darkTheme,
-                            cornerRadius = HumdamRadius.md,
+                            cornerRadius = HumdamRadius.sm,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(

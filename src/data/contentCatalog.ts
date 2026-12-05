@@ -169,22 +169,22 @@ export const FRIENDLY_OFFLINE_NOTIFICATIONS: FriendlyNotificationCopy[] = [
     type: 'water',
     titleEn: 'Hydration Buddy',
     titleUr: 'پانی کی یاددہانی',
-    bodyEn: 'Psst! Even houseplants get watered—time for a refreshing glass of water, friend 💧😊',
-    bodyUr: 'ارے جناب! پودوں کو تو پانی مل گیا، اب خود کو بھی ایک گلاس تازہ پانی پلا دیں 💧😊',
+    bodyEn: 'Even houseplants get watered—time for a refreshing glass of water, friend.',
+    bodyUr: 'پودوں کو تو پانی مل گیا، اب خود کو بھی ایک گلاس تازہ پانی پلا دیں۔',
   },
   {
     type: 'meal',
     titleEn: 'Mealtime Check-In',
     titleUr: 'کھانے کا وقت',
-    bodyEn: 'Your stomach just sent a polite reminder—time to enjoy a good meal 🍲✨',
-    bodyUr: 'پیٹ صاحب نے پیار بھرا پیغام بھیجا ہے—اب کچھ اچھا سا کھانے کا وقت ہو گیا ہے 🍲✨',
+    bodyEn: 'A gentle reminder—time to enjoy a nourishing meal.',
+    bodyUr: 'پیار بھری یاددہانی—اب کچھ اچھا سا کھانے کا وقت ہو گیا ہے۔',
   },
   {
     type: 'exercise',
     titleEn: 'Gentle Stretch Break',
     titleUr: 'ہلکی ورزش کا وقفہ',
-    bodyEn: '2 minutes of gentle movement? Your shoulders and back will thank you! 🌿💪',
-    bodyUr: 'صرف 2 منٹ کی ہلکی پھلکی حرکت؟ آپ کا جسم آپ کو دعائیں دے گا! 🌿💪',
+    bodyEn: 'Two minutes of gentle movement? Your shoulders and back will thank you.',
+    bodyUr: 'صرف 2 منٹ کی ہلکی پھلکی حرکت؟ آپ کا جسم آرام محسوس کرے گا۔',
   },
 ];
 

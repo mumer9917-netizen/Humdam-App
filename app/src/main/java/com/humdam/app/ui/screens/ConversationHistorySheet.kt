@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -51,6 +52,7 @@ import com.humdam.app.ui.theme.LiquidGlassInsetSurface
 import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.UrduSafeText
 import com.humdam.app.ui.theme.accentPrimaryColor
+import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.util.HumdamAccessibilityHelper
 import com.humdam.app.util.TimeOfDaySlot
 import java.time.Instant
@@ -74,7 +76,7 @@ fun ConversationHistorySheet(
     if (!isOpen) return
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val accentPrimary = accentPrimaryColor(accentPalette)
+    val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
     var showClearConfirm by remember { mutableStateOf(false) }
 
     val formatter = remember {
@@ -84,7 +86,8 @@ fun ConversationHistorySheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = if (darkTheme) HumdamColors.DarkDialogSurface else Color(0xFFFAF7FC),
+        shape = RoundedCornerShape(topStart = HumdamRadius.lg, topEnd = HumdamRadius.lg),
+        containerColor = humdamDialogContainerColor(darkTheme),
         contentColor = if (darkTheme) HumdamColors.DarkTextPrimary else HumdamColors.LightTextPrimary
     ) {
         Column(
@@ -136,7 +139,8 @@ fun ConversationHistorySheet(
                     } else {
                         "Tap how you feel on Home or from a check-in notification to build your private offline history."
                     },
-                    accentColor = accentPrimary
+                    accentColor = accentPrimary,
+                    inCard = true
                 )
             } else {
                 LazyColumn(
@@ -235,7 +239,7 @@ fun ConversationHistorySheet(
 
                             HorizontalDivider(
                                 modifier = Modifier.padding(vertical = HumdamSpacing.sm),
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                                color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
                             )
 
                             UrduSafeText(
@@ -262,7 +266,7 @@ fun ConversationHistorySheet(
     if (showClearConfirm) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            containerColor = if (darkTheme) HumdamColors.DarkDialogSurface else Color(0xFFFAF7FC),
+            containerColor = humdamDialogContainerColor(darkTheme),
             title = {
                 UrduSafeText(if (isUrdu) "گفتگو ہسٹری صاف کریں؟" else "Clear Conversation History?")
             },

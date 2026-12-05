@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Mic, Pause, Pencil, Play, Search, Sparkles, Square, Trash2, X } from 'lucide-react';
+import { Mic, Pause, Pencil, Play, RefreshCw, Search, Square, Trash2, X } from 'lucide-react';
 import { JOURNAL_PROMPTS, MOOD_OPTIONS } from '../data/contentCatalog';
 import type { JournalEntry, LanguageMode, MoodId } from '../types/humdam';
 import {
@@ -10,12 +10,12 @@ import {
 } from '../utils/offlineStorage';
 import { BiText, LiquidGlassCard, LiquidGlassStatusBanner } from './LiquidGlass';
 
-const MOOD_BADGE_COLORS: Record<MoodId, string> = {
-  calm: 'from-[#A8C9B5]/30 to-[#7BA891]/25 text-[#2E5E48] dark:text-[#A8C9B5] border-[#2E5E48]/30 dark:border-[#A8C9B5]/40',
-  hopeful: 'from-[#B9A5D6]/30 to-[#A8C9B5]/25 text-[#493052] dark:text-[#B9A5D6] border-[#493052]/30 dark:border-[#B9A5D6]/40',
-  tired: 'from-[#E2BE96]/35 to-[#D49A42]/25 text-[#7A5218] dark:text-[#E2BE96] border-[#7A5218]/30 dark:border-[#E2BE96]/40',
-  heavy: 'from-[#493052]/18 to-[#B9A5D6]/30 text-[#493052] dark:text-[#C8BED1] border-[#493052]/30 dark:border-[#B9A5D6]/40',
-  grateful: 'from-[#E3A3B7]/35 to-[#B9A5D6]/25 text-[#6B2B40] dark:text-[#E3A3B7] border-[#91415A]/30 dark:border-[#E3A3B7]/40',
+const MOOD_TAG_STYLES: Record<MoodId, string> = {
+  calm: 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300',
+  hopeful: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200',
+  tired: 'bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300',
+  heavy: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
+  grateful: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200',
 };
 
 function formatTimeMMSS(totalSec: number): string {
@@ -97,9 +97,13 @@ const VoiceNotePlayer: React.FC<VoicePlayerProps> = ({ entryId, durationSec, lan
         <button
           type="button"
           onClick={togglePlay}
-          className="min-h-[42px] px-4 rounded-xl humdam-accent-soft border humdam-accent-text text-xs font-semibold flex items-center gap-2 transition-colors shrink-0"
+          className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] humdam-accent-text text-xs font-semibold flex items-center gap-2 transition-colors duration-150 ease-out hover:bg-slate-200 dark:hover:bg-[#2A303C] shrink-0"
         >
-          {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          {isPlaying ? (
+            <Pause className="h-4 w-4" strokeWidth={1.75} />
+          ) : (
+            <Play className="h-4 w-4" strokeWidth={1.75} />
+          )}
           <span>
             {language === 'en'
               ? isPlaying
@@ -112,9 +116,9 @@ const VoiceNotePlayer: React.FC<VoicePlayerProps> = ({ entryId, durationSec, lan
         </button>
 
         <div className="flex-1 min-w-[140px] flex items-center gap-2.5">
-          <div className="h-2 flex-1 rounded-full bg-slate-300/50 dark:bg-white/15 overflow-hidden">
+          <div className="h-2 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-200"
+              className="h-full rounded-full transition-all duration-200 ease-out"
               style={{ width: `${pct}%`, backgroundColor: 'var(--humdam-accent)' }}
             />
           </div>
@@ -356,7 +360,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
   const currentPrompt = JOURNAL_PROMPTS[promptIdx % JOURNAL_PROMPTS.length];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 px-1">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -378,7 +382,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
         <button
           type="button"
           onClick={requestCloseComposer}
-          className="min-h-[44px] px-4 py-2 rounded-2xl humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
+          className="min-h-[42px] px-4 py-2 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
         >
           {showComposer
             ? language === 'en'
@@ -401,7 +405,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
       {showComposer && (
         <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-5">
           {editingEntry && (
-            <div className="px-4 py-2.5 rounded-2xl humdam-accent-soft border flex items-center justify-between gap-2 text-xs font-semibold humdam-accent-text">
+            <div className="px-3.5 py-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-between gap-2 text-xs font-semibold humdam-accent-text">
               <span>{language === 'en' ? 'Editing saved entry' : 'تحریر میں ترمیم جاری ہے'}</span>
               <button
                 type="button"
@@ -414,20 +418,20 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                 aria-label="Cancel edit"
                 className="min-h-[30px] min-w-[30px] rounded-lg flex items-center justify-center"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-400/20 dark:border-white/15">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#262A34]">
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
               <BiText language={language} ur={currentPrompt.ur} en={currentPrompt.en} />
             </p>
             <button
               type="button"
               onClick={() => setPromptIdx((i) => i + 1)}
-              className="min-h-[36px] px-3 rounded-xl bg-white/65 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold humdam-accent-text flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text flex items-center gap-1.5 whitespace-nowrap shrink-0 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Another Prompt' : 'نیا خیال'}</span>
             </button>
           </div>
@@ -440,7 +444,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
               placeholder={
                 language === 'en' ? 'Entry title (optional)...' : 'اختیاری عنوان...'
               }
-              className="w-full min-h-[46px] px-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6]"
+              className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200"
             />
 
             <textarea
@@ -452,22 +456,22 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                   ? 'Write freely like talking to a trusted friend...'
                   : 'بغیر کسی جھجک کے اپنے دل کی بات لکھیں...'
               }
-              className="w-full p-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6] leading-relaxed"
+              className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200 leading-relaxed"
             />
 
-            {/* Voice Note Recorder with Animated Level Bars */}
-            <div className="pt-2 border-t border-slate-400/20 dark:border-white/15 space-y-3">
+            {/* Voice Note Recorder */}
+            <div className="pt-3 border-t border-[#E5E7EB] dark:border-[#262A34] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {!isRecording ? (
                     <button
                       type="button"
                       onClick={startRecording}
-                      className="min-h-[44px] px-4 rounded-xl bg-white/75 dark:bg-white/12 border border-white/85 dark:border-white/25 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center gap-2 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                      className="min-h-[42px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center gap-2 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
                     >
-                      <Mic className="h-4 w-4 humdam-accent-text" />
+                      <Mic className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                       <span>
-                        {language === 'en' ? 'Record Offline Voice Note' : 'صوتی پیغام ریکارڈ کریں'}
+                        {language === 'en' ? 'Record Voice' : 'آواز ریکارڈ کریں'}
                       </span>
                     </button>
                   ) : (
@@ -475,28 +479,19 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                       <button
                         type="button"
                         onClick={stopRecording}
-                        className="min-h-[44px] px-4 rounded-xl bg-rose-600 text-white text-xs font-semibold flex items-center gap-2 hover:bg-rose-700 transition-colors"
+                        className="min-h-[42px] px-4 rounded-lg bg-rose-600 text-white text-xs font-semibold flex items-center gap-2 hover:bg-rose-700 transition-colors duration-150 ease-out"
                       >
-                        <Square className="h-3.5 w-3.5 fill-current" />
+                        <Square className="h-4 w-4" strokeWidth={1.75} />
                         <span>{language === 'en' ? 'Stop' : 'روکیں'}</span>
                         <span className="tabular-nums">
                           {Math.floor(recordSeconds / 60)}:{String(recordSeconds % 60).padStart(2, '0')}
                         </span>
                       </button>
 
-                      {/* Animated Voice Level Bars */}
-                      <div className="flex items-end gap-1 h-6" aria-hidden="true">
-                        {[0, 120, 240, 80, 180].map((delayMs, i) => (
-                          <span
-                            key={i}
-                            className="voice-bar w-1.5 h-6 rounded-full"
-                            style={{
-                              animationDelay: `${delayMs}ms`,
-                              backgroundColor: 'var(--humdam-accent)',
-                            }}
-                          />
-                        ))}
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                        <span className="h-2 w-2 rounded-full bg-rose-600 dark:bg-rose-400" />
+                        <span>{language === 'en' ? 'Recording' : 'ریکارڈنگ جاری ہے'}</span>
+                      </span>
                     </div>
                   )}
 
@@ -507,25 +502,25 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                         type="button"
                         onClick={discardRecording}
                         aria-label="Discard voice note"
-                        className="min-h-[40px] min-w-[40px] rounded-xl text-rose-600 dark:text-rose-300 hover:bg-rose-500/10 flex items-center justify-center"
+                        className="min-h-[38px] min-w-[38px] rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/35 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </div>
                   )}
                 </div>
 
-                {/* Mood Gradient Selector */}
+                {/* Mood Selector */}
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {MOOD_OPTIONS.map((m) => (
                     <button
                       key={m.id}
                       type="button"
                       onClick={() => setMood(mood === m.id ? undefined : m.id)}
-                      className={`min-h-[38px] px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                      className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
                         mood === m.id
                           ? 'humdam-accent-btn'
-                          : 'bg-white/60 dark:bg-white/10 text-slate-700 dark:text-slate-200 border-white/80 dark:border-white/15'
+                          : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#2A303C]'
                       }`}
                     >
                       {language === 'en' ? m.labelEn : m.labelUr}
@@ -537,7 +532,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
               {micError && <LiquidGlassStatusBanner tone="warning" message={micError} />}
             </div>
 
-            <div className="flex justify-end gap-2.5">
+            <div className="flex justify-end gap-2">
               {editingEntry && (
                 <button
                   type="button"
@@ -548,7 +543,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                     setMood(undefined);
                     setShowComposer(false);
                   }}
-                  className="min-h-[46px] px-5 rounded-2xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm font-semibold text-slate-700 dark:text-slate-200"
+                  className="min-h-[44px] px-5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-sm font-semibold text-slate-700 dark:text-slate-200"
                 >
                   {language === 'en' ? 'Cancel' : 'منسوخ'}
                 </button>
@@ -556,7 +551,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
               <button
                 type="submit"
                 disabled={!content.trim() && !recordedBlob && !editingEntry?.hasVoiceNote}
-                className="min-h-[46px] px-6 rounded-2xl humdam-accent-btn text-sm font-semibold disabled:opacity-45 disabled:cursor-not-allowed transition-all"
+                className="min-h-[44px] px-6 rounded-lg humdam-accent-btn text-sm font-semibold disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {editingEntry
                   ? language === 'en'
@@ -575,7 +570,7 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
       {entries.length > 0 && (
         <LiquidGlassCard className="p-4 space-y-3">
           <div className="relative">
-            <Search className="h-4 w-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
+            <Search className="h-4 w-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" strokeWidth={1.75} />
             <input
               type="text"
               value={searchQuery}
@@ -583,17 +578,17 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
               placeholder={
                 language === 'en' ? 'Search your diary timeline...' : 'اپنی ڈائری میں تلاش کریں...'
               }
-              className="w-full min-h-[42px] ps-10 pe-4 rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6]"
+              className="w-full min-h-[42px] ps-10 pe-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setMoodFilter('all')}
-              className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold whitespace-nowrap border ${
+              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out ${
                 moodFilter === 'all'
                   ? 'humdam-accent-btn'
-                  : 'bg-white/60 dark:bg-white/10 border-white/80 dark:border-white/15 text-slate-700 dark:text-slate-200'
+                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-200'
               }`}
             >
               {language === 'en' ? 'All Moods' : 'تمام کیفیات'}
@@ -603,10 +598,10 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                 key={m.id}
                 type="button"
                 onClick={() => setMoodFilter(m.id)}
-                className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold whitespace-nowrap border ${
+                className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out ${
                   moodFilter === m.id
                     ? 'humdam-accent-btn'
-                    : 'bg-white/60 dark:bg-white/10 border-white/80 dark:border-white/15 text-slate-700 dark:text-slate-200'
+                    : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-200'
                 }`}
               >
                 {language === 'en' ? m.labelEn : m.labelUr}
@@ -640,22 +635,22 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
             return (
               <LiquidGlassCard key={entry.id} as="article" className="p-5 sm:p-6 space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1.5">
+                  <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                         {entry.title}
                       </h2>
                       {moodMeta && (
                         <span
-                          className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-gradient-to-r border ${
-                            MOOD_BADGE_COLORS[moodMeta.id]
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+                            MOOD_TAG_STYLES[moodMeta.id]
                           }`}
                         >
                           {language === 'en' ? moodMeta.labelEn : moodMeta.labelUr}
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       <span>{formatReadableDate(entry.createdAt, language)}</span>
                     </div>
                   </div>
@@ -665,14 +660,14 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDelete(entry.id)}
-                        className="min-h-[36px] px-3 rounded-xl bg-rose-600 text-white text-xs font-semibold"
+                        className="min-h-[34px] px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold"
                       >
                         {language === 'en' ? 'Confirm' : 'حذف کریں'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="min-h-[36px] px-3 rounded-xl bg-white/65 dark:bg-white/10 text-xs font-medium text-slate-700 dark:text-slate-200"
+                        className="min-h-[34px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-medium text-slate-700 dark:text-slate-200"
                       >
                         {language === 'en' ? 'Cancel' : 'منسوخ'}
                       </button>
@@ -690,17 +685,17 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         aria-label="Edit entry"
-                        className="min-h-[40px] min-w-[40px] rounded-xl text-slate-500 hover:humdam-accent-text dark:text-slate-300 flex items-center justify-center transition-colors"
+                        className="min-h-[38px] min-w-[38px] rounded-lg text-slate-500 hover:humdam-accent-text hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] dark:text-slate-300 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(entry.id)}
                         aria-label="Delete entry"
-                        className="min-h-[40px] min-w-[40px] rounded-xl text-slate-500 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-300 flex items-center justify-center transition-colors"
+                        className="min-h-[38px] min-w-[38px] rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/35 dark:text-slate-300 dark:hover:text-rose-300 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </div>
                   )}
@@ -724,10 +719,11 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
           })}
         </div>
       )}
+
       {/* Unsaved Draft Discard Confirm Dialog */}
       {showDiscardConfirm && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
           onClick={() => setShowDiscardConfirm(false)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm">
@@ -744,14 +740,14 @@ export const JournalVoiceView: React.FC<JournalVoiceViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowDiscardConfirm(false)}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold"
+                  className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-100"
                 >
                   {language === 'en' ? 'Keep Writing' : 'جاری رکھیں'}
                 </button>
                 <button
                   type="button"
                   onClick={confirmDiscardDraft}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-rose-600 text-white text-xs font-semibold"
+                  className="min-h-[40px] px-3.5 rounded-lg bg-rose-600 text-white text-xs font-semibold"
                 >
                   {language === 'en' ? 'Discard' : 'ضائع کریں'}
                 </button>

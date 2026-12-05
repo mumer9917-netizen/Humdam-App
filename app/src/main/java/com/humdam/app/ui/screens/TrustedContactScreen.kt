@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -53,7 +52,7 @@ import com.humdam.app.data.AccentPalette
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.data.TrustedContactEntity
 import com.humdam.app.ui.theme.HumdamBannerTone
-import com.humdam.app.ui.theme.HumdamRadius
+import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
@@ -89,7 +88,7 @@ fun TrustedContactScreen(
 ) {
     val context = LocalContext.current
     val isUrdu = languageMode == LanguageMode.URDU
-    val accentPrimary = accentPrimaryColor(accentPalette)
+    val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
 
     var showEditorDialog by remember { mutableStateOf(false) }
     var editingContact by remember { mutableStateOf<TrustedContactEntity?>(null) }
@@ -146,7 +145,7 @@ fun TrustedContactScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -180,8 +179,8 @@ fun TrustedContactScreen(
         // Strict Safety & Consent Notice
         LiquidGlassInsetSurface(
             darkTheme = darkTheme,
-            selected = true,
-            accentColor = accentPrimary,
+            selected = false,
+            showBorder = true,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -258,24 +257,19 @@ fun TrustedContactScreen(
                         "کسی قریبی عزیز یا دوست کا نام اور نمبر شامل کریں تاکہ ضرورت کے وقت فوری ڈائلر یا میسج کھولا جا سکے۔"
                     } else {
                         "Add a trusted family member or friend for quick manual calling or messaging shortcuts."
-                    }
+                    },
+                    inCard = true
                 )
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)) {
-                    contacts.forEach { contact ->
-                        LiquidGlassInsetSurface(
-                            darkTheme = darkTheme,
-                            selected = contact.isPrimary,
-                            accentColor = accentPrimary,
-                            cornerRadius = HumdamRadius.md,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    contacts.forEachIndexed { idx, contact ->
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.Top
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -360,6 +354,12 @@ fun TrustedContactScreen(
                                 )
                             }
                         }
+                        if (idx < contacts.lastIndex) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(vertical = HumdamSpacing.md),
+                                color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
+                            )
+                        }
                     }
                 }
             }
@@ -394,48 +394,51 @@ fun TrustedContactScreen(
 
             HorizontalDivider(
                 modifier = Modifier.padding(vertical = HumdamSpacing.md),
-                color = emergencyRed.copy(alpha = 0.25f)
+                color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
             )
 
-            Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
-                Phase2Analytics.OFFICIAL_EMERGENCY_SERVICES.forEach { svc ->
-                    LiquidGlassInsetSurface(
-                        darkTheme = darkTheme,
-                        cornerRadius = HumdamRadius.md,
-                        accentColor = emergencyRed,
-                        modifier = Modifier.fillMaxWidth()
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Phase2Analytics.OFFICIAL_EMERGENCY_SERVICES.forEachIndexed { idx, svc ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                        Column(
+                            modifier = Modifier.weight(1f).padding(end = HumdamSpacing.sm),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                UrduSafeText(
-                                    text = if (isUrdu) "${svc.titleUr} (${svc.number})" else "${svc.titleEn} (${svc.number})",
-                                    fontWeight = FontWeight.Bold
-                                )
-                                UrduSafeText(
-                                    text = if (isUrdu) svc.descUr else svc.descEn,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            LiquidGlassOutlinedButton(
-                                text = svc.number,
-                                onClick = {
-                                    pendingAction = PendingContactAction(
-                                        isSms = false,
-                                        label = if (isUrdu) svc.titleUr else svc.titleEn,
-                                        phoneNumber = svc.number,
-                                        isOfficialEmergency = true
-                                    )
-                                },
-                                darkTheme = darkTheme,
-                                icon = Icons.Rounded.Call,
-                                contentColor = emergencyRed
+                            UrduSafeText(
+                                text = if (isUrdu) "${svc.titleUr} (${svc.number})" else "${svc.titleEn} (${svc.number})",
+                                fontWeight = FontWeight.Bold
+                            )
+                            UrduSafeText(
+                                text = if (isUrdu) svc.descUr else svc.descEn,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                        LiquidGlassOutlinedButton(
+                            text = svc.number,
+                            onClick = {
+                                pendingAction = PendingContactAction(
+                                    isSms = false,
+                                    label = if (isUrdu) svc.titleUr else svc.titleEn,
+                                    phoneNumber = svc.number,
+                                    isOfficialEmergency = true
+                                )
+                            },
+                            darkTheme = darkTheme,
+                            icon = Icons.Rounded.Call,
+                            contentColor = emergencyRed,
+                            maxLines = 1
+                        )
+                    }
+                    if (idx < Phase2Analytics.OFFICIAL_EMERGENCY_SERVICES.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = HumdamSpacing.md),
+                            color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
+                        )
                     }
                 }
             }
@@ -521,6 +524,7 @@ fun TrustedContactScreen(
             },
             confirmButton = {
                 Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
                     onClick = {
                         val trimmedName = nameDraft.trim()
                         val trimmedPhone = phoneDraft.trim()
@@ -595,6 +599,7 @@ fun TrustedContactScreen(
             },
             confirmButton = {
                 Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
                     onClick = {
                         val copy = action
                         pendingAction = null

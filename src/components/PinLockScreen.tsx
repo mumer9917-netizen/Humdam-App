@@ -158,10 +158,10 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
   return (
     <div className="humdam-ambient-bg min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
       <LiquidGlassCard className="w-full max-w-md p-6 sm:p-8 text-center">
-        <div className="flex flex-col items-center gap-3 mb-6">
+        <div className="flex flex-col items-center gap-2.5 mb-6">
           <BrandEmblem size="lg" />
-          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 text-xs font-medium">
-            <Lock className="h-3.5 w-3.5" />
+          <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 text-xs font-medium">
+            <Lock className="h-4 w-4" strokeWidth={1.75} />
             <span className={language === 'ur' ? 'font-urdu text-sm' : ''}>
               {language === 'ur' ? 'ہمدم' : 'Humdam'}
             </span>
@@ -189,12 +189,12 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             return (
               <div
                 key={idx}
-                className={`h-3.5 w-3.5 rounded-full border transition-all duration-150 ${
+                className={`h-3.5 w-3.5 rounded-full border transition-all duration-150 ease-out ${
                   error || cooldownSec > 0
                     ? 'border-rose-500 bg-rose-500/40'
                     : filled
-                    ? 'border-[#493052] bg-[#493052] dark:border-[#B9A5D6] dark:bg-[#B9A5D6] scale-110'
-                    : 'border-slate-400/60 dark:border-white/35 bg-transparent'
+                    ? 'border-[#1E293B] bg-[#1E293B] dark:border-slate-200 dark:bg-slate-200 scale-110'
+                    : 'border-slate-300 dark:border-slate-600 bg-transparent'
                 }`}
               />
             );
@@ -225,14 +225,14 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
           )
         )}
 
-        <div className="grid grid-cols-3 gap-3 max-w-[264px] mx-auto" dir="ltr">
+        <div className="grid grid-cols-3 gap-2.5 max-w-[264px] mx-auto" dir="ltr">
           {digits.map((d) => (
             <button
               key={d}
               type="button"
               disabled={cooldownSec > 0}
               onClick={() => handleDigit(d)}
-              className="min-h-[56px] rounded-2xl bg-white/60 dark:bg-white/10 hover:bg-white/85 dark:hover:bg-white/20 border border-white/70 dark:border-white/20 text-lg font-semibold text-slate-900 dark:text-white tabular-nums transition-transform duration-150 active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#493052] dark:focus-visible:outline-[#B9A5D6]"
+              className="min-h-[54px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] hover:bg-slate-200 dark:hover:bg-[#2A303C] text-lg font-semibold text-slate-900 dark:text-white tabular-nums transition-colors duration-150 ease-out active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#1E293B] dark:focus-visible:outline-slate-200"
             >
               {d}
             </button>
@@ -242,7 +242,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             type="button"
             disabled={cooldownSec > 0}
             onClick={() => handleDigit('0')}
-            className="min-h-[56px] rounded-2xl bg-white/60 dark:bg-white/10 hover:bg-white/85 dark:hover:bg-white/20 border border-white/70 dark:border-white/20 text-lg font-semibold text-slate-900 dark:text-white tabular-nums transition-transform duration-150 active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#493052] dark:focus-visible:outline-[#B9A5D6]"
+            className="min-h-[54px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] hover:bg-slate-200 dark:hover:bg-[#2A303C] text-lg font-semibold text-slate-900 dark:text-white tabular-nums transition-colors duration-150 ease-out active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#1E293B] dark:focus-visible:outline-slate-200"
           >
             0
           </button>
@@ -251,19 +251,19 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             disabled={cooldownSec > 0}
             onClick={handleBackspace}
             aria-label="Delete digit"
-            className="min-h-[56px] rounded-2xl bg-white/40 dark:bg-white/5 hover:bg-white/70 dark:hover:bg-white/15 border border-white/60 dark:border-white/15 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-transform duration-150 active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#493052] dark:focus-visible:outline-[#B9A5D6]"
+            className="min-h-[54px] rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-slate-200 dark:hover:bg-[#2A303C] flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors duration-150 ease-out active:scale-95 disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-[#1E293B] dark:focus-visible:outline-slate-200"
           >
-            <Delete className="h-5 w-5" />
+            <Delete className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-slate-400/20 dark:border-white/15 flex justify-center">
+        <div className="mt-6 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] flex justify-center">
           <button
             type="button"
             onClick={openRecovery}
-            className="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold humdam-accent-text hover:bg-white/50 dark:hover:bg-white/10 flex items-center gap-1.5 transition-colors"
+            className="min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold humdam-accent-text hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] flex items-center gap-1.5 transition-colors duration-150 ease-out"
           >
-            <KeyRound className="h-4 w-4" />
+            <KeyRound className="h-4 w-4" strokeWidth={1.75} />
             <span>{language === 'en' ? 'Forgot PIN?' : 'پن بھول گئے؟'}</span>
           </button>
         </div>
@@ -272,7 +272,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
       {/* Offline PIN Recovery Modal */}
       {showRecoveryModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
           onClick={() => setShowRecoveryModal(false)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md text-start">
@@ -292,9 +292,9 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                   type="button"
                   onClick={() => setShowRecoveryModal(false)}
                   aria-label="Close recovery"
-                  className="min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300"
+                  className="min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
               </div>
 
@@ -317,13 +317,13 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                           setRecoveryMethod('question');
                           setRecoveryError('');
                         }}
-                        className={`min-h-[42px] px-3 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1.5 ${
+                        className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-150 ease-out ${
                           recoveryMethod === 'question'
                             ? 'humdam-accent-btn'
-                            : 'bg-white/65 dark:bg-white/10 border-white/80 dark:border-white/20 text-slate-800 dark:text-slate-100'
+                            : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100'
                         }`}
                       >
-                        <ShieldQuestion className="h-4 w-4" />
+                        <ShieldQuestion className="h-4 w-4" strokeWidth={1.75} />
                         <span>{language === 'en' ? 'Security Question' : 'حفاظتی سوال'}</span>
                       </button>
                       <button
@@ -332,13 +332,13 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                           setRecoveryMethod('key');
                           setRecoveryError('');
                         }}
-                        className={`min-h-[42px] px-3 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1.5 ${
+                        className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-150 ease-out ${
                           recoveryMethod === 'key'
                             ? 'humdam-accent-btn'
-                            : 'bg-white/65 dark:bg-white/10 border-white/80 dark:border-white/20 text-slate-800 dark:text-slate-100'
+                            : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100'
                         }`}
                       >
-                        <KeyRound className="h-4 w-4" />
+                        <KeyRound className="h-4 w-4" strokeWidth={1.75} />
                         <span>{language === 'en' ? 'Recovery Key' : 'ریکوری کلید'}</span>
                       </button>
                     </div>
@@ -346,7 +346,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
 
                   {recoveryMethod === 'question' && hasQuestionOption ? (
                     <div className="space-y-2">
-                      <div className="p-3 rounded-xl bg-white/60 dark:bg-white/10 border border-white/80 dark:border-white/15 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
+                      <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                         {preferences.pinRecoveryQuestion}
                       </div>
                       <input
@@ -356,11 +356,11 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                         placeholder={
                           language === 'en' ? 'Enter your secret answer...' : 'اپنا جواب درج کریں...'
                         }
-                        className="w-full min-h-[44px] px-4 rounded-xl bg-white/80 dark:bg-white/10 border border-white/85 dark:border-white/25 text-sm text-slate-900 dark:text-white"
+                        className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-white"
                       />
                     </div>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                         {language === 'en'
                           ? '8-Character Recovery Key (e.g. H7K9-M4P2)'
@@ -372,7 +372,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                         value={keyInput}
                         onChange={(e) => setKeyInput(e.target.value.toUpperCase())}
                         placeholder="XXXX-XXXX"
-                        className="w-full min-h-[44px] px-4 rounded-xl bg-white/80 dark:bg-white/10 border border-white/85 dark:border-white/25 text-sm font-mono tracking-wider text-slate-900 dark:text-white"
+                        className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm font-mono tracking-wider text-slate-900 dark:text-white"
                       />
                     </div>
                   )}
@@ -385,13 +385,13 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowRecoveryModal(false)}
-                      className="min-h-[42px] px-4 rounded-xl bg-white/65 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold"
+                      className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-100"
                     >
                       {language === 'en' ? 'Cancel' : 'منسوخ'}
                     </button>
                     <button
                       type="submit"
-                      className="min-h-[42px] px-5 rounded-xl humdam-accent-btn text-xs font-semibold"
+                      className="min-h-[40px] px-5 rounded-lg humdam-accent-btn text-xs font-semibold"
                     >
                       {language === 'en' ? 'Verify Offline' : 'تصدیق کریں'}
                     </button>
@@ -415,7 +415,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                     value={newPinInput}
                     onChange={(e) => setNewPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
                     placeholder={language === 'en' ? 'New 4-digit PIN' : 'نیا 4 ہندسوں کا پن'}
-                    className="w-full min-h-[44px] px-4 rounded-xl bg-white/80 dark:bg-white/10 border border-white/85 dark:border-white/25 text-sm tracking-[0.3em] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm tracking-[0.3em] tabular-nums"
                   />
                   <input
                     type="password"
@@ -427,7 +427,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                       setConfirmPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))
                     }
                     placeholder={language === 'en' ? 'Confirm new PIN' : 'نئے پن کی تصدیق کریں'}
-                    className="w-full min-h-[44px] px-4 rounded-xl bg-white/80 dark:bg-white/10 border border-white/85 dark:border-white/25 text-sm tracking-[0.3em] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm tracking-[0.3em] tabular-nums"
                   />
                   {recoveryError && (
                     <LiquidGlassStatusBanner tone="error" message={recoveryError} />
@@ -435,7 +435,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
                   <div className="flex justify-end gap-2">
                     <button
                       type="submit"
-                      className="min-h-[44px] px-5 rounded-xl humdam-accent-btn text-xs sm:text-sm font-semibold"
+                      className="min-h-[44px] px-5 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold"
                     >
                       {language === 'en' ? 'Reset PIN & Unlock' : 'پن محفوظ کریں اور کھولیں'}
                     </button>

@@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Shield
@@ -49,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -60,6 +58,7 @@ import com.humdam.app.data.DisabilityCategory
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.data.ThemeMode
 import com.humdam.app.data.UserPrefs
+import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.HumdamLogoBadge
 import com.humdam.app.ui.theme.HumdamRadius
 import com.humdam.app.ui.theme.HumdamSpacing
@@ -70,8 +69,6 @@ import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LocalizedText
 import com.humdam.app.ui.theme.UrduSafeText
-import com.humdam.app.ui.theme.accentDarkColor
-import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.util.HumdamAccessibilityHelper
 
@@ -99,8 +96,6 @@ fun OnboardingScreens(
 
     val scroll = rememberScrollState()
     val accentPrimary = accentPrimaryColor(initialPrefs.accentPalette)
-    val accentFill = accentFillColor(initialPrefs.accentPalette)
-    val accentDark = accentDarkColor(initialPrefs.accentPalette)
     val isUrdu = languageMode == LanguageMode.URDU
 
     Column(
@@ -110,9 +105,8 @@ fun OnboardingScreens(
             .navigationBarsPadding()
             .verticalScroll(scroll)
             .padding(horizontal = HumdamSpacing.lg, vertical = HumdamSpacing.lg),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xl)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
-        // Top Utility Strip (identical to OnboardingFlow.tsx)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -123,18 +117,18 @@ fun OnboardingScreens(
             UrduSafeText(
                 text = if (isUrdu) "مرحلہ $step / 3" else "Step $step of 3",
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.SemiBold
             )
 
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(if (darkTheme) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.60f))
+                    .clip(RoundedCornerShape(HumdamRadius.lg))
+                    .background(if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface)
                     .border(
                         1.dp,
-                        if (darkTheme) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.78f),
-                        RoundedCornerShape(14.dp)
+                        if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder,
+                        RoundedCornerShape(HumdamRadius.lg)
                     )
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -147,8 +141,8 @@ fun OnboardingScreens(
                     val selected = languageMode == mode
                     val segModifier = if (selected) {
                         Modifier.background(
-                            Brush.linearGradient(listOf(accentFill, accentDark)),
-                            RoundedCornerShape(10.dp)
+                            HumdamColors.AccentSlate,
+                            RoundedCornerShape(HumdamRadius.sm)
                         )
                     } else {
                         Modifier
@@ -156,13 +150,13 @@ fun OnboardingScreens(
                     Box(
                         modifier = Modifier
                             .heightIn(min = 36.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(HumdamRadius.sm))
                             .then(segModifier)
                             .clickable {
                                 languageMode = mode
                                 onLiveLanguageChange(mode)
                             }
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         UrduSafeText(
@@ -179,7 +173,7 @@ fun OnboardingScreens(
         AnimatedContent(
             targetState = step,
             transitionSpec = {
-                val duration = if (initialPrefs.reducedMotion) 0 else 240
+                val duration = if (initialPrefs.reducedMotion) 0 else 180
                 fadeIn(tween(duration)) togetherWith fadeOut(tween(duration))
             },
             label = "onboardingStep"
@@ -531,25 +525,20 @@ fun OnboardingScreens(
                                         Box(
                                             modifier = Modifier
                                                 .padding(top = 2.dp)
-                                                .size(24.dp)
-                                                .clip(RoundedCornerShape(8.dp))
+                                                .size(22.dp)
+                                                .clip(RoundedCornerShape(HumdamRadius.sm))
                                                 .background(
                                                     if (isSelected) {
-                                                        Brush.linearGradient(listOf(accentFill, accentDark))
+                                                        HumdamColors.AccentSlate
                                                     } else {
-                                                        Brush.linearGradient(
-                                                            listOf(
-                                                                if (darkTheme) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.7f),
-                                                                if (darkTheme) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.7f)
-                                                            )
-                                                        )
+                                                        if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface
                                                     }
                                                 )
                                                 .border(
                                                     1.dp,
-                                                    if (isSelected) Color.White.copy(alpha = 0.6f)
-                                                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                                    RoundedCornerShape(8.dp)
+                                                    if (isSelected) HumdamColors.AccentSlate
+                                                    else if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.LightBorderStrong,
+                                                    RoundedCornerShape(HumdamRadius.sm)
                                                 ),
                                             contentAlignment = Alignment.Center
                                         ) {
@@ -558,7 +547,7 @@ fun OnboardingScreens(
                                                     imageVector = Icons.Rounded.Check,
                                                     contentDescription = if (isUrdu) "منتخب" else "Selected",
                                                     tint = Color.White,
-                                                    modifier = Modifier.size(15.dp)
+                                                    modifier = Modifier.size(14.dp)
                                                 )
                                             }
                                         }
@@ -569,7 +558,7 @@ fun OnboardingScreens(
 
                         HorizontalDivider(
                             modifier = Modifier.padding(vertical = HumdamSpacing.lg),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+                            color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
                         )
 
                         UrduSafeText(
@@ -621,7 +610,7 @@ fun OnboardingScreens(
                                     )
                                 },
                                 accentPalette = initialPrefs.accentPalette,
-                                icon = Icons.Rounded.AutoAwesome,
+                                icon = Icons.AutoMirrored.Rounded.ArrowForward,
                                 modifier = Modifier
                                     .weight(1.75f)
                                     .fillMaxHeight()

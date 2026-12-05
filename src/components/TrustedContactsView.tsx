@@ -135,23 +135,22 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
   };
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBack}
             aria-label={isEn ? 'Back' : 'واپس'}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 flex items-center justify-center text-slate-800 dark:text-white"
+            className="min-h-[42px] min-w-[42px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
           >
-            <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} />
+            <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} strokeWidth={1.75} />
           </button>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="space-y-0.5">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
               <BiText language={language} en="Trusted Contacts" ur="قابلِ اعتماد رابطے" />
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               <BiText
                 language={language}
                 en="Quick access to people you trust, separate from official emergency services."
@@ -172,9 +171,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
               setShowForm(true);
             }
           }}
-          className="min-h-[42px] px-4 rounded-2xl humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+          className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5"
         >
-          {showForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {showForm ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Plus className="h-4 w-4" strokeWidth={1.75} />}
           <span>
             {showForm
               ? isEn
@@ -187,10 +186,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
         </button>
       </div>
 
-      {/* Explicit Safety Guarantees */}
-      <LiquidGlassCard className="p-4 flex items-start gap-3 border-amber-500/35 bg-amber-500/10">
-        <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
-        <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+      <LiquidGlassCard className="p-4 flex items-start gap-3">
+        <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" strokeWidth={1.75} />
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           <BiText
             language={language}
             en="Manual Consent Always Required: Humdam never calls, messages, or shares your location automatically. Every call or SMS opens your device dialer/messaging app only after your explicit confirmation."
@@ -207,10 +205,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
         />
       )}
 
-      {/* Add / Edit Contact Form */}
       {showForm && (
         <LiquidGlassCard className="p-5 sm:p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
             {editingContact
               ? isEn
                 ? 'Edit Trusted Contact'
@@ -226,7 +223,7 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={isEn ? 'Full Name *' : 'مکمل نام *'}
-                className="w-full min-h-[42px] px-3.5 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white"
+                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
               />
               <input
                 type="tel"
@@ -234,7 +231,7 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                 onChange={(e) => setPhoneInput(e.target.value)}
                 dir="ltr"
                 placeholder={isEn ? 'Phone Number *' : 'فون نمبر *'}
-                className="w-full min-h-[42px] px-3.5 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white"
+                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
               />
             </div>
 
@@ -246,14 +243,14 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                 placeholder={
                   isEn ? 'Relationship (e.g., Sister, Caregiver, Friend)' : 'رشتہ (مثلاً بھائی، دوست، نگہداشت)'
                 }
-                className="w-full min-h-[42px] px-3.5 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white"
+                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
               />
-              <label className="min-h-[42px] px-3.5 rounded-xl bg-white/65 dark:bg-white/10 border border-white/80 dark:border-white/20 flex items-center gap-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer">
+              <label className="min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] flex items-center gap-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isPrimary}
                   onChange={(e) => setIsPrimary(e.target.checked)}
-                  className="h-4 w-4 accent-[#493052] dark:accent-[#B9A5D6]"
+                  className="h-4 w-4 accent-[#1E293B] dark:accent-slate-300"
                 />
                 <span>{isEn ? 'Pin as Primary Contact' : 'بنیادی رابطہ بنائیں'}</span>
               </label>
@@ -264,7 +261,7 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={isEn ? 'Optional note...' : 'اختیاری نوٹ...'}
-              className="w-full p-3.5 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-sm text-slate-900 dark:text-white"
+              className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
             />
 
             {formError && <LiquidGlassStatusBanner tone="warning" message={formError} />}
@@ -272,7 +269,7 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="min-h-[44px] px-5 rounded-2xl humdam-accent-btn text-xs sm:text-sm font-semibold"
+                className="min-h-[44px] px-5 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold"
               >
                 {editingContact
                   ? isEn
@@ -290,8 +287,8 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
       {/* SECTION 1: PERSONAL TRUSTED CONTACTS */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <UserCheck className="h-5 w-5 humdam-accent-text" />
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <UserCheck className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
             {isEn
               ? `Personal Support Circle (${sortedContacts.length})`
               : `ذاتی معاون حلقہ (${sortedContacts.length})`}
@@ -299,27 +296,24 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
         </div>
 
         {sortedContacts.length === 0 ? (
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 py-3">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-3">
             {isEn
               ? 'No trusted personal contacts saved yet. Tap "Add Contact" to save someone close to you.'
               : 'ابھی تک کوئی ذاتی رابطہ محفوظ نہیں۔ کسی قابلِ اعتماد فرد کو شامل کرنے کے لیے "نیا رابطہ" دبائیں۔'}
           </p>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
             {sortedContacts.map((contact) => (
-              <div
-                key={contact.id}
-                className="p-4 rounded-2xl bg-white/60 dark:bg-white/8 border border-white/80 dark:border-white/15 space-y-3"
-              >
+              <div key={contact.id} className="py-4 first:pt-1 last:pb-1 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-bold text-slate-900 dark:text-white">
+                      <span className="text-base font-bold text-slate-900 dark:text-slate-100">
                         {contact.name}
                       </span>
                       {contact.isPrimary && (
-                        <span className="px-2 py-0.5 rounded-lg humdam-accent-soft humdam-accent-text text-[11px] font-bold flex items-center gap-1">
-                          <Star className="h-3 w-3 fill-current" />
+                        <span className="px-2 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#21252F] humdam-accent-text text-[11px] font-bold flex items-center gap-1">
+                          <Star className="h-3 w-3 fill-current" strokeWidth={1.75} />
                           <span>{isEn ? 'Primary' : 'بنیادی'}</span>
                         </span>
                       )}
@@ -345,14 +339,14 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                           onDeleteContact(contact.id);
                           setConfirmDeleteId(null);
                         }}
-                        className="min-h-[34px] px-3 rounded-xl bg-rose-600 text-white text-xs font-semibold"
+                        className="min-h-[34px] px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold"
                       >
                         {isEn ? 'Delete' : 'حذف'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="min-h-[34px] px-2.5 rounded-xl bg-white/70 dark:bg-white/10 text-xs font-semibold"
+                        className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold"
                       >
                         {isEn ? 'Cancel' : 'منسوخ'}
                       </button>
@@ -372,17 +366,17 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         aria-label="Edit contact"
-                        className="min-h-[38px] min-w-[38px] rounded-xl text-slate-500 hover:humdam-accent-text flex items-center justify-center"
+                        className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] flex items-center justify-center transition-colors duration-150 ease-out"
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(contact.id)}
                         aria-label="Delete contact"
-                        className="min-h-[38px] min-w-[38px] rounded-xl text-slate-500 hover:text-rose-600 flex items-center justify-center"
+                        className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/35 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </div>
                   )}
@@ -399,9 +393,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                         isEmergency: false,
                       })
                     }
-                    className="min-h-[40px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
+                    className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
                   >
-                    <Phone className="h-3.5 w-3.5" />
+                    <Phone className="h-4 w-4" strokeWidth={1.75} />
                     <span>{isEn ? 'Call Shortcut' : 'کال شارٹ کٹ'}</span>
                   </button>
                   <button
@@ -414,9 +408,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                         isEmergency: false,
                       })
                     }
-                    className="min-h-[40px] px-4 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5"
+                    className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 humdam-accent-text" />
+                    <MessageSquare className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                     <span>{isEn ? 'Message Shortcut' : 'پیغام شارٹ کٹ'}</span>
                   </button>
                 </div>
@@ -426,18 +420,15 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
         )}
       </LiquidGlassCard>
 
-      {/* SECTION 2: DISTINCT OFFICIAL EMERGENCY HELPLINES */}
-      <LiquidGlassCard
-        as="section"
-        className="p-5 sm:p-6 space-y-4 border-rose-500/40 bg-rose-500/8"
-      >
+      {/* SECTION 2: OFFICIAL EMERGENCY HELPLINES */}
+      <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="flex items-start gap-2.5">
-          <ShieldAlert className="h-5 w-5 text-rose-600 dark:text-rose-300 shrink-0 mt-0.5" />
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-200">
+          <ShieldAlert className="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" strokeWidth={1.75} />
+          <div className="space-y-0.5">
+            <h2 className="text-base sm:text-lg font-bold text-rose-700 dark:text-rose-300">
               {isEn ? 'Official Emergency Services' : 'سرکاری ہنگامی امدادی نمبرز'}
             </h2>
-            <p className="text-xs text-slate-700 dark:text-slate-300">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               {isEn
                 ? 'Separate from your personal trusted contacts. Dial only for genuine emergencies after confirmation.'
                 : 'یہ آپ کے ذاتی رابطوں سے الگ سرکاری ہنگامی خدمات ہیں۔ صرف حقیقی ہنگامی صورت حال میں استعمال کریں۔'}
@@ -449,16 +440,16 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
           {OFFICIAL_EMERGENCY_SERVICES.map((svc) => (
             <div
               key={svc.id}
-              className="p-4 rounded-2xl bg-white/75 dark:bg-[#0D0B12] border border-rose-400/35 space-y-2.5 flex flex-col justify-between"
+              className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-3 flex flex-col justify-between"
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900 dark:text-white">
+                  <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                     {isEn ? svc.titleEn : svc.titleUr}
                   </span>
                   <span
                     dir="ltr"
-                    className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-xs font-bold tabular-nums"
+                    className="px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-bold tabular-nums"
                   >
                     {svc.number}
                   </span>
@@ -477,9 +468,9 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                     isEmergency: true,
                   })
                 }
-                className="w-full min-h-[38px] px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                className="w-full min-h-[38px] px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-150 ease-out"
               >
-                <PhoneCall className="h-3.5 w-3.5" />
+                <PhoneCall className="h-4 w-4" strokeWidth={1.75} />
                 <span>{isEn ? `Dial ${svc.number}` : `${svc.number} ڈائل کریں`}</span>
               </button>
             </div>
@@ -487,15 +478,15 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
         </div>
       </LiquidGlassCard>
 
-      {/* Confirmation Dialog Before Launching Dialer / SMS */}
+      {/* Confirmation Dialog */}
       {pendingAction && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
           onClick={() => setPendingAction(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm">
             <LiquidGlassCard className="p-6 space-y-4">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 {pendingAction.kind === 'call'
                   ? isEn
                     ? 'Open Phone Dialer?'
@@ -517,14 +508,14 @@ export const TrustedContactsView: React.FC<TrustedContactsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setPendingAction(null)}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold"
+                  className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200"
                 >
                   {isEn ? 'Cancel' : 'منسوخ'}
                 </button>
                 <button
                   type="button"
                   onClick={() => launchConfirmedIntent(pendingAction)}
-                  className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold ${
+                  className={`min-h-[40px] px-4 rounded-lg text-xs font-semibold ${
                     pendingAction.isEmergency ? 'bg-rose-600 text-white' : 'humdam-accent-btn'
                   }`}
                 >

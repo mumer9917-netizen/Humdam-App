@@ -1,9 +1,7 @@
 package com.humdam.app.ui.theme
 
-import android.graphics.RenderEffect
-import android.graphics.Shader
-import android.os.Build
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -70,14 +68,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -103,21 +97,39 @@ import com.humdam.app.data.DisabilityCategory
 import com.humdam.app.data.EnglishTypographyStyle
 
 object HumdamColors {
-    val DeepPlum = Color(0xFF493052)
-    val DeepPlumRich = Color(0xFF331F3A)
-    val SoftLavender = Color(0xFFB9A5D6)
-    val SageMint = Color(0xFFA8C9B5)
-    val SageMintDeep = Color(0xFF2E5E48)
-    val DarkBg = Color(0xFF000000)
-    val DarkSurface = Color(0xFF0D0B12)
-    val DarkSurfaceHigh = Color(0xFF16131F)
-    val DarkDialogSurface = Color(0xFF0E0C14)
-    val LightBg = Color(0xFFF7F4F8)
+    val AccentSlate = Color(0xFF1E293B)
+    val AccentSlateHover = Color(0xFF0F172A)
+    val AccentLightHighlight = Color(0xFFE2E8F0)
+
+    val LightBg = Color(0xFFF4F5F8)
     val LightSurface = Color(0xFFFFFFFF)
-    val LightTextPrimary = Color(0xFF302538)
-    val LightTextSecondary = Color(0xFF5C4F66)
-    val DarkTextPrimary = Color(0xFFF5F0F7)
-    val DarkTextSecondary = Color(0xFFCBC2D6)
+    val LightInset = Color(0xFFF8FAFC)
+    val LightInsetSelected = Color(0xFFF1F5F9)
+    val LightBorder = Color(0xFFE5E7EB)
+    val LightBorderStrong = Color(0xFFCBD5E1)
+    val LightTextPrimary = Color(0xFF0F172A)
+    val LightTextSecondary = Color(0xFF475569)
+    val LightDisabledBg = Color(0xFFCBD5E1)
+    val LightDisabledText = Color(0xFF475569)
+
+    val DarkBg = Color(0xFF0F1117)
+    val DarkSurface = Color(0xFF181B22)
+    val DarkSurfaceHigh = Color(0xFF21252F)
+    val DarkInsetSelected = Color(0xFF282E3B)
+    val DarkDialogSurface = Color(0xFF181B22)
+    val DarkBorder = Color(0xFF262A34)
+    val DarkBorderStrong = Color(0xFF334155)
+    val DarkTextPrimary = Color(0xFFF8FAFC)
+    val DarkTextSecondary = Color(0xFF94A3B8)
+    val DarkDisabledBg = Color(0xFF334155)
+    val DarkDisabledText = Color(0xFF94A3B8)
+
+    // Semantic status colors only (completion, warning, error)
+    val SageMint = Color(0xFF4ADE80)
+    val SageMintDeep = Color(0xFF15803D)
+    val DeepPlum = AccentSlate
+    val DeepPlumRich = AccentSlateHover
+    val SoftLavender = AccentLightHighlight
 }
 
 @Composable
@@ -130,22 +142,23 @@ object HumdamSpacing {
     val sm = 8.dp
     val md = 12.dp
     val lg = 16.dp
-    val xl = 20.dp
+    val xl = 16.dp
     val xxl = 24.dp
-    // Clears FloatingGlassNavBar (~84dp) + LiquidGlassFab (bottom=106dp, height=56dp) cleanly
-    val navClearance = 184.dp
+    // Clears FloatingGlassNavBar (~80dp) + LiquidGlassFab (bottom=104dp, height=48dp) with generous margin
+    val navClearance = 196.dp
 }
 
 object HumdamRadius {
-    val sm = 12.dp
-    val md = 16.dp
-    val lg = 22.dp
-    val xl = 28.dp
+    // Nested corner hierarchy: outer card 16dp, 8dp padding -> inner elements 8dp
+    val sm = 8.dp
+    val md = 8.dp
+    val lg = 16.dp
+    val xl = 16.dp
 }
 
 object HumdamTouchTarget {
-    val minHeight = 50.dp
-    val chipMinHeight = 44.dp
+    val minHeight = 48.dp
+    val chipMinHeight = 40.dp
 }
 
 val LocalHumdamHighContrast = staticCompositionLocalOf { false }
@@ -155,78 +168,66 @@ val LocalHumdamAccentPalette = staticCompositionLocalOf { AccentPalette.COBALT_L
 @Composable
 fun humdamDialogContainerColor(
     darkTheme: Boolean,
-    palette: AccentPalette = LocalHumdamAccentPalette.current
-): Color = if (darkTheme) Color(palette.darkSurfaceHex) else Color(palette.lightBgHex)
+    @Suppress("UNUSED_PARAMETER") palette: AccentPalette = LocalHumdamAccentPalette.current
+): Color = if (darkTheme) HumdamColors.DarkDialogSurface else HumdamColors.LightSurface
 
 val UrduNaskhFontFamily = FontFamily(
     Font(R.font.noto_naskh_arabic_regular, FontWeight.Normal),
     Font(R.font.noto_naskh_arabic_bold, FontWeight.Bold)
 )
 
-fun accentFillColor(palette: AccentPalette): Color = Color(palette.primaryHex)
+fun accentFillColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color =
+    HumdamColors.AccentSlate
 
-fun accentDarkColor(palette: AccentPalette): Color = Color(palette.darkHex)
+fun accentDarkColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color =
+    HumdamColors.AccentSlateHover
 
-fun accentSparkColor(palette: AccentPalette): Color = Color(palette.sparkHex)
+fun accentSparkColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color =
+    HumdamColors.AccentSlate
 
-fun accentBaseColor(palette: AccentPalette): Color = Color(palette.baseHex)
+fun accentBaseColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color =
+    HumdamColors.LightBg
 
-fun accentSecondaryColor(palette: AccentPalette): Color = Color(palette.secondaryHex)
+fun accentSecondaryColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color =
+    HumdamColors.LightTextSecondary
 
-fun accentReadableSparkColor(palette: AccentPalette, darkTheme: Boolean): Color {
-    val spark = Color(palette.sparkHex)
-    return if (darkTheme) {
-        if (palette == AccentPalette.SAGE_BURGUNDY) Color(palette.secondaryHex) else spark
-    } else {
-        if (palette == AccentPalette.COBALT_LIME || palette == AccentPalette.EMERALD_TANGERINE) {
-            Color(palette.primaryHex)
-        } else {
-            spark
-        }
-    }
-}
+fun accentReadableSparkColor(
+    @Suppress("UNUSED_PARAMETER") palette: AccentPalette,
+    darkTheme: Boolean
+): Color = if (darkTheme) HumdamColors.AccentLightHighlight else HumdamColors.AccentSlate
 
-fun accentButtonGradient(palette: AccentPalette, darkTheme: Boolean): List<Color> {
-    return if (darkTheme) {
-        when (palette) {
-            AccentPalette.NAVY_CORAL -> listOf(Color(0xFF283A63), Color(0xFF141B2D))
-            AccentPalette.ORCHID_EGGPLANT -> listOf(Color(0xFF6B1478), Color(0xFF400849))
-            AccentPalette.SAGE_BURGUNDY -> listOf(Color(0xFF7D1310), Color(0xFF590907))
-            AccentPalette.EMERALD_TANGERINE -> listOf(Color(0xFF168060), Color(0xFF0F5C45))
-            else -> listOf(Color(palette.primaryHex), Color(palette.darkHex))
-        }
-    } else {
-        listOf(Color(palette.primaryHex), Color(palette.darkHex))
-    }
-}
+fun accentButtonGradient(
+    @Suppress("UNUSED_PARAMETER") palette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") darkTheme: Boolean
+): List<Color> = listOf(HumdamColors.AccentSlate, HumdamColors.AccentSlate)
 
 @Composable
 fun accentPrimaryColor(
-    palette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") palette: AccentPalette,
     darkTheme: Boolean = LocalHumdamDarkTheme.current
-): Color = if (darkTheme) Color(palette.lightTintHex) else Color(palette.primaryHex)
+): Color = if (darkTheme) HumdamColors.AccentLightHighlight else HumdamColors.AccentSlate
 
 @Composable
 fun humdamSwitchColors(
     darkTheme: Boolean,
-    accentPalette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette,
     highContrast: Boolean = LocalHumdamHighContrast.current
 ): SwitchColors {
-    val fillPrimary = accentFillColor(accentPalette)
-    val fillDark = accentDarkColor(accentPalette)
-    val lightTint = Color(accentPalette.lightTintHex)
-    val neutralTint = if (darkTheme) lightTint else Color(accentPalette.primaryHex)
     return SwitchDefaults.colors(
         checkedThumbColor = Color.White,
-        checkedTrackColor = if (darkTheme) fillPrimary else fillDark,
-        checkedBorderColor = if (highContrast) Color.White else if (darkTheme) lightTint else fillDark,
+        checkedTrackColor = HumdamColors.AccentSlate,
+        checkedBorderColor = if (highContrast) Color.White else if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.AccentSlate,
         uncheckedThumbColor = if (darkTheme) HumdamColors.DarkTextSecondary else HumdamColors.LightTextSecondary,
-        uncheckedTrackColor = if (darkTheme) Color(accentPalette.darkSurfaceHex).copy(alpha = 0.95f) else Color(accentPalette.primaryHex).copy(alpha = 0.12f),
-        uncheckedBorderColor = neutralTint.copy(alpha = if (highContrast) 0.68f else 0.34f),
+        uncheckedTrackColor = if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInsetSelected,
+        uncheckedBorderColor = if (darkTheme) {
+            if (highContrast) Color.White else HumdamColors.DarkBorderStrong
+        } else {
+            if (highContrast) HumdamColors.AccentSlate else HumdamColors.LightBorderStrong
+        },
         disabledCheckedThumbColor = Color.White.copy(alpha = 0.65f),
-        disabledCheckedTrackColor = fillPrimary.copy(alpha = 0.42f),
-        disabledUncheckedThumbColor = if (darkTheme) Color(0xFF6B5F7A) else Color(0xFF9F92AB),
-        disabledUncheckedTrackColor = if (darkTheme) Color(0xFF1D1824) else Color(0xFFF0ECF4)
+        disabledCheckedTrackColor = if (darkTheme) HumdamColors.DarkDisabledBg else HumdamColors.LightDisabledBg,
+        disabledUncheckedThumbColor = if (darkTheme) Color(0xFF64748B) else Color(0xFF94A3B8),
+        disabledUncheckedTrackColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightBg
     )
 }
 
@@ -241,44 +242,41 @@ fun HumdamTheme(
     largeTextBoost: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val fillPrimary = accentFillColor(accentPalette)
-    val lightTint = Color(accentPalette.lightTintHex)
-    val spark = accentSparkColor(accentPalette)
     val scale = (if (largeTextBoost && fontScale == 1.0f) 1.15f else fontScale).coerceIn(0.88f, 1.35f)
 
     val colors = if (darkTheme) {
         darkColorScheme(
-            primary = lightTint,
-            onPrimary = Color(accentPalette.darkBgHex),
-            primaryContainer = fillPrimary,
+            primary = HumdamColors.AccentLightHighlight,
+            onPrimary = HumdamColors.AccentSlateHover,
+            primaryContainer = HumdamColors.AccentSlate,
             onPrimaryContainer = HumdamColors.DarkTextPrimary,
-            secondary = spark,
-            onSecondary = Color(accentPalette.darkBgHex),
-            background = Color(accentPalette.darkBgHex),
-            surface = if (highContrast) Color(accentPalette.darkBgHex) else Color(accentPalette.darkSurfaceHex),
-            onBackground = if (highContrast) Color.White else if (accentPalette == AccentPalette.NAVY_CORAL) Color(0xFFF4F1EA) else HumdamColors.DarkTextPrimary,
-            onSurface = if (highContrast) Color.White else if (accentPalette == AccentPalette.NAVY_CORAL) Color(0xFFF4F1EA) else HumdamColors.DarkTextPrimary,
-            surfaceVariant = Color(accentPalette.darkSurfaceHex),
+            secondary = HumdamColors.DarkTextSecondary,
+            onSecondary = HumdamColors.DarkBg,
+            background = HumdamColors.DarkBg,
+            surface = HumdamColors.DarkSurface,
+            onBackground = if (highContrast) Color.White else HumdamColors.DarkTextPrimary,
+            onSurface = if (highContrast) Color.White else HumdamColors.DarkTextPrimary,
+            surfaceVariant = HumdamColors.DarkSurfaceHigh,
             onSurfaceVariant = if (highContrast) HumdamColors.DarkTextPrimary else HumdamColors.DarkTextSecondary,
-            outline = lightTint.copy(alpha = if (highContrast) 0.68f else 0.34f),
-            error = Color(0xFFF28B82)
+            outline = if (highContrast) HumdamColors.DarkTextSecondary else HumdamColors.DarkBorder,
+            error = Color(0xFFF87171)
         )
     } else {
         lightColorScheme(
-            primary = fillPrimary,
+            primary = HumdamColors.AccentSlate,
             onPrimary = Color.White,
-            primaryContainer = fillPrimary.copy(alpha = 0.12f),
+            primaryContainer = HumdamColors.LightInsetSelected,
             onPrimaryContainer = HumdamColors.LightTextPrimary,
-            secondary = spark,
+            secondary = HumdamColors.LightTextSecondary,
             onSecondary = Color.White,
-            background = if (highContrast) Color(0xFFFAF9FC) else Color(accentPalette.lightBgHex),
-            surface = if (highContrast) Color(0xFAFFFFFF) else Color(0xEBFFFFFF),
-            onBackground = if (highContrast) Color(0xFF141218) else HumdamColors.LightTextPrimary,
-            onSurface = if (highContrast) Color(0xFF141218) else HumdamColors.LightTextPrimary,
-            surfaceVariant = fillPrimary.copy(alpha = 0.08f),
+            background = HumdamColors.LightBg,
+            surface = HumdamColors.LightSurface,
+            onBackground = if (highContrast) Color(0xFF000000) else HumdamColors.LightTextPrimary,
+            onSurface = if (highContrast) Color(0xFF000000) else HumdamColors.LightTextPrimary,
+            surfaceVariant = HumdamColors.LightInset,
             onSurfaceVariant = if (highContrast) HumdamColors.LightTextPrimary else HumdamColors.LightTextSecondary,
-            outline = fillPrimary.copy(alpha = if (highContrast) 0.58f else 0.22f),
-            error = Color(0xFFB91C1C)
+            outline = if (highContrast) HumdamColors.AccentSlate else HumdamColors.LightBorder,
+            error = Color(0xFFDC2626)
         )
     }
 
@@ -431,134 +429,20 @@ fun LocalizedText(
     )
 }
 
-fun accentGlowColor(palette: AccentPalette): Color = Color(palette.secondaryHex).copy(alpha = 0.30f)
+fun accentGlowColor(@Suppress("UNUSED_PARAMETER") palette: AccentPalette): Color = Color.Transparent
 
 @Composable
 fun LiquidGlassBackground(
     darkTheme: Boolean,
-    accentPalette: AccentPalette = AccentPalette.COBALT_LIME,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette = AccentPalette.COBALT_LIME,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val highContrast = LocalHumdamHighContrast.current
-    val fillPrimary = accentFillColor(accentPalette)
-    val secondaryTone = accentSecondaryColor(accentPalette)
-    val sparkTone = accentSparkColor(accentPalette)
-    val lightBg = Color(accentPalette.lightBgHex)
-    val darkBg = Color(accentPalette.darkBgHex)
-    val darkSurface = Color(accentPalette.darkSurfaceHex)
-
-    val bgBrush = if (darkTheme) {
-        Brush.verticalGradient(
-            colors = if (highContrast) {
-                listOf(darkBg, darkBg, darkBg)
-            } else {
-                listOf(darkBg, darkSurface.copy(alpha = 0.65f), darkBg)
-            }
-        )
-    } else {
-        Brush.linearGradient(
-            colors = if (highContrast) {
-                listOf(Color.White, lightBg, Color.White)
-            } else {
-                listOf(
-                    lightBg,
-                    Color(
-                        red = (lightBg.red * 0.96f + secondaryTone.red * 0.04f).coerceIn(0f, 1f),
-                        green = (lightBg.green * 0.96f + secondaryTone.green * 0.04f).coerceIn(0f, 1f),
-                        blue = (lightBg.blue * 0.96f + secondaryTone.blue * 0.04f).coerceIn(0f, 1f)
-                    ),
-                    Color(
-                        red = (lightBg.red * 0.97f + sparkTone.red * 0.03f).coerceIn(0f, 1f),
-                        green = (lightBg.green * 0.97f + sparkTone.green * 0.03f).coerceIn(0f, 1f),
-                        blue = (lightBg.blue * 0.97f + sparkTone.blue * 0.03f).coerceIn(0f, 1f)
-                    )
-                )
-            }
-        )
-    }
-
-    val haloModifier = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        Modifier.graphicsLayer {
-            renderEffect = RenderEffect
-                .createBlurEffect(48f, 48f, Shader.TileMode.CLAMP)
-                .asComposeRenderEffect()
-        }
-    } else {
-        Modifier
-    }
-
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(bgBrush)
+            .background(if (darkTheme) HumdamColors.DarkBg else HumdamColors.LightBg)
     ) {
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(haloModifier)
-        ) {
-            val w = size.width
-            val h = size.height
-            val baseRadius = maxOf(w, h) * 0.56f
-            val orbScale = if (highContrast) 0.35f else 1.0f
-
-            // Orb 1: Primary theme aura (top-left)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        fillPrimary.copy(alpha = (if (darkTheme) 0.34f else 0.16f) * orbScale),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.14f, h * 0.16f),
-                    radius = baseRadius
-                ),
-                center = Offset(w * 0.14f, h * 0.16f),
-                radius = baseRadius
-            )
-
-            // Orb 2: Secondary theme aura (top-right)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        secondaryTone.copy(alpha = (if (darkTheme) 0.16f else 0.22f) * orbScale),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.86f, h * 0.14f),
-                    radius = baseRadius * 0.95f
-                ),
-                center = Offset(w * 0.86f, h * 0.14f),
-                radius = baseRadius * 0.95f
-            )
-
-            // Orb 3: Spark highlight aura (bottom-right)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        sparkTone.copy(alpha = (if (darkTheme) 0.13f else 0.14f) * orbScale),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.80f, h * 0.82f),
-                    radius = baseRadius
-                ),
-                center = Offset(w * 0.80f, h * 0.82f),
-                radius = baseRadius
-            )
-
-            // Orb 4: Base/light-tint ambient veil (bottom-left)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        Color(accentPalette.lightTintHex).copy(alpha = (if (darkTheme) 0.14f else 0.20f) * orbScale),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.18f, h * 0.86f),
-                    radius = baseRadius * 1.04f
-                ),
-                center = Offset(w * 0.18f, h * 0.86f),
-                radius = baseRadius * 1.04f
-            )
-        }
         content()
     }
 }
@@ -568,88 +452,26 @@ fun LiquidGlassCard(
     darkTheme: Boolean,
     modifier: Modifier = Modifier,
     cornerRadius: Dp = HumdamRadius.lg,
-    contentPadding: PaddingValues = PaddingValues(HumdamSpacing.xl),
+    contentPadding: PaddingValues = PaddingValues(HumdamSpacing.lg),
     accentHighlight: Color? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val palette = LocalHumdamAccentPalette.current
-    val lightBg = Color(palette.lightBgHex)
-    val darkSurface = Color(palette.darkSurfaceHex)
-    val darkBg = Color(palette.darkBgHex)
-    val lightTint = Color(palette.lightTintHex)
-    val primaryCol = Color(palette.primaryHex)
-    val sparkCol = Color(palette.sparkHex)
     val shape = RoundedCornerShape(cornerRadius)
-
-    val surfaceBrush = if (darkTheme) {
-        Brush.verticalGradient(
-            colors = if (highContrast) {
-                listOf(darkSurface.copy(alpha = 0.98f), darkBg.copy(alpha = 0.98f))
-            } else {
-                listOf(darkSurface.copy(alpha = 0.92f), darkBg.copy(alpha = 0.90f))
-            }
-        )
-    } else {
-        Brush.verticalGradient(
-            colors = if (highContrast) {
-                listOf(Color.White.copy(alpha = 0.98f), lightBg.copy(alpha = 0.96f))
-            } else {
-                listOf(Color.White.copy(alpha = 0.89f), lightBg.copy(alpha = 0.78f))
-            }
-        )
+    val bgColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface
+    val borderColor = when {
+        accentHighlight != null -> accentHighlight.copy(alpha = if (highContrast) 0.90f else 0.45f)
+        highContrast -> if (darkTheme) HumdamColors.DarkTextSecondary else HumdamColors.AccentSlate
+        darkTheme -> HumdamColors.DarkBorder
+        else -> HumdamColors.LightBorder
     }
-
-    val borderBrush = if (accentHighlight != null) {
-        Brush.linearGradient(
-            colors = listOf(
-                accentHighlight.copy(alpha = if (highContrast) 0.94f else 0.44f),
-                accentHighlight.copy(alpha = if (highContrast) 0.58f else 0.18f)
-            )
-        )
-    } else {
-        Brush.linearGradient(
-            colors = if (darkTheme) {
-                listOf(
-                    lightTint.copy(alpha = if (highContrast) 0.62f else 0.28f),
-                    sparkCol.copy(alpha = if (highContrast) 0.42f else 0.14f)
-                )
-            } else {
-                listOf(
-                    if (highContrast) primaryCol.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.95f),
-                    if (highContrast) primaryCol.copy(alpha = 0.32f) else primaryCol.copy(alpha = 0.12f)
-                )
-            }
-        )
-    }
-
-    val specularSheen = Brush.horizontalGradient(
-        colors = listOf(
-            Color.Transparent,
-            if (darkTheme) lightTint.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.92f),
-            Color.Transparent
-        )
-    )
 
     Box(
         modifier = modifier
-            .shadow(
-                elevation = if (darkTheme) 12.dp else 10.dp,
-                shape = shape,
-                ambientColor = if (darkTheme) lightTint.copy(alpha = 0.14f) else primaryCol.copy(alpha = 0.11f),
-                spotColor = (accentHighlight ?: primaryCol).copy(alpha = if (darkTheme) 0.22f else 0.08f)
-            )
             .clip(shape)
-            .background(surfaceBrush)
-            .border(width = if (highContrast) 1.6.dp else 1.25.dp, brush = borderBrush, shape = shape)
+            .background(bgColor)
+            .border(width = if (highContrast) 1.5.dp else 1.dp, color = borderColor, shape = shape)
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.2.dp)
-                .background(specularSheen)
-                .align(Alignment.TopCenter)
-        )
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
             Column(modifier = Modifier.padding(contentPadding)) {
                 content()
@@ -662,28 +484,28 @@ fun LiquidGlassCard(
 fun LiquidGlassInsetSurface(
     darkTheme: Boolean,
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = HumdamRadius.md,
+    cornerRadius: Dp = HumdamRadius.sm,
     selected: Boolean = false,
     accentColor: Color = MaterialTheme.colorScheme.primary,
-    contentPadding: PaddingValues = PaddingValues(HumdamSpacing.lg),
+    showBorder: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(12.dp),
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val palette = LocalHumdamAccentPalette.current
-    val darkSurface = Color(palette.darkSurfaceHex)
-    val lightTint = Color(palette.lightTintHex)
-    val primaryCol = Color(palette.primaryHex)
     val shape = RoundedCornerShape(cornerRadius)
     val bgColor = when {
-        selected -> accentColor.copy(alpha = if (darkTheme) 0.22f else 0.12f)
-        darkTheme -> darkSurface.copy(alpha = if (highContrast) 0.96f else 0.88f)
-        else -> Color.White.copy(alpha = if (highContrast) 0.92f else 0.72f)
+        selected && accentColor != HumdamColors.AccentSlate && accentColor != HumdamColors.AccentLightHighlight ->
+            accentColor.copy(alpha = if (darkTheme) 0.16f else 0.10f)
+        selected -> if (darkTheme) HumdamColors.DarkInsetSelected else HumdamColors.LightInsetSelected
+        darkTheme -> HumdamColors.DarkSurfaceHigh
+        else -> HumdamColors.LightInset
     }
+    val hasBorder = selected || showBorder || highContrast
     val borderColor = when {
-        selected -> accentColor.copy(alpha = if (highContrast) 0.92f else 0.40f)
-        darkTheme -> lightTint.copy(alpha = if (highContrast) 0.48f else 0.20f)
-        else -> if (highContrast) primaryCol.copy(alpha = 0.45f) else primaryCol.copy(alpha = 0.10f)
+        selected -> accentColor.copy(alpha = if (highContrast) 0.92f else 0.55f)
+        darkTheme -> if (highContrast) HumdamColors.DarkTextSecondary else HumdamColors.DarkBorder
+        else -> if (highContrast) HumdamColors.AccentSlate else HumdamColors.LightBorder
     }
 
     val clickableMod = if (onClick != null) {
@@ -697,7 +519,13 @@ fun LiquidGlassInsetSurface(
             modifier = modifier
                 .clip(shape)
                 .background(bgColor)
-                .border(if (highContrast) 1.4.dp else 1.dp, borderColor, shape)
+                .then(
+                    if (hasBorder) {
+                        Modifier.border(if (highContrast) 1.4.dp else 1.dp, borderColor, shape)
+                    } else {
+                        Modifier
+                    }
+                )
                 .then(clickableMod)
                 .padding(contentPadding),
             content = content
@@ -721,10 +549,11 @@ fun LiquidGlassBentoTile(
     val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
     LiquidGlassInsetSurface(
         darkTheme = darkTheme,
-        cornerRadius = HumdamRadius.md,
+        cornerRadius = HumdamRadius.sm,
         selected = selected,
         accentColor = accentPrimary,
-        contentPadding = PaddingValues(14.dp),
+        showBorder = false,
+        contentPadding = PaddingValues(12.dp),
         onClick = onClick,
         modifier = modifier.heightIn(min = HumdamTouchTarget.minHeight)
     ) {
@@ -747,7 +576,7 @@ fun LiquidGlassBentoTile(
                 maxLines = 1
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         UrduSafeText(
             text = title,
             style = MaterialTheme.typography.labelLarge,
@@ -756,34 +585,27 @@ fun LiquidGlassBentoTile(
             maxLines = 2
         )
         Spacer(Modifier.weight(1f, fill = true))
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 16.dp),
+                .heightIn(min = 14.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             if (progress != null) {
                 val animatedRatio by animateFloatAsState(
                     targetValue = progress.coerceIn(0f, 1f),
-                    animationSpec = tween(durationMillis = 360),
+                    animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
                     label = "bentoTileProgress"
-                )
-                val sparkCol = Color(accentPalette.sparkHex)
-                val fillBrush = Brush.horizontalGradient(
-                    colors = listOf(
-                        if (darkTheme) Color(accentPalette.lightTintHex) else accentPrimary,
-                        sparkCol
-                    )
                 )
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(7.dp)
-                        .clip(RoundedCornerShape(50))
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .background(
-                            if (darkTheme) Color.White.copy(alpha = 0.15f)
-                            else Color(accentPalette.primaryHex).copy(alpha = 0.11f)
+                            if (darkTheme) HumdamColors.DarkBorder
+                            else HumdamColors.LightBorder
                         )
                 ) {
                     if (animatedRatio > 0f) {
@@ -791,8 +613,8 @@ fun LiquidGlassBentoTile(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(animatedRatio)
-                                .clip(RoundedCornerShape(50))
-                                .background(fillBrush)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(accentPrimary)
                         )
                     }
                 }
@@ -812,7 +634,7 @@ fun LiquidGlassBentoTile(
 fun LiquidGlassSectionHeader(
     title: String,
     subtitle: String? = null,
-    accentColor: Color = MaterialTheme.colorScheme.primary,
+    @Suppress("UNUSED_PARAMETER") accentColor: Color = MaterialTheme.colorScheme.primary,
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null
 ) {
@@ -852,43 +674,42 @@ fun LiquidGlassSectionHeader(
 fun LiquidGlassButton(
     text: String,
     onClick: () -> Unit,
-    accentPalette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    maxLines: Int = 2
 ) {
     val highContrast = LocalHumdamHighContrast.current
     val darkTheme = LocalHumdamDarkTheme.current
-    val shape = RoundedCornerShape(HumdamRadius.md)
-    val btnColors = accentButtonGradient(accentPalette, darkTheme)
-    val accentDark = accentDarkColor(accentPalette)
-    val bgBrush = Brush.linearGradient(
-        colors = listOf(
-            btnColors[0].copy(alpha = if (enabled) 1f else 0.42f),
-            btnColors[1].copy(alpha = if (enabled) 1f else 0.42f)
-        )
-    )
-    val borderTint = if (darkTheme) {
-        Color(accentPalette.sparkHex).copy(alpha = if (enabled) (if (highContrast) 0.90f else 0.56f) else 0.22f)
-    } else {
-        Color.White.copy(alpha = if (enabled) (if (highContrast) 0.92f else 0.65f) else 0.25f)
+    val shape = RoundedCornerShape(HumdamRadius.sm)
+    val bgColor = when {
+        enabled -> HumdamColors.AccentSlate
+        darkTheme -> HumdamColors.DarkDisabledBg
+        else -> HumdamColors.LightDisabledBg
+    }
+    val txtColor = when {
+        enabled -> Color.White
+        darkTheme -> HumdamColors.DarkDisabledText
+        else -> HumdamColors.LightDisabledText
+    }
+    val borderColor = when {
+        highContrast -> if (enabled) Color.White else txtColor
+        darkTheme -> HumdamColors.DarkBorderStrong
+        else -> Color.Transparent
     }
 
     Box(
         modifier = modifier
             .heightIn(min = HumdamTouchTarget.minHeight)
-            .shadow(
-                elevation = if (enabled) 6.dp else 0.dp,
-                shape = shape,
-                ambientColor = accentDark.copy(alpha = 0.35f),
-                spotColor = accentDark.copy(alpha = 0.35f)
-            )
             .clip(shape)
-            .background(bgBrush)
-            .border(
-                if (highContrast) 1.5.dp else 1.1.dp,
-                borderTint,
-                shape
+            .background(bgColor)
+            .then(
+                if (borderColor != Color.Transparent) {
+                    Modifier.border(if (highContrast) 1.5.dp else 1.dp, borderColor, shape)
+                } else {
+                    Modifier
+                }
             )
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -902,17 +723,17 @@ fun LiquidGlassButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = if (enabled) 1f else 0.72f),
+                    tint = txtColor,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(6.dp))
             }
             UrduSafeText(
                 text = text,
-                color = Color.White.copy(alpha = if (enabled) 1f else 0.78f),
+                color = txtColor,
                 style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.5.sp, lineHeight = 18.sp),
                 textAlign = TextAlign.Center,
-                maxLines = 2
+                maxLines = maxLines
             )
         }
     }
@@ -926,24 +747,24 @@ fun LiquidGlassOutlinedButton(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     enabled: Boolean = true,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    maxLines: Int = 2
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val palette = LocalHumdamAccentPalette.current
-    val lightTint = Color(palette.lightTintHex)
-    val primaryCol = Color(palette.primaryHex)
-    val darkSurface = Color(palette.darkSurfaceHex)
     val effectiveBorder = if (enabled) {
-        if (darkTheme) lightTint.copy(alpha = if (highContrast) 0.58f else 0.28f)
-        else primaryCol.copy(alpha = if (highContrast) 0.56f else 0.16f)
+        if (highContrast) {
+            if (darkTheme) Color.White else HumdamColors.AccentSlate
+        } else {
+            if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.LightBorder
+        }
     } else {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+        if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
     }
 
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(HumdamRadius.md),
+        shape = RoundedCornerShape(HumdamRadius.sm),
         modifier = modifier.heightIn(min = HumdamTouchTarget.minHeight),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         border = BorderStroke(
@@ -951,31 +772,27 @@ fun LiquidGlassOutlinedButton(
             color = effectiveBorder
         ),
         colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = if (darkTheme) {
-                darkSurface.copy(alpha = if (highContrast) 0.96f else 0.84f)
-            } else {
-                Color.White.copy(alpha = if (highContrast) 0.92f else 0.72f)
-            },
+            containerColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface,
             contentColor = contentColor,
-            disabledContainerColor = if (darkTheme) darkSurface.copy(alpha = 0.60f) else Color(palette.lightBgHex).copy(alpha = 0.70f),
-            disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            disabledContainerColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightBg,
+            disabledContentColor = if (darkTheme) HumdamColors.DarkDisabledText else HumdamColors.LightDisabledText
         )
     ) {
         if (icon != null) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (enabled) contentColor else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                tint = if (enabled) contentColor else if (darkTheme) HumdamColors.DarkDisabledText else HumdamColors.LightDisabledText,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(Modifier.width(6.dp))
         }
         UrduSafeText(
             text = text,
-            color = if (enabled) contentColor else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
+            color = if (enabled) contentColor else if (darkTheme) HumdamColors.DarkDisabledText else HumdamColors.LightDisabledText,
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.5.sp, lineHeight = 18.sp),
             textAlign = TextAlign.Center,
-            maxLines = 2
+            maxLines = maxLines
         )
     }
 }
@@ -986,7 +803,7 @@ fun LiquidGlassChip(
     selected: Boolean,
     onClick: () -> Unit,
     darkTheme: Boolean,
-    accentPalette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette,
     modifier: Modifier = Modifier,
     showCheck: Boolean = false,
     icon: ImageVector? = null,
@@ -999,34 +816,31 @@ fun LiquidGlassChip(
     softWrap: Boolean = true
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val btnColors = accentButtonGradient(accentPalette, darkTheme)
-    val accentFill = accentFillColor(accentPalette)
-    val lightTint = Color(accentPalette.lightTintHex)
     val bgColor = when {
-        selected -> if (darkTheme) btnColors[0] else accentFill
+        selected -> HumdamColors.AccentSlate
         !showBorder -> Color.Transparent
-        darkTheme -> Color.White.copy(alpha = if (highContrast) 0.14f else 0.09f)
-        else -> Color.White.copy(alpha = if (highContrast) 0.94f else 0.78f)
+        darkTheme -> HumdamColors.DarkSurfaceHigh
+        else -> HumdamColors.LightSurface
     }
     val borderStroke = when {
         !showBorder && !selected && !highContrast -> null
         selected -> BorderStroke(
             if (highContrast) 1.4.dp else 1.dp,
-            if (darkTheme) Color(accentPalette.sparkHex).copy(alpha = 0.72f) else accentFill.copy(alpha = if (highContrast) 1f else 0.75f)
+            if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.AccentSlate
         )
         darkTheme -> BorderStroke(
             if (highContrast) 1.4.dp else 1.dp,
-            lightTint.copy(alpha = if (highContrast) 0.48f else 0.22f)
+            if (highContrast) Color.White else HumdamColors.DarkBorder
         )
         else -> BorderStroke(
             if (highContrast) 1.4.dp else 1.dp,
-            accentFill.copy(alpha = if (highContrast) 0.56f else 0.18f)
+            if (highContrast) HumdamColors.AccentSlate else HumdamColors.LightBorder
         )
     }
     val txtColor = if (selected) {
         Color.White
     } else if (!showBorder) {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = if (highContrast) 0.96f else 0.78f)
+        MaterialTheme.colorScheme.onSurfaceVariant
     } else {
         MaterialTheme.colorScheme.onSurface
     }
@@ -1113,17 +927,17 @@ fun LiquidGlassTextField(
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
         leadingIcon = leadingIcon,
-        shape = RoundedCornerShape(HumdamRadius.md),
+        shape = RoundedCornerShape(HumdamRadius.sm),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = if (darkTheme) Color.White.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.88f),
-            unfocusedContainerColor = if (darkTheme) Color.White.copy(alpha = 0.05f) else Color.White.copy(alpha = 0.72f),
+            focusedContainerColor = if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightSurface,
+            unfocusedContainerColor = if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightSurface,
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
             focusedBorderColor = accentPrimary,
             unfocusedBorderColor = if (darkTheme) {
-                Color(accentPalette.lightTintHex).copy(alpha = if (highContrast) 0.50f else 0.26f)
+                if (highContrast) Color.White else HumdamColors.DarkBorder
             } else {
-                Color(accentPalette.primaryHex).copy(alpha = if (highContrast) 0.56f else 0.26f)
+                if (highContrast) HumdamColors.AccentSlate else HumdamColors.LightBorder
             },
             focusedLabelColor = accentPrimary,
             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1144,32 +958,24 @@ fun LiquidGlassProgressBar(
     val target = progress.coerceIn(0f, 1f)
     val animated by animateFloatAsState(
         targetValue = target,
-        animationSpec = tween(if (reducedMotion) 0 else 420),
+        animationSpec = tween(durationMillis = if (reducedMotion) 0 else 200, easing = FastOutSlowInEasing),
         label = "glassProgress"
     )
-    val fillBrush = Brush.horizontalGradient(
-        colors = listOf(
-            accentPrimaryColor(accentPalette, darkTheme),
-            Color(accentPalette.sparkHex)
-        )
-    )
+    val fillColor = accentPrimaryColor(accentPalette, darkTheme)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(9.dp)
-            .clip(RoundedCornerShape(50))
-            .background(
-                if (darkTheme) Color.White.copy(alpha = 0.15f)
-                else Color(accentPalette.primaryHex).copy(alpha = 0.11f)
-            )
+            .height(8.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder)
     ) {
         if (animated > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(animated)
-                    .clip(RoundedCornerShape(50))
-                    .background(fillBrush)
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(fillColor)
             )
         }
     }
@@ -1185,18 +991,17 @@ fun LiquidGlassProgressRing(
     strokeWidth: Dp = 10.dp,
     centerContent: @Composable BoxScope.() -> Unit
 ) {
-    val palette = LocalHumdamAccentPalette.current
     val animated by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = tween(if (reducedMotion) 0 else 450),
+        animationSpec = tween(durationMillis = if (reducedMotion) 0 else 220, easing = FastOutSlowInEasing),
         label = "glassRing"
     )
     Box(modifier = Modifier.size(size), contentAlignment = Alignment.Center) {
         Box(
             modifier = Modifier
-                .size(size * 0.86f)
+                .size(size * 0.84f)
                 .clip(RoundedCornerShape(50))
-                .background(color.copy(alpha = if (darkTheme) 0.12f else 0.08f))
+                .background(if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInset)
         )
         CircularProgressIndicator(
             progress = { animated },
@@ -1204,7 +1009,7 @@ fun LiquidGlassProgressRing(
             strokeWidth = strokeWidth,
             strokeCap = StrokeCap.Round,
             color = color,
-            trackColor = if (darkTheme) Color.White.copy(alpha = 0.16f) else Color(palette.primaryHex).copy(alpha = 0.12f)
+            trackColor = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
         )
         centerContent()
     }
@@ -1229,7 +1034,7 @@ fun LiquidGlassStatusBanner(
     val accent = when (tone) {
         HumdamBannerTone.INFO -> accentPrimaryColor(activePalette, darkTheme)
         HumdamBannerTone.SUCCESS -> if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep
-        HumdamBannerTone.WARNING -> if (darkTheme) Color(0xFFF3C677) else Color(0xFFB45309)
+        HumdamBannerTone.WARNING -> if (darkTheme) Color(0xFFFBBF24) else Color(0xFFB45309)
         HumdamBannerTone.ERROR -> MaterialTheme.colorScheme.error
     }
     val icon = when (tone) {
@@ -1242,7 +1047,8 @@ fun LiquidGlassStatusBanner(
         darkTheme = darkTheme,
         selected = true,
         accentColor = accent,
-        cornerRadius = HumdamRadius.md,
+        cornerRadius = HumdamRadius.sm,
+        showBorder = true,
         contentPadding = PaddingValues(horizontal = HumdamSpacing.md, vertical = HumdamSpacing.sm),
         modifier = modifier.fillMaxWidth()
     ) {
@@ -1255,7 +1061,7 @@ fun LiquidGlassStatusBanner(
                 imageVector = icon,
                 contentDescription = null,
                 tint = accent,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(18.dp)
             )
             UrduSafeText(
                 text = message,
@@ -1266,7 +1072,7 @@ fun LiquidGlassStatusBanner(
             if (onDismiss != null) {
                 IconButton(
                     onClick = onDismiss,
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
@@ -1296,9 +1102,9 @@ fun LiquidGlassLoadingState(
             horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
         ) {
             CircularProgressIndicator(
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier.size(24.dp),
                 color = accentPrimaryColor(accentPalette, darkTheme),
-                strokeWidth = 3.dp
+                strokeWidth = 2.5.dp
             )
             UrduSafeText(
                 text = message,
@@ -1334,7 +1140,7 @@ fun LiquidGlassErrorState(
                 imageVector = Icons.Rounded.ErrorOutline,
                 contentDescription = null,
                 tint = errColor,
-                modifier = Modifier.size(30.dp)
+                modifier = Modifier.size(28.dp)
             )
             UrduSafeText(
                 text = title,
@@ -1366,9 +1172,10 @@ fun LiquidGlassEmptyState(
     title: String,
     message: String,
     accentColor: Color = MaterialTheme.colorScheme.primary,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    inCard: Boolean = false
 ) {
-    LiquidGlassCard(darkTheme = darkTheme, modifier = modifier.fillMaxWidth()) {
+    val inner: @Composable () -> Unit = {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1378,12 +1185,12 @@ fun LiquidGlassEmptyState(
         ) {
             Box(
                 modifier = Modifier
-                    .size(54.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(accentColor.copy(alpha = 0.14f)),
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(HumdamRadius.sm))
+                    .background(if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInsetSelected),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(28.dp))
+                Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
             }
             UrduSafeText(
                 text = title,
@@ -1399,6 +1206,11 @@ fun LiquidGlassEmptyState(
             )
         }
     }
+    if (inCard) {
+        Box(modifier = modifier.fillMaxWidth()) { inner() }
+    } else {
+        LiquidGlassCard(darkTheme = darkTheme, modifier = modifier.fillMaxWidth()) { inner() }
+    }
 }
 
 @Composable
@@ -1409,42 +1221,20 @@ fun FloatingGlassTopBar(
     trailingContent: @Composable RowScope.() -> Unit
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val palette = LocalHumdamAccentPalette.current
-    val darkSurface = Color(palette.darkSurfaceHex)
-    val lightTint = Color(palette.lightTintHex)
-    val primaryCol = Color(palette.primaryHex)
-    val sparkCol = Color(palette.sparkHex)
     val shape = RoundedCornerShape(HumdamRadius.lg)
-    val bgColor = if (darkTheme) {
-        if (highContrast) darkSurface.copy(alpha = 0.98f) else darkSurface.copy(alpha = 0.94f)
+    val bgColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface
+    val borderColor = if (highContrast) {
+        if (darkTheme) Color.White else HumdamColors.AccentSlate
     } else {
-        if (highContrast) Color(0xFAFFFFFF) else Color(0xECFFFFFF)
+        if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
     }
-    val borderBrush = Brush.linearGradient(
-        colors = if (darkTheme) {
-            listOf(
-                lightTint.copy(alpha = if (highContrast) 0.62f else 0.34f),
-                sparkCol.copy(alpha = if (highContrast) 0.42f else 0.18f)
-            )
-        } else {
-            listOf(
-                if (highContrast) primaryCol.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.96f),
-                if (highContrast) primaryCol.copy(alpha = 0.36f) else primaryCol.copy(alpha = 0.14f)
-            )
-        }
-    )
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
             .padding(horizontal = HumdamSpacing.md, vertical = HumdamSpacing.xs)
-            .shadow(
-                elevation = if (darkTheme) 14.dp else 10.dp,
-                shape = shape,
-                ambientColor = if (darkTheme) lightTint.copy(alpha = 0.16f) else primaryCol.copy(alpha = 0.14f)
-            )
-            .border(if (highContrast) 1.5.dp else 1.25.dp, borderBrush, shape),
+            .border(if (highContrast) 1.5.dp else 1.dp, borderColor, shape),
         shape = shape,
         color = bgColor,
         contentColor = MaterialTheme.colorScheme.onSurface
@@ -1453,8 +1243,8 @@ fun FloatingGlassTopBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 60.dp)
-                    .padding(horizontal = HumdamSpacing.sm, vertical = 6.dp),
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = HumdamSpacing.sm, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1487,66 +1277,23 @@ fun <T> FloatingGlassNavBar(
     selectedRoute: T,
     onSelect: (T) -> Unit,
     darkTheme: Boolean,
-    accentPalette: AccentPalette,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette,
     reducedMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val highContrast = LocalHumdamHighContrast.current
-    val shape = RoundedCornerShape(HumdamRadius.xl)
-    val btnColors = accentButtonGradient(accentPalette, darkTheme)
-    val accentFill = btnColors[0]
-    val accentDark = accentDarkColor(accentPalette)
-    val lightTint = Color(accentPalette.lightTintHex)
-    val sparkCol = Color(accentPalette.sparkHex)
-    val darkBg = Color(accentPalette.darkBgHex)
-    val darkSurface = Color(accentPalette.darkSurfaceHex)
-    val lightBg = Color(accentPalette.lightBgHex)
-    val primaryCol = Color(accentPalette.primaryHex)
-
-    val containerBrush = if (darkTheme) {
-        Brush.verticalGradient(
-            colors = if (highContrast) {
-                listOf(darkSurface, darkBg)
-            } else {
-                listOf(darkSurface.copy(alpha = 0.96f), darkBg.copy(alpha = 0.95f))
-            }
-        )
+    val shape = RoundedCornerShape(HumdamRadius.lg)
+    val bgColor = if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface
+    val borderColor = if (highContrast) {
+        if (darkTheme) Color.White else HumdamColors.AccentSlate
     } else {
-        Brush.verticalGradient(
-            colors = if (highContrast) {
-                listOf(Color.White.copy(alpha = 0.98f), lightBg.copy(alpha = 0.96f))
-            } else {
-                listOf(Color.White.copy(alpha = 0.95f), lightBg.copy(alpha = 0.90f))
-            }
-        )
+        if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
     }
-
-    val borderBrush = Brush.linearGradient(
-        colors = if (darkTheme) {
-            listOf(
-                lightTint.copy(alpha = if (highContrast) 0.56f else 0.28f),
-                sparkCol.copy(alpha = if (highContrast) 0.40f else 0.16f)
-            )
-        } else {
-            listOf(
-                if (highContrast) primaryCol.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.96f),
-                if (highContrast) primaryCol.copy(alpha = 0.35f) else primaryCol.copy(alpha = 0.14f)
-            )
-        }
-    )
-
-    val bottomFadeBg = if (darkTheme) darkBg else lightBg
-    val bottomFadeBrush = Brush.verticalGradient(
-        0.0f to bottomFadeBg.copy(alpha = 0f),
-        0.28f to bottomFadeBg.copy(alpha = 0f),
-        0.65f to bottomFadeBg.copy(alpha = 0.78f),
-        1.0f to bottomFadeBg.copy(alpha = 0.96f)
-    )
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(bottomFadeBrush)
+            .background(if (darkTheme) HumdamColors.DarkBg else HumdamColors.LightBg)
             .navigationBarsPadding()
             .padding(horizontal = HumdamSpacing.md, vertical = HumdamSpacing.sm)
     ) {
@@ -1554,53 +1301,39 @@ fun <T> FloatingGlassNavBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(
-                        elevation = if (darkTheme) 22.dp else 16.dp,
-                        shape = shape,
-                        ambientColor = primaryCol.copy(alpha = if (darkTheme) 0.46f else 0.16f),
-                        spotColor = accentDark.copy(alpha = 0.20f)
-                    )
                     .clip(shape)
-                    .background(containerBrush)
-                    .border(if (highContrast) 1.6.dp else 1.25.dp, borderBrush, shape)
-                    .padding(6.dp),
+                    .background(bgColor)
+                    .border(if (highContrast) 1.5.dp else 1.dp, borderColor, shape)
+                    .padding(HumdamSpacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items.forEach { item ->
                     val selected = item.route == selectedRoute
+                    val animDuration = if (reducedMotion) 0 else 180
                     val pillColor by animateColorAsState(
-                        targetValue = when {
-                            !selected -> Color.Transparent
-                            darkTheme -> accentFill.copy(alpha = if (highContrast) 0.85f else 0.65f)
-                            else -> primaryCol.copy(alpha = if (highContrast) 0.20f else 0.12f)
-                        },
-                        animationSpec = tween(if (reducedMotion) 0 else 180),
+                        targetValue = if (selected) HumdamColors.AccentSlate else Color.Transparent,
+                        animationSpec = tween(durationMillis = animDuration, easing = FastOutSlowInEasing),
                         label = "navPillBg"
                     )
-                    val pillBorderColor = when {
-                        !selected -> Color.Transparent
-                        darkTheme -> lightTint.copy(alpha = if (highContrast) 0.88f else 0.52f)
-                        else -> primaryCol.copy(alpha = if (highContrast) 0.85f else 0.34f)
-                    }
                     val contentTint by animateColorAsState(
                         targetValue = if (selected) {
-                            if (darkTheme) Color.White else primaryCol
+                            Color.White
                         } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = if (highContrast) 0.88f else 0.72f)
+                            MaterialTheme.colorScheme.onSurfaceVariant
                         },
-                        animationSpec = tween(if (reducedMotion) 0 else 180),
+                        animationSpec = tween(durationMillis = animDuration, easing = FastOutSlowInEasing),
                         label = "navTint"
                     )
 
-                    val itemShape = RoundedCornerShape(22.dp)
+                    // Outer 16dp - 8dp padding = 8dp inner pill
+                    val itemShape = RoundedCornerShape(HumdamRadius.sm)
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 60.dp)
+                            .heightIn(min = 56.dp)
                             .clip(itemShape)
                             .background(pillColor)
-                            .border(1.dp, pillBorderColor, itemShape)
                             .semantics { contentDescription = item.label }
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -1608,17 +1341,6 @@ fun <T> FloatingGlassNavBar(
                                 onClick = { onSelect(item.route) }
                             )
                     ) {
-                        if (selected) {
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.TopCenter)
-                                    .padding(top = 4.dp)
-                                    .width(26.dp)
-                                    .height(3.dp)
-                                    .clip(RoundedCornerShape(50))
-                                    .background(sparkCol)
-                            )
-                        }
                         Column(
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -1630,7 +1352,7 @@ fun <T> FloatingGlassNavBar(
                                 imageVector = item.icon,
                                 contentDescription = null,
                                 tint = contentTint,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(19.dp)
                             )
                             Spacer(Modifier.height(2.dp))
                             UrduSafeText(
@@ -1654,19 +1376,21 @@ fun HumdamLogoBadge(
     size: Dp = 44.dp,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalHumdamAccentPalette.current
-    val shape = RoundedCornerShape(size * 0.28f)
-    val badgeBrush = Brush.linearGradient(
-        colors = listOf(Color(palette.primaryHex), Color(palette.darkHex))
-    )
+    val darkTheme = LocalHumdamDarkTheme.current
+    val shape = RoundedCornerShape(HumdamRadius.sm)
     Box(
         modifier = modifier
             .size(size)
-            .shadow(6.dp, shape)
             .clip(shape)
-            .background(badgeBrush)
-            .border(1.25.dp, Color(palette.sparkHex).copy(alpha = 0.75f), shape)
-            .padding(size * 0.08f),
+            .background(HumdamColors.AccentSlate)
+            .then(
+                if (darkTheme) {
+                    Modifier.border(1.dp, HumdamColors.DarkBorderStrong, shape)
+                } else {
+                    Modifier
+                }
+            )
+            .padding(size * 0.12f),
         contentAlignment = Alignment.Center
     ) {
         Image(
@@ -1684,34 +1408,35 @@ fun ExerciseVectorIcon(
     tint: Color,
     modifier: Modifier = Modifier.size(38.dp)
 ) {
-    val shape = RoundedCornerShape(13.dp)
+    val darkTheme = LocalHumdamDarkTheme.current
+    val shape = RoundedCornerShape(HumdamRadius.sm)
     Box(
         modifier = modifier
             .clip(shape)
-            .background(tint.copy(alpha = 0.14f))
-            .border(1.dp, tint.copy(alpha = 0.28f), shape),
+            .background(if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInsetSelected),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(20.dp)) {
+        Canvas(modifier = Modifier.size(18.dp)) {
             val w = size.width
             val h = size.height
-            val stroke = Stroke(width = w * 0.11f, cap = StrokeCap.Round)
+            val strokeW = w * 0.095f
+            val stroke = Stroke(width = strokeW, cap = StrokeCap.Round)
 
             when (category) {
                 DisabilityCategory.WHEELCHAIR.id -> {
-                    drawCircle(color = tint, radius = w * 0.13f, center = Offset(w * 0.42f, h * 0.22f))
+                    drawCircle(color = tint, radius = w * 0.12f, center = Offset(w * 0.42f, h * 0.22f))
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.42f, h * 0.37f),
                         end = Offset(w * 0.42f, h * 0.62f),
-                        strokeWidth = w * 0.11f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.42f, h * 0.62f),
                         end = Offset(w * 0.72f, h * 0.62f),
-                        strokeWidth = w * 0.11f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawCircle(
@@ -1731,7 +1456,7 @@ fun ExerciseVectorIcon(
                     )
                     drawCircle(
                         color = tint,
-                        radius = w * 0.12f,
+                        radius = w * 0.11f,
                         center = Offset(w * 0.50f, h * 0.50f)
                     )
                 }
@@ -1741,46 +1466,46 @@ fun ExerciseVectorIcon(
                         color = tint,
                         start = Offset(w * 0.22f, h * 0.36f),
                         end = Offset(w * 0.22f, h * 0.64f),
-                        strokeWidth = w * 0.12f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.50f, h * 0.20f),
                         end = Offset(w * 0.50f, h * 0.80f),
-                        strokeWidth = w * 0.12f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.78f, h * 0.36f),
                         end = Offset(w * 0.78f, h * 0.64f),
-                        strokeWidth = w * 0.12f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                 }
 
                 else -> {
-                    drawCircle(color = tint, radius = w * 0.13f, center = Offset(w * 0.50f, h * 0.24f))
+                    drawCircle(color = tint, radius = w * 0.12f, center = Offset(w * 0.50f, h * 0.24f))
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.50f, h * 0.40f),
                         end = Offset(w * 0.50f, h * 0.82f),
-                        strokeWidth = w * 0.12f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.20f, h * 0.44f),
                         end = Offset(w * 0.50f, h * 0.54f),
-                        strokeWidth = w * 0.11f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                     drawLine(
                         color = tint,
                         start = Offset(w * 0.80f, h * 0.44f),
                         end = Offset(w * 0.50f, h * 0.54f),
-                        strokeWidth = w * 0.11f,
+                        strokeWidth = strokeW,
                         cap = StrokeCap.Round
                     )
                 }
@@ -1793,38 +1518,34 @@ fun ExerciseVectorIcon(
 fun LiquidGlassFab(
     onClick: () -> Unit,
     contentDescription: String,
-    accentPalette: AccentPalette = AccentPalette.COBALT_LIME,
+    @Suppress("UNUSED_PARAMETER") accentPalette: AccentPalette = AccentPalette.COBALT_LIME,
     modifier: Modifier = Modifier,
     icon: @Composable () -> Unit = {
         Icon(
             imageVector = Icons.Rounded.Add,
             contentDescription = contentDescription,
             tint = Color.White,
-            modifier = Modifier.size(23.dp)
+            modifier = Modifier.size(22.dp)
         )
     }
 ) {
     val darkTheme = LocalHumdamDarkTheme.current
-    val fabBrush = Brush.linearGradient(
-        colors = accentButtonGradient(accentPalette, darkTheme)
-    )
-    val fabBorder = if (darkTheme) {
-        Color(accentPalette.sparkHex).copy(alpha = 0.78f)
-    } else {
-        Color.White.copy(alpha = 0.90f)
-    }
-
+    val shape = RoundedCornerShape(HumdamRadius.lg)
     FloatingActionButton(
         onClick = onClick,
-        shape = RoundedCornerShape(15.dp),
-        containerColor = Color.Transparent,
+        shape = shape,
+        containerColor = HumdamColors.AccentSlate,
         contentColor = Color.White,
-        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 8.dp),
+        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 2.dp, pressedElevation = 4.dp),
         modifier = modifier
             .size(48.dp)
-            .shadow(10.dp, RoundedCornerShape(15.dp))
-            .background(fabBrush, RoundedCornerShape(15.dp))
-            .border(BorderStroke(1.35.dp, fabBorder), RoundedCornerShape(15.dp))
+            .border(
+                BorderStroke(
+                    1.dp,
+                    if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.LightSurface
+                ),
+                shape
+            )
     ) {
         Box(contentAlignment = Alignment.Center) {
             icon()

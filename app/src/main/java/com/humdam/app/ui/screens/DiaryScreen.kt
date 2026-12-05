@@ -11,13 +11,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,13 +31,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Book
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.AlertDialog
@@ -79,6 +73,7 @@ import com.humdam.app.data.DiaryEntryEntity
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.ui.theme.HumdamBannerTone
 import com.humdam.app.ui.theme.HumdamColors
+import com.humdam.app.ui.theme.HumdamRadius
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
@@ -116,29 +111,29 @@ private val JOURNAL_PROMPTS = listOf(
 
 private fun moodBadgeColors(mood: String, darkTheme: Boolean): Pair<Color, Color> = when (mood) {
     "hopeful" -> if (darkTheme) {
-        HumdamColors.SageMint.copy(alpha = 0.22f) to HumdamColors.SageMint
+        HumdamColors.SageMint.copy(alpha = 0.16f) to HumdamColors.SageMint
     } else {
-        HumdamColors.SageMint.copy(alpha = 0.28f) to HumdamColors.SageMintDeep
+        Color(0xFFDCFCE7) to HumdamColors.SageMintDeep
     }
     "tired" -> if (darkTheme) {
-        Color(0xFFD49A42).copy(alpha = 0.22f) to Color(0xFFF3C677)
+        Color(0xFFFBBF24).copy(alpha = 0.16f) to Color(0xFFFBBF24)
     } else {
-        Color(0xFFD49A42).copy(alpha = 0.18f) to Color(0xFF8A580E)
+        Color(0xFFFEF3C7) to Color(0xFFB45309)
     }
     "heavy" -> if (darkTheme) {
-        HumdamColors.SoftLavender.copy(alpha = 0.22f) to HumdamColors.SoftLavender
+        HumdamColors.DarkSurfaceHigh to HumdamColors.DarkTextPrimary
     } else {
-        HumdamColors.DeepPlum.copy(alpha = 0.14f) to HumdamColors.DeepPlum
+        HumdamColors.LightInsetSelected to HumdamColors.AccentSlate
     }
     "grateful" -> if (darkTheme) {
-        Color(0xFFE07A96).copy(alpha = 0.22f) to Color(0xFFF6B2C5)
+        HumdamColors.SageMint.copy(alpha = 0.14f) to HumdamColors.SageMint
     } else {
-        Color(0xFFB84A6A).copy(alpha = 0.16f) to Color(0xFF8E2A49)
+        Color(0xFFDCFCE7) to HumdamColors.SageMintDeep
     }
     else -> if (darkTheme) {
-        HumdamColors.SoftLavender.copy(alpha = 0.18f) to HumdamColors.DarkTextPrimary
+        HumdamColors.DarkSurfaceHigh to HumdamColors.DarkTextSecondary
     } else {
-        HumdamColors.SageMint.copy(alpha = 0.22f) to HumdamColors.DeepPlum
+        HumdamColors.LightInsetSelected to HumdamColors.LightTextSecondary
     }
 }
 
@@ -193,14 +188,7 @@ fun DiaryScreen(
     var playbackPosSec by remember { mutableIntStateOf(0) }
     var playbackTotalSec by remember { mutableIntStateOf(0) }
 
-    val pulse = rememberInfiniteTransition(label = "voiceBars")
-    val animatedBarHeight by pulse.animateFloat(
-        initialValue = 8f,
-        targetValue = 22f,
-        animationSpec = infiniteRepeatable(tween(420), RepeatMode.Reverse),
-        label = "barAnim"
-    )
-    val barHeight = if (reducedMotion) 14f else animatedBarHeight
+    val staticBarHeights = remember { listOf(10f, 16f, 12f, 18f, 10f) }
 
     val latestRecorder by rememberUpdatedState(recorder)
     val latestActivePlayer by rememberUpdatedState(activePlayer)
@@ -384,7 +372,7 @@ fun DiaryScreen(
             end = HumdamSpacing.lg,
             top = HumdamSpacing.md
         ),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
@@ -485,14 +473,15 @@ fun DiaryScreen(
                             text = if (isUrdu) "نیا خیال" else "Another Prompt",
                             onClick = { promptIdx += 1 },
                             darkTheme = darkTheme,
-                            icon = Icons.Rounded.AutoAwesome,
-                            contentColor = accentPrimary
+                            icon = Icons.Rounded.Refresh,
+                            contentColor = accentPrimary,
+                            maxLines = 1
                         )
                     }
 
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = HumdamSpacing.md),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+                        color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
                     )
 
                     LiquidGlassTextField(
@@ -542,12 +531,11 @@ fun DiaryScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    repeat(5) { idx ->
-                                        val factor = if (idx % 2 == 0) 1f else 0.65f
+                                    staticBarHeights.forEach { barDp ->
                                         Box(
                                             modifier = Modifier
-                                                .width(5.dp)
-                                                .height((barHeight * factor).dp)
+                                                .width(4.dp)
+                                                .height(barDp.dp)
                                                 .clip(RoundedCornerShape(4.dp))
                                                 .background(accentPrimary)
                                         )
@@ -679,6 +667,7 @@ fun DiaryScreen(
                                 },
                                 darkTheme = darkTheme,
                                 icon = if (isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
+                                maxLines = 1,
                                 modifier = Modifier
                                     .weight(1f)
                                     .fillMaxHeight()
@@ -691,6 +680,7 @@ fun DiaryScreen(
                                     else resetComposerClean()
                                 },
                                 darkTheme = darkTheme,
+                                maxLines = 1,
                                 modifier = Modifier
                                     .weight(1f)
                                     .fillMaxHeight()
@@ -755,13 +745,14 @@ fun DiaryScreen(
                             },
                             accentPalette = accentPalette,
                             icon = Icons.Rounded.Save,
+                            maxLines = 1,
                             enabled = !isRecording && (
                                 content.isNotBlank() ||
                                     recordedPath != null ||
                                     !(editingEntry?.voiceFilePath.isNullOrBlank())
                                 ),
                             modifier = Modifier
-                                .weight(1.25f)
+                                .weight(1.3f)
                                 .fillMaxHeight()
                         )
                     }
@@ -846,9 +837,8 @@ fun DiaryScreen(
                                 )
                                 Box(
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(RoundedCornerShape(HumdamRadius.sm))
                                         .background(badgeBg)
-                                        .border(1.dp, badgeTxt.copy(alpha = 0.35f), RoundedCornerShape(8.dp))
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     UrduSafeText(

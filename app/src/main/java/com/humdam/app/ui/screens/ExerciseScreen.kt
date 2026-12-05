@@ -149,7 +149,7 @@ fun ExerciseScreen(
             end = HumdamSpacing.lg,
             top = HumdamSpacing.md
         ),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         item {
             LiquidGlassSectionHeader(
@@ -197,7 +197,7 @@ fun ExerciseScreen(
         item {
             LiquidGlassCard(
                 darkTheme = darkTheme,
-                contentPadding = PaddingValues(10.dp)
+                contentPadding = PaddingValues(8.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
                     DisabilityCategory.entries.chunked(2).forEach { pair ->
@@ -246,8 +246,7 @@ fun ExerciseScreen(
                 val hasStarted = remainingSeconds < total || isRunning
 
                 LiquidGlassCard(
-                    darkTheme = darkTheme,
-                    accentHighlight = accentPrimary
+                    darkTheme = darkTheme
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -548,7 +547,7 @@ fun ExerciseScreen(
                         LiquidGlassInsetSurface(
                             darkTheme = darkTheme,
                             contentPadding = PaddingValues(0.dp),
-                            modifier = Modifier.size(50.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             IconButton(
                                 onClick = {

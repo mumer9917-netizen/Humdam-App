@@ -526,7 +526,7 @@ export default function App() {
 
   const ownerModal = showDownloadModal ? (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4 overflow-y-auto"
       onClick={() => setShowDownloadModal(false)}
     >
       <div className="w-full max-w-3xl relative" onClick={(e) => e.stopPropagation()}>
@@ -534,9 +534,9 @@ export default function App() {
           type="button"
           onClick={() => setShowDownloadModal(false)}
           aria-label="Close downloads"
-          className="absolute top-4 end-4 z-10 min-h-[40px] min-w-[40px] rounded-xl bg-white/70 dark:bg-[#0D0B12] border border-white/70 dark:border-white/20 flex items-center justify-center text-slate-700 dark:text-slate-200"
+          className="absolute top-4 end-4 z-10 min-h-[38px] min-w-[38px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors duration-150 ease-out"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" strokeWidth={1.75} />
         </button>
         <VersionDownloadCenter language={language} />
       </div>
@@ -609,9 +609,9 @@ export default function App() {
       dir={isRtl ? 'rtl' : 'ltr'}
       className="humdam-ambient-bg min-h-screen w-full flex flex-col"
     >
-      {/* Floating Glass Top Bar */}
+      {/* Minimalist Top Bar */}
       <header className="sticky top-2.5 z-30 px-3 sm:px-6 pt-2.5">
-        <div className="liquid-glass-bar max-w-6xl mx-auto rounded-3xl min-h-[60px] px-3 sm:px-5 flex items-center justify-between gap-3">
+        <div className="liquid-glass-bar max-w-6xl mx-auto rounded-2xl min-h-[58px] px-3 sm:px-4 py-2 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
@@ -620,7 +620,7 @@ export default function App() {
               setActiveTab('home');
               handleSecretBrandTap();
             }}
-            className="flex items-center gap-2 text-[#302538] dark:text-[#F5F0F7] font-bold text-base sm:text-lg whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-slate-900 dark:text-slate-50 font-bold text-base sm:text-lg whitespace-nowrap shrink-0"
           >
             <HumdamLogoBadge size="sm" />
             <span className={isUrduHeader ? 'font-urdu text-lg leading-none' : 'font-latin'}>
@@ -628,10 +628,10 @@ export default function App() {
             </span>
           </button>
 
-          {/* Desktop Floating Bar Navigation Links */}
+          {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-2 text-sm font-semibold"
+            className="hidden md:flex items-center gap-1.5 text-sm font-semibold"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id && activeHub === null && legalSection === null;
@@ -644,10 +644,10 @@ export default function App() {
                     setActiveHub(null);
                     setActiveTab(item.id);
                   }}
-                  className={`min-h-[38px] px-3.5 rounded-2xl transition-all whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-3.5 rounded-lg transition-colors duration-150 ease-out whitespace-nowrap shrink-0 ${
                     active
-                      ? 'humdam-accent-soft humdam-accent-text font-bold border'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/10'
+                      ? 'humdam-accent-btn font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]'
                   }`}
                 >
                   {language === 'en' ? item.en : item.ur}
@@ -657,15 +657,15 @@ export default function App() {
           </nav>
 
           {/* Language, Theme & Settings Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div className="flex items-center p-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#21252F] gap-0.5">
               <button
                 type="button"
                 onClick={() => updatePreferences({ language: 'en' })}
-                className={`min-h-[32px] px-2.5 rounded-full text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold transition-colors duration-150 ease-out whitespace-nowrap ${
                   language === 'en'
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
                 }`}
               >
                 EN
@@ -673,40 +673,40 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => updatePreferences({ language: 'ur' })}
-                className={`min-h-[32px] px-2.5 rounded-full text-[11px] font-semibold font-urdu transition-colors whitespace-nowrap ${
+                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold font-urdu transition-colors duration-150 ease-out whitespace-nowrap ${
                   language === 'ur'
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
                 }`}
               >
                 اردو
               </button>
             </div>
 
-            <div className="flex items-center p-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20">
+            <div className="flex items-center p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#21252F] gap-0.5">
               <button
                 type="button"
                 onClick={() => updatePreferences({ theme: 'light' })}
                 aria-label="Light theme"
-                className={`min-h-[32px] px-2 rounded-full flex items-center justify-center transition-colors ${
+                className={`min-h-[30px] px-2 rounded-lg flex items-center justify-center transition-colors duration-150 ease-out ${
                   !resolvedDark
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
                 }`}
               >
-                <Sun className="h-3.5 w-3.5" />
+                <Sun className="h-4 w-4" strokeWidth={1.75} />
               </button>
               <button
                 type="button"
                 onClick={() => updatePreferences({ theme: 'dark' })}
                 aria-label="Dark theme"
-                className={`min-h-[32px] px-2 rounded-full flex items-center justify-center transition-colors ${
+                className={`min-h-[30px] px-2 rounded-lg flex items-center justify-center transition-colors duration-150 ease-out ${
                   resolvedDark
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
                 }`}
               >
-                <Moon className="h-3.5 w-3.5" />
+                <Moon className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
 
@@ -722,13 +722,13 @@ export default function App() {
                 }
               }}
               aria-label={language === 'en' ? 'Settings' : 'ترتیبات'}
-              className={`min-h-[40px] min-w-[40px] rounded-2xl border flex items-center justify-center transition-colors shrink-0 ${
+              className={`min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center transition-colors duration-150 ease-out shrink-0 ${
                 activeTab === 'settings' && legalSection === null
                   ? 'humdam-accent-btn'
-                  : 'bg-white/70 dark:bg-white/10 border-white/85 dark:border-white/20 text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-white/20'
+                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-[#2A303C]'
               }`}
             >
-              <Settings className="h-4 w-4" />
+              <Settings className="h-4 w-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -737,10 +737,10 @@ export default function App() {
       {/* Friendly Notification Preview Banner */}
       {reminderBanner && (
         <div className="max-w-3xl w-full mx-auto px-4 pt-4">
-          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3 ring-2 ring-[var(--humdam-accent)]/35 dark:ring-[var(--humdam-accent-light)]/45">
+          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3 border-[#1E293B]/35 dark:border-slate-600">
             <div className="flex items-start gap-3">
-              <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" />
-              <div>
+              <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
+              <div className="space-y-0.5">
                 <p className="text-xs font-bold humdam-accent-text">{reminderBanner.title}</p>
                 <p className="text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
                   {reminderBanner.body}
@@ -751,15 +751,15 @@ export default function App() {
               type="button"
               onClick={() => setReminderBanner(null)}
               aria-label="Dismiss reminder"
-              className="min-h-[32px] min-w-[32px] rounded-lg flex items-center justify-center text-slate-500"
+              className="min-h-[32px] min-w-[32px] rounded-lg flex items-center justify-center text-slate-500 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
           </LiquidGlassCard>
         </div>
       )}
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-32 md:pb-14">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-32 md:pb-14">
         {legalSection !== null ? (
           <LegalFeaturesView
             initialSection={legalSection}
@@ -959,26 +959,26 @@ export default function App() {
 
       {showQuickActionSheet && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-slate-950/50 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setShowQuickActionSheet(false)}
         >
-          <LiquidGlassCard className="w-full sm:max-w-lg rounded-t-[28px] rounded-b-none sm:rounded-3xl p-5 sm:p-6 space-y-4">
+          <LiquidGlassCard className="w-full sm:max-w-lg rounded-t-2xl rounded-b-none sm:rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="space-y-4" onClick={(e) => e.stopPropagation()}>
               <div className="flex justify-center sm:hidden -mt-1">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-11 rounded-full bg-slate-900/20 dark:bg-white/30"
+                  className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600"
                 />
               </div>
 
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <HumdamLogoBadge size="sm" />
-                  <div>
+                  <div className="space-y-0.5">
                     <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                       {language === 'en' ? 'Quick Actions' : 'فوری عمل'}
                     </h2>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {language === 'en'
                         ? 'Jump straight to any offline companion tool'
                         : 'کسی بھی آف لائن سہولت پر فوراً جائیں'}
@@ -989,9 +989,9 @@ export default function App() {
                   type="button"
                   onClick={() => setShowQuickActionSheet(false)}
                   aria-label="Close"
-                  className="min-h-[38px] min-w-[38px] rounded-xl bg-white/70 dark:bg-white/10 border border-slate-900/15 dark:border-white/20 flex items-center justify-center text-slate-600 dark:text-slate-200"
+                  className="min-h-[36px] min-w-[36px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
               </div>
 
@@ -1002,11 +1002,9 @@ export default function App() {
                     setActiveHub('mood_tracker');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <Smile className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <Smile className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Log Mood' : 'موڈ درج کریں'}</span>
                 </button>
 
@@ -1016,11 +1014,9 @@ export default function App() {
                     setActiveHub('daily_timeline');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <CalendarClock className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <CalendarClock className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Daily Timeline' : 'ٹائم لائن'}</span>
                 </button>
 
@@ -1030,11 +1026,9 @@ export default function App() {
                     setActiveHub('smart_voice');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <Mic className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <Mic className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Voice Diary' : 'صوتی ڈائری'}</span>
                 </button>
 
@@ -1044,11 +1038,9 @@ export default function App() {
                     setActiveHub('weekly_report');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <BarChart3 className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <BarChart3 className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Weekly Report' : 'ہفتہ وار رپورٹ'}</span>
                 </button>
 
@@ -1058,11 +1050,9 @@ export default function App() {
                     setActiveHub('trusted_contacts');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <PhoneCall className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <PhoneCall className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Trusted Contacts' : 'قابلِ اعتماد رابطے'}</span>
                 </button>
 
@@ -1073,11 +1063,9 @@ export default function App() {
                     setActiveTab('exercises');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <Accessibility className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <Accessibility className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Start Exercise' : 'آسان مشق شروع کریں'}</span>
                 </button>
 
@@ -1089,11 +1077,9 @@ export default function App() {
                     setActiveTab('journal');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <BookHeart className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <BookHeart className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Write Diary' : 'ڈائری میں لکھیں'}</span>
                 </button>
 
@@ -1105,11 +1091,9 @@ export default function App() {
                     setActiveTab('capsules');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[60px] p-3.5 rounded-2xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/20 hover:humdam-accent-soft flex items-center gap-3 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-all"
+                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
                 >
-                  <span className="h-9 w-9 rounded-xl humdam-accent-soft border flex items-center justify-center shrink-0">
-                    <Mail className="h-4 w-4 humdam-accent-text" />
-                  </span>
+                  <Mail className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Future Letter' : 'مستقبل کے نام خط'}</span>
                 </button>
               </div>
@@ -1142,12 +1126,12 @@ export default function App() {
 
       {/* Warm Notification Permission Explainer Modal (First Launch after Onboarding) */}
       {!preferences.notifPermissionPromptShown && !isLocked && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <LiquidGlassCard className="p-6 space-y-4">
               <div className="flex items-start gap-3">
-                <Bell className="h-6 w-6 humdam-accent-text shrink-0 mt-0.5" />
-                <div className="space-y-1.5">
+                <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
+                <div className="space-y-1">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                     {language === 'en'
                       ? 'Gentle Offline Check-Ins from Humdam'
@@ -1164,7 +1148,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => updatePreferences({ notifPermissionPromptShown: true })}
-                  className="min-h-[40px] px-4 rounded-xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-150 ease-out"
                 >
                   {language === 'en' ? 'Not Now' : 'ابھی نہیں'}
                 </button>
@@ -1180,7 +1164,7 @@ export default function App() {
                       }
                     }
                   }}
-                  className="min-h-[40px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold"
+                  className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold"
                 >
                   {language === 'en' ? 'Continue & Allow' : 'جاری رکھیں اور اجازت دیں'}
                 </button>

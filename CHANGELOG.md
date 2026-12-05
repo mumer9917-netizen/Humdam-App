@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.4] - Minimalist Product Redesign & Layout Fixes
+### Changed
+- **Unified Minimalist Light & Dark System (Web & Android)**: Replaced decorative gradients, glows, backdrop blurs, and multi-palette swatches with neutral Light (`#F4F5F8` / `#FFFFFF`) and Dark (`#0F1117` / `#181B22`) surfaces paired with a single slate accent (`#1E293B`), crisp `1dp`/`1px` hairline borders, nested corner radii (`16dp` outer / `8dp` inner), and `24dp` section spacing.
+- **Line Icons & Actionable Statuses Only**: Standardized line icons (`Lucide` `1.75px` on Web, crisp Material icons on Android) and removed decorative/non-actionable pill badges and sparkle icons.
+- **Flat Card Hierarchy & State-Driven Motion**: Flattened nested cards into single bordered containers separated by `1dp`/`1px` dividers or borderless inset blocks, and replaced all looping animations with state-triggered `150–220ms` ease-out transitions.
+- **Layout & Overlap Fixes**: Fixed `DiaryScreen` `"Save Privately"` text wrapping next to `"Record Voice"`, expanded `HomeScreen` bottom navigation/FAB clearance (`navClearance = 196.dp`), and unified Web & Android visual parity.
+
 ## [4.2.0] - Phase 3 Final Audit, Optimization & Production Release
 ### Fixed
 - **Offline Backup Merge Integrity (`HumdamDatabase.kt`)**: Fixed `importOfflineBackupJson(..., mergeWithExisting = true)` skipping `microWins` and `exerciseLogs`; added deduplicated merge for `microWins`, `exerciseLogs`, `quoteProgress`, and `dailyHabits`, plus single-primary normalization for merged `trustedContacts`.

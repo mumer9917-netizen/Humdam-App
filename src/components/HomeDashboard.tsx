@@ -171,8 +171,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     'water' | 'meals' | 'exercises' | 'reflection'
   >('water');
   const [showSavedQuotesSheet, setShowSavedQuotesSheet] = useState(false);
-  const [screenGlowPulse, setScreenGlowPulse] = useState(false);
-  const [postureSecondsLeft, setPostureSecondsLeft] = useState(1800); // 30-min interval
+  const [screenFlashCue, setScreenFlashCue] = useState(false);
+  const [postureSecondsLeft, setPostureSecondsLeft] = useState(1800);
   const [postureTimerActive, setPostureTimerActive] = useState(false);
   const [pendingNoteCategory, setPendingNoteCategory] = useState<CheckInReplyCategoryId | null>(
     null
@@ -199,8 +199,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const triggerVisualHapticFeedback = () => {
     if (isHearingSpeech) {
       vibratePulse(false);
-      setScreenGlowPulse(true);
-      window.setTimeout(() => setScreenGlowPulse(false), 600);
+      setScreenFlashCue(true);
+      window.setTimeout(() => setScreenFlashCue(false), 240);
     }
   };
 
@@ -209,7 +209,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const clockText = formatDeviceClock(now);
   const dayOfYear = getDayOfYear(now);
 
-  // Keep prompt stable for the active period + day so recording it as shown doesn't swap it mid-render.
   const displayedPrompt = useMemo(
     () => formatPromptForPeriod(timeSlot.slot, preferredName, preferences.recentPromptIds),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -293,8 +292,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
   return (
     <div
-      className={`space-y-6 transition-all duration-300 ${
-        screenGlowPulse ? 'ring-4 ring-[#A8C9B5]/80 rounded-3xl' : ''
+      className={`space-y-6 transition-all duration-200 ease-out ${
+        screenFlashCue ? 'ring-2 ring-[#1E293B] dark:ring-slate-300 rounded-2xl' : ''
       }`}
     >
       {/* Greeting & Active Profile Strip */}
@@ -303,34 +302,34 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <h1
             className={`${
               isVisual ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
-            } font-bold text-slate-900 dark:text-white text-balance`}
+            } font-bold text-slate-900 dark:text-slate-50 text-balance`}
           >
             <BiText language={language} ur={greeting.ur} en={greeting.en} />
           </h1>
-          <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-2">
+          <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-2">
             <span>{language === 'en' ? timeSlot.titleEn : timeSlot.titleUr}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums" dir="ltr">
               {clockText}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold humdam-accent-text">
+            <span className="font-semibold text-[#1E293B] dark:text-slate-200">
               {language === 'en' ? primaryDisability.titleEn : primaryDisability.titleUr}
             </span>
           </div>
         </div>
       </div>
 
-      {/* 0.5 SMART COMPANION CHECK-IN CARD (100% OFFLINE CONVERSATION ENGINE) */}
+      {/* 1. SMART COMPANION CHECK-IN CARD */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <MessageSquareHeart className="h-5 w-5 humdam-accent-text shrink-0" />
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <MessageSquareHeart className="h-5 w-5 humdam-accent-text shrink-0" strokeWidth={1.75} />
+            <div className="space-y-0.5">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
                 {language === 'en' ? displayedPrompt.titleEn : displayedPrompt.titleUr}
               </h2>
-              <p className="text-xs font-semibold humdam-accent-text">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {language === 'en'
                   ? `${formatTimeSlotLabel(timeSlot.slot, 'en')} · ${activeStyleMeta.titleEn} Style`
                   : `${formatTimeSlotLabel(timeSlot.slot, 'ur')} · ${activeStyleMeta.titleUr} انداز`}
@@ -341,9 +340,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenConversationHistory}
-            className="min-h-[38px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 hover:bg-white dark:hover:bg-white/20"
+            className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
           >
-            <History className="h-3.5 w-3.5 humdam-accent-text" />
+            <History className="h-4 w-4" strokeWidth={1.75} />
             <span>
               {language === 'en'
                 ? `History (${conversationHistory.length})`
@@ -352,7 +351,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </button>
         </div>
 
-        <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
           <BiText
             language={language}
             en={displayedPrompt.promptEn}
@@ -380,13 +379,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     triggerVisualHapticFeedback();
                   }
                 }}
-                className={`min-h-[40px] px-3.5 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors ${
+                className={`min-h-[40px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors duration-150 ease-out ${
                   selected
-                    ? 'humdam-accent-btn'
-                    : 'bg-white/65 dark:bg-white/10 border-white/85 dark:border-white/20 text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-white/20'
+                    ? 'bg-[#1E293B] text-white dark:border dark:border-slate-700'
+                    : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
+                {selected && <Check className="h-4 w-4 shrink-0" strokeWidth={1.75} />}
                 <span>{language === 'en' ? category.labelEn : category.labelUr}</span>
               </button>
             );
@@ -394,14 +393,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
 
         {pendingNoteCategory && (
-          <div className="p-4 rounded-2xl humdam-accent-soft border space-y-3">
+          <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] space-y-3">
             {(() => {
               const catMeta = CHECK_IN_REPLY_CATEGORIES.find(
                 (c) => c.id === pendingNoteCategory
               );
               return (
                 <>
-                  <p className="text-xs sm:text-sm font-semibold humdam-accent-text">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
                     {language === 'en'
                       ? `${catMeta?.labelEn ?? ''} — Add a short private note (optional)`
                       : `${catMeta?.labelUr ?? ''} — اگر چاہیں تو مختصر بات لکھیں (اختیاری)`}
@@ -415,7 +414,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         ? 'What is on your mind right now?'
                         : 'آج دل میں کیا بات ہے؟'
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 dark:bg-[#0D0B12] border border-white/90 dark:border-white/20 text-sm text-slate-900 dark:text-white focus:outline-2 focus:outline-[#493052] dark:focus:outline-[#B9A5D6]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-400"
                   />
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
@@ -427,7 +426,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         onRecordCheckIn(timeSlot.slot, chosen, '');
                         triggerVisualHapticFeedback();
                       }}
-                      className="min-h-[42px] px-4 rounded-xl bg-white/80 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-800 dark:text-slate-100"
+                      className="min-h-[42px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
                     >
                       {language === 'en' ? 'Quick Check-In' : 'بغیر نوٹ کے درج کریں'}
                     </button>
@@ -441,9 +440,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         onRecordCheckIn(timeSlot.slot, chosen, trimmed);
                         triggerVisualHapticFeedback();
                       }}
-                      className="min-h-[42px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
+                      className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
                     >
-                      <Send className="h-3.5 w-3.5" />
+                      <Send className="h-4 w-4" strokeWidth={1.75} />
                       <span>{language === 'en' ? 'Send Reply' : 'ہمدم کو بتائیں'}</span>
                     </button>
                   </div>
@@ -454,14 +453,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         )}
 
         {latestTodayCheckIn && (
-          <div className="p-4 rounded-2xl bg-white/65 dark:bg-white/8 border border-white/85 dark:border-white/15 space-y-2.5">
+          <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold humdam-accent-text">
                 {language === 'en'
                   ? `Humdam Replied · ${latestTodayCheckIn.userChoiceEn}`
                   : `ہمدم کا جواب · ${latestTodayCheckIn.userChoiceUr}`}
               </span>
-              <span className="text-[11px] font-semibold text-[#2E5E48] dark:text-[#A8C9B5]">
+              <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                 {latestTodayCheckIn.source === 'notification'
                   ? language === 'en'
                     ? 'Via Notification'
@@ -473,12 +472,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </div>
 
             {latestTodayCheckIn.userNote && (
-              <p className="text-xs text-slate-600 dark:text-slate-300 italic">
+              <p className="text-xs text-slate-600 dark:text-slate-400 italic">
                 "{latestTodayCheckIn.userNote}"
               </p>
             )}
 
-            <p className="text-sm text-slate-900 dark:text-white leading-relaxed">
+            <p className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed">
               <BiText
                 language={language}
                 en={latestTodayCheckIn.humdamReplyEn}
@@ -497,9 +496,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     language !== 'en'
                   )
                 }
-                className="min-h-[38px] px-3.5 rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 humdam-accent-text text-xs font-semibold flex items-center gap-1.5"
+                className="min-h-[38px] px-3.5 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-[#262A34] transition-colors duration-150 ease-out"
               >
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-4 w-4" strokeWidth={1.75} />
                 <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
               </button>
 
@@ -522,7 +521,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         break;
                     }
                   }}
-                  className="min-h-[38px] px-3.5 rounded-xl humdam-accent-btn text-xs font-semibold"
+                  className="min-h-[38px] px-3.5 rounded-lg humdam-accent-btn text-xs font-semibold"
                 >
                   {language === 'en'
                     ? latestFollowUp.suggestionEn
@@ -534,17 +533,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         )}
       </LiquidGlassCard>
 
-      {/* 1. DAILY PROGRESS & PRODUCTIVITY SECTION (Interactive Tabs/Cards) */}
+      {/* 2. DAILY CARE & PROGRESS */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
             <BiText
               language={language}
               en="Daily Care & Progress"
               ur="آج کی روزمرہ نگہداشت"
             />
           </h2>
-          <div className="flex items-center gap-1 p-1 rounded-2xl bg-white/55 dark:bg-white/8 border border-white/80 dark:border-[#B9A5D6]/20 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 p-2 rounded-2xl bg-[#F4F5F8] dark:bg-[#21252F] w-full sm:w-auto">
             {(
               [
                 { id: 'water', en: 'Water', ur: 'پانی', icon: Droplets },
@@ -560,13 +559,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveProgressTab(tab.id)}
-                  className={`flex-1 min-h-[38px] px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap transition-colors ${
+                  className={`flex-1 min-h-[36px] px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-150 ease-out ${
                     active
-                      ? 'humdam-accent-btn'
-                      : 'text-[#5C4F66] dark:text-[#C8BED1] hover:bg-white/60 dark:hover:bg-white/10'
+                      ? 'bg-[#1E293B] text-white'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-[#181B22]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   <span>{language === 'en' ? tab.en : tab.ur}</span>
                 </button>
               );
@@ -574,109 +573,109 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </div>
 
-        {/* Interactive Summary Grid */}
+        {/* Flat Borderless Summary Grid (no nested bordered cards) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {/* Water Card */}
+          {/* Water */}
           <button
             type="button"
             onClick={() => setActiveProgressTab('water')}
-            className={`p-4 rounded-2xl border text-start transition-all space-y-2.5 ${
+            className={`p-3.5 rounded-lg text-start transition-colors duration-150 ease-out space-y-2 ${
               activeProgressTab === 'water'
-                ? 'humdam-accent-soft shadow-sm'
-                : 'bg-white/60 dark:bg-white/8 border-white/80 dark:border-white/15'
+                ? 'bg-[#E2E8F0]/70 dark:bg-[#262D3A]'
+                : 'bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Droplets className="h-4 w-4 humdam-accent-text" />
-              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-white">
+              <Droplets className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
+              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-slate-100">
                 {todayHabit.waterGlasses}/{todayHabit.waterGoal}
               </span>
             </div>
-            <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {language === 'en' ? 'Water Intake' : 'پانی کے گلاس'}
             </div>
-            <div className="h-2 w-full rounded-full bg-slate-300/50 dark:bg-white/15 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${waterPercent}%`, backgroundColor: 'var(--humdam-accent)' }}
+                className="h-full rounded-full transition-all duration-200 ease-out bg-[#1E293B] dark:bg-slate-300"
+                style={{ width: `${waterPercent}%` }}
               />
             </div>
           </button>
 
-          {/* Meals Card */}
+          {/* Meals */}
           <button
             type="button"
             onClick={() => setActiveProgressTab('meals')}
-            className={`p-4 rounded-2xl border text-start transition-all space-y-2.5 ${
+            className={`p-3.5 rounded-lg text-start transition-colors duration-150 ease-out space-y-2 ${
               activeProgressTab === 'meals'
-                ? 'humdam-accent-soft shadow-sm'
-                : 'bg-white/60 dark:bg-white/8 border-white/80 dark:border-white/15'
+                ? 'bg-[#E2E8F0]/70 dark:bg-[#262D3A]'
+                : 'bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Utensils className="h-4 w-4 humdam-accent-text" />
-              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-white">
+              <Utensils className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
+              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-slate-100">
                 {mealsDoneCount}/3
               </span>
             </div>
-            <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {language === 'en' ? 'Meals Check-in' : 'کھانے کی ترتیب'}
             </div>
-            <div className="h-2 w-full rounded-full bg-slate-300/50 dark:bg-white/15 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${mealsPercent}%`, backgroundColor: 'var(--humdam-accent)' }}
+                className="h-full rounded-full transition-all duration-200 ease-out bg-[#1E293B] dark:bg-slate-300"
+                style={{ width: `${mealsPercent}%` }}
               />
             </div>
           </button>
 
-          {/* Exercise Card */}
+          {/* Exercise */}
           <button
             type="button"
             onClick={() => setActiveProgressTab('exercises')}
-            className={`p-4 rounded-2xl border text-start transition-all space-y-2.5 ${
+            className={`p-3.5 rounded-lg text-start transition-colors duration-150 ease-out space-y-2 ${
               activeProgressTab === 'exercises'
-                ? 'humdam-accent-soft shadow-sm'
-                : 'bg-white/60 dark:bg-white/8 border-white/80 dark:border-white/15'
+                ? 'bg-[#E2E8F0]/70 dark:bg-[#262D3A]'
+                : 'bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Activity className="h-4 w-4 humdam-accent-text" />
-              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-white">
+              <Activity className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
+              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-slate-100">
                 {completedExerciseIdsToday.length}/{categoryExercises.length}
               </span>
             </div>
-            <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {language === 'en' ? 'Routines Today' : 'آج کی ورزش'}
             </div>
-            <div className="h-2 w-full rounded-full bg-slate-300/50 dark:bg-white/15 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${exercisesPercent}%`, backgroundColor: 'var(--humdam-accent)' }}
+                className="h-full rounded-full transition-all duration-200 ease-out bg-[#1E293B] dark:bg-slate-300"
+                style={{ width: `${exercisesPercent}%` }}
               />
             </div>
           </button>
 
-          {/* Reflection Card */}
+          {/* Reflection */}
           <button
             type="button"
             onClick={() => setActiveProgressTab('reflection')}
-            className={`p-4 rounded-2xl border text-start transition-all space-y-2.5 ${
+            className={`p-3.5 rounded-lg text-start transition-colors duration-150 ease-out space-y-2 ${
               activeProgressTab === 'reflection'
-                ? 'humdam-accent-soft shadow-sm'
-                : 'bg-white/60 dark:bg-white/8 border-white/80 dark:border-white/15'
+                ? 'bg-[#E2E8F0]/70 dark:bg-[#262D3A]'
+                : 'bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <BookOpen className="h-4 w-4 humdam-accent-text" />
-              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-white">
+              <BookOpen className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
+              <span className="text-xs font-bold tabular-nums text-slate-900 dark:text-slate-100">
                 {journalCount}
               </span>
             </div>
-            <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {language === 'en' ? 'Daily Reflection' : 'ذاتی ڈائری'}
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-300 truncate">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
               {activeMoodMeta
                 ? language === 'en'
                   ? activeMoodMeta.labelEn
@@ -688,17 +687,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </button>
         </div>
 
-        {/* Active Interactive Controls for Selected Progress Tab */}
-        <div className="p-4 rounded-2xl bg-white/60 dark:bg-white/8 border border-white/80 dark:border-white/15">
+        {/* Active Interactive Controls Separated by 1px Divider */}
+        <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
           {activeProgressTab === 'water' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="space-y-0.5">
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   {language === 'en'
                     ? `${todayHabit.waterGlasses} of ${todayHabit.waterGoal} glasses today`
                     : `آج ${todayHabit.waterGlasses} از ${todayHabit.waterGoal} گلاس پانی`}
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {language === 'en'
                     ? 'Tap +1 Glass each time you hydrate.'
                     : 'جب بھی پانی پیئں، +1 گلاس دبائیں۔'}
@@ -712,9 +711,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     triggerVisualHapticFeedback();
                   }}
                   aria-label="Decrease water"
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-white/75 dark:bg-white/10 border border-white/85 dark:border-white/20 flex items-center justify-center text-slate-800 dark:text-white"
+                  className="min-h-[42px] min-w-[42px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
                 >
-                  <Minus className="h-4 w-4" />
+                  <Minus className="h-4 w-4" strokeWidth={1.75} />
                 </button>
                 <button
                   type="button"
@@ -722,9 +721,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     onAdjustWater(1);
                     triggerVisualHapticFeedback();
                   }}
-                  className="min-h-[44px] px-4 rounded-xl humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+                  className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? '+1 Glass' : '+1 گلاس'}</span>
                 </button>
               </div>
@@ -749,13 +748,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       onToggleMeal(meal.key);
                       triggerVisualHapticFeedback();
                     }}
-                    className={`flex-1 min-w-[108px] min-h-[48px] px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                    className={`flex-1 min-w-[108px] min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-150 ease-out ${
                       done
                         ? 'humdam-accent-btn'
-                        : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/20 text-slate-800 dark:text-slate-100'
+                        : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
-                    {done && <Check className="h-3.5 w-3.5 shrink-0" />}
+                    {done && <Check className="h-4 w-4 shrink-0" strokeWidth={1.75} />}
                     <span>{language === 'en' ? meal.en : meal.ur}</span>
                   </button>
                 );
@@ -765,7 +764,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
           {activeProgressTab === 'exercises' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
                 {language === 'en'
                   ? `Completed ${completedExerciseIdsToday.length} adaptive routines today.`
                   : `آج ${completedExerciseIdsToday.length} آسان مشقیں مکمل ہو چکی ہیں۔`}
@@ -773,7 +772,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab('exercises')}
-                className="min-h-[42px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold"
+                className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold"
               >
                 {language === 'en' ? 'Open Exercises' : 'تمام مشقیں دیکھیں'}
               </button>
@@ -790,10 +789,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       key={mood.id}
                       type="button"
                       onClick={() => onSelectMood(mood.id)}
-                      className={`min-h-[38px] px-3.5 rounded-xl text-xs font-semibold border transition-colors ${
+                      className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
                         active
                           ? 'humdam-accent-btn'
-                          : 'bg-white/75 dark:bg-white/10 border-white/85 dark:border-white/20 text-slate-800 dark:text-slate-100'
+                          : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       {language === 'en' ? mood.labelEn : mood.labelUr}
@@ -802,7 +801,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 })}
               </div>
               {activeMoodMeta && (
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   <BiText language={language} en={activeMoodMeta.responseEn} ur={activeMoodMeta.responseUr} />
                 </p>
               )}
@@ -811,21 +810,21 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
       </LiquidGlassCard>
 
-      {/* 2. CATEGORY-SPECIFIC TAILORED WIDGETS (Distinct Experience per Category) */}
+      {/* 3. CATEGORY-SPECIFIC TAILORED WIDGETS */}
       {isWheelchair && (
         <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <Timer className="h-5 w-5 humdam-accent-text" />
-              <div>
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <Timer className="h-5 w-5 humdam-accent-text shrink-0" strokeWidth={1.75} />
+              <div className="space-y-0.5">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
                   <BiText
                     language={language}
                     en="Posture & Stretch Refresh"
                     ur="پوزیشن اور اسٹریچ ریفریش"
                   />
                 </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   <BiText
                     language={language}
                     en="Gentle 30-minute seated shoulder & pressure-relief reminder"
@@ -840,9 +839,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </span>
           </div>
 
-          <div className="space-y-3 p-4 rounded-2xl bg-white/60 dark:bg-white/8 border border-white/80 dark:border-white/15">
+          <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-lg font-bold tabular-nums text-slate-900 dark:text-white" dir="ltr">
+              <div className="text-lg font-bold tabular-nums text-slate-900 dark:text-slate-50" dir="ltr">
                 {String(Math.floor(postureSecondsLeft / 60)).padStart(2, '0')}:
                 {String(postureSecondsLeft % 60).padStart(2, '0')}
               </div>
@@ -850,7 +849,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setPostureTimerActive((v) => !v)}
-                  className="min-h-[42px] px-4 rounded-xl bg-white/80 dark:bg-white/12 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
                 >
                   {postureTimerActive
                     ? language === 'en'
@@ -866,7 +865,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     setPostureTimerActive(false);
                     setPostureSecondsLeft(1800);
                   }}
-                  className="min-h-[42px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
                 >
                   {language === 'en' ? 'Reset' : 'دوبارہ'}
                 </button>
@@ -877,19 +876,18 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                     setPostureTimerActive(false);
                     setPostureSecondsLeft(1800);
                   }}
-                  className="min-h-[42px] px-4 rounded-xl humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
+                  className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
                 >
-                  <Check className="h-4 w-4" />
+                  <Check className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? 'Posture Refreshed' : 'پوزیشن ریفریش ہو گئی'}</span>
                 </button>
               </div>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-slate-300/50 dark:bg-white/15 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-300"
+                className="h-full rounded-full transition-all duration-200 ease-out bg-[#1E293B] dark:bg-slate-300"
                 style={{
                   width: `${Math.min(100, Math.round(((1800 - postureSecondsLeft) / 1800) * 100))}%`,
-                  backgroundColor: 'var(--humdam-accent)',
                 }}
               />
             </div>
@@ -901,10 +899,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         <LiquidGlassCard as="section" className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50">
                 <BiText language={language} en="One-Tap Voice Diary" ur="آواز میں ڈائری" />
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-sm text-slate-600 dark:text-slate-400">
                 <BiText
                   language={language}
                   en="Large high-contrast button to record your thoughts offline without typing."
@@ -916,9 +914,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <button
               type="button"
               onClick={onOpenVoiceRecorder}
-              className="min-h-[54px] px-6 rounded-2xl humdam-accent-btn text-base font-bold flex items-center gap-2.5 shrink-0"
+              className="min-h-[52px] px-6 rounded-lg humdam-accent-btn text-base font-bold flex items-center gap-2.5 shrink-0"
             >
-              <Mic className="h-5 w-5" />
+              <Mic className="h-5 w-5" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Record Voice Diary' : 'آواز ریکارڈ کریں'}</span>
             </button>
           </div>
@@ -929,16 +927,16 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <MessageSquareHeart className="h-5 w-5 humdam-accent-text" />
-              <div>
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <MessageSquareHeart className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
+              <div className="space-y-0.5">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
                   <BiText
                     language={language}
                     en="Quick Expression Cards"
                     ur="فوری اظہار کارڈز"
                   />
                 </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   <BiText
                     language={language}
                     en="Tap a card to log or flash your current feeling with gentle haptic feedback"
@@ -947,8 +945,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 </p>
               </div>
             </div>
-            <span className="flex items-center gap-1 text-xs font-semibold humdam-accent-text">
-              <Vibrate className="h-4 w-4" />
+            <span className="flex items-center gap-1.5 text-xs font-semibold humdam-accent-text">
+              <Vibrate className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Visual + Haptics' : 'بصری و وائبریشن'}</span>
             </span>
           </div>
@@ -962,7 +960,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   onLogQuickExpression(card);
                   triggerVisualHapticFeedback();
                 }}
-                className="min-h-[52px] p-3 rounded-2xl bg-white/65 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:humdam-accent-soft transition-all text-start"
+                className="min-h-[48px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-[#E2E8F0] dark:hover:bg-[#262D3A] transition-colors duration-150 ease-out text-start"
               >
                 {language === 'en' ? card.labelEn : card.labelUr}
               </button>
@@ -970,9 +968,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
 
           {todayHabit.expressionLogs.length > 0 && (
-            <div className="text-xs text-slate-600 dark:text-slate-300 pt-1">
+            <div className="text-xs text-slate-500 dark:text-slate-400 pt-1">
               <span>{language === 'en' ? 'Latest logged:' : 'تازہ ترین اظہار:'} </span>
-              <span className="font-semibold text-slate-900 dark:text-white">
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
                 {language === 'en'
                   ? todayHabit.expressionLogs[0].labelEn
                   : todayHabit.expressionLogs[0].labelUr}
@@ -985,14 +983,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       {isPhysical && (
         <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
               <BiText
                 language={language}
                 en="Gentle Energy & Comfort Pacing"
                 ur="آرام دہ توانائی ٹریکر"
               />
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               <BiText
                 language={language}
                 en="Pick today's natural energy level so there is never any pressure to overdo things."
@@ -1015,10 +1013,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onSetEnergyLevel(opt.id)}
-                  className={`flex-1 min-w-[116px] min-h-[48px] px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`flex-1 min-w-[116px] min-h-[46px] px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-150 ease-out ${
                     active
                       ? 'humdam-accent-btn'
-                      : 'bg-white/65 dark:bg-white/10 border-white/85 dark:border-white/20 text-slate-800 dark:text-slate-100'
+                      : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   {language === 'en' ? opt.en : opt.ur}
@@ -1029,8 +1027,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </LiquidGlassCard>
       )}
 
-      {/* 3. TODAY'S DAILY QUOTE (ڈیلی کوٹ) — ZERO AUTO-PLAY TTS + SAVED QUOTES DRAWER */}
-      <LiquidGlassCard as="section" className="p-6 sm:p-7 space-y-5">
+      {/* 4. TODAY'S DAILY QUOTE */}
+      <LiquidGlassCard as="section" className="p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs sm:text-sm font-bold humdam-accent-text">
             <span>{language === 'en' ? 'Daily Quote' : 'ڈیلی کوٹ'}</span>
@@ -1041,7 +1039,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Explicit user-triggered Listen / سنیں button ONLY */}
             <button
               type="button"
               onClick={() =>
@@ -1052,9 +1049,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   language !== 'en'
                 )
               }
-              className="min-h-[42px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 humdam-accent-text flex items-center gap-1.5 text-xs font-semibold hover:bg-white dark:hover:bg-white/20"
+              className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
             >
-              <Volume2 className="h-4 w-4" />
+              <Volume2 className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
             </button>
 
@@ -1062,22 +1059,22 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               type="button"
               onClick={() => onToggleFavorite(currentQuote.id)}
               aria-label={isFav ? 'Remove from saved' : 'Save quote'}
-              className={`min-h-[42px] px-3.5 rounded-xl border flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[40px] px-3.5 rounded-lg flex items-center gap-1.5 text-xs font-semibold transition-colors duration-150 ease-out ${
                 isFav
-                  ? 'bg-rose-500/15 border-rose-500/40 text-rose-700 dark:text-rose-200'
-                  : 'bg-white/70 dark:bg-white/10 border-white/85 dark:border-white/20 text-slate-700 dark:text-slate-200'
+                  ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
-              <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} />
+              <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} strokeWidth={1.75} />
               <span>{language === 'en' ? (isFav ? 'Saved' : 'Save') : isFav ? 'محفوظ' : 'پسندیدہ'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setQuoteOffset((o) => o + 1)}
-              className="min-h-[42px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center gap-1.5"
+              className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Next' : 'اگلا'}</span>
             </button>
           </div>
@@ -1086,7 +1083,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         <blockquote
           className={`${
             isVisual ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
-          } font-semibold text-slate-900 dark:text-white leading-relaxed`}
+          } font-semibold text-slate-900 dark:text-slate-50 leading-relaxed`}
         >
           <BiText
             language={language}
@@ -1095,12 +1092,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           />
         </blockquote>
 
-        <div className="pt-4 border-t border-slate-400/20 dark:border-white/15 flex flex-wrap items-end justify-between gap-4">
+        <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
             <p className="text-xs font-bold humdam-accent-text">
               {language === 'en' ? 'From your friend Humdam' : 'آپ کے دوست ہمدم کی بات'}
             </p>
-            <p className="text-sm text-slate-800 dark:text-slate-100">
+            <p className="text-sm text-slate-700 dark:text-slate-200">
               <BiText
                 language={language}
                 ur={currentQuote.humdam_comment_ur}
@@ -1113,22 +1110,22 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <button
               type="button"
               onClick={() => setShowSavedQuotesSheet(true)}
-              className="min-h-[42px] px-3.5 rounded-xl bg-white/70 dark:bg-white/10 border border-white/85 dark:border-white/20 text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5"
+              className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
             >
-              <BookMarked className="h-4 w-4 humdam-accent-text" />
+              <BookMarked className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Saved / Past Quotes' : 'محفوظ اقوال'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onMarkRead(currentQuote.id)}
-              className={`min-h-[42px] px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 border ${
+              className={`min-h-[40px] px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 ease-out ${
                 isRead
-                  ? 'bg-[#A8C9B5]/25 border-[#2E5E48]/35 dark:border-[#A8C9B5]/45 text-[#2E5E48] dark:text-[#A8C9B5]'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
                   : 'humdam-accent-btn'
               }`}
             >
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4" strokeWidth={1.75} />
               <span>
                 {language === 'en'
                   ? isRead
@@ -1143,18 +1140,18 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
       </LiquidGlassCard>
 
-      {/* 4. TODAY'S EXERCISES SECTION (ورزش) WITH VECTOR MINI-LOGOS */}
+      {/* 5. TODAY'S EXERCISES SECTION */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <div className="space-y-0.5">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
               <BiText
                 language={language}
                 en={`Today's Exercises · ${primaryDisability.titleEn}`}
                 ur={`آج کی ورزش · ${primaryDisability.titleUr}`}
               />
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {language === 'en'
                 ? `Matched to ${timeSlot.titleEn} on your device clock`
                 : `${timeSlot.titleUr} کے مطابق محفوظ اور آسان مشقیں`}
@@ -1163,34 +1160,34 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('exercises')}
-            className="text-xs font-semibold humdam-accent-text hover:underline"
+            className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
           >
             {language === 'en' ? 'View All' : 'سب دیکھیں'}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
           {categoryExercises.slice(0, 4).map((ex) => {
             const done = completedExerciseIdsToday.includes(ex.id);
             return (
               <div
                 key={ex.id}
-                className="p-4 rounded-2xl bg-white/60 dark:bg-white/8 border border-white/80 dark:border-white/15 flex items-center justify-between gap-3"
+                className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <ExerciseVectorIcon disabilityType={ex.disability_type} exerciseId={ex.id} />
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  <div className="min-w-0 space-y-0.5">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-50 truncate">
                       {language === 'en' ? ex.title_en : ex.title_ur}
                     </h3>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                       <span className="tabular-nums">{ex.duration_seconds}s</span>
                       <span aria-hidden="true">·</span>
                       <span>{formatTimeSlotLabel(ex.time_of_day, language)}</span>
                       {done && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#2E5E48] dark:text-[#A8C9B5] font-semibold">
+                          <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
                             {language === 'en' ? 'Done' : 'مکمل'}
                           </span>
                         </>
@@ -1202,7 +1199,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => onStartRecommendedExercise(ex.id)}
-                  className="min-h-[40px] px-3.5 rounded-xl humdam-accent-btn text-xs font-semibold shrink-0 whitespace-nowrap"
+                  className="min-h-[38px] px-3.5 rounded-lg humdam-accent-btn text-xs font-semibold shrink-0 whitespace-nowrap"
                 >
                   {language === 'en' ? 'Start' : 'شروع'}
                 </button>
@@ -1212,37 +1209,37 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
       </LiquidGlassCard>
 
-      {/* 5. Compact Bottom Quick Row: Small Steps + Diary & Time Capsule */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <LiquidGlassCard className="lg:col-span-7 p-5 space-y-3">
+      {/* 6. Small Steps + Diary & Time Capsule */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <LiquidGlassCard className="lg:col-span-7 p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50">
               {language === 'en' ? 'Small Wins Today' : 'آج کی چھوٹی کامیابیاں'}
             </h2>
             <span className="text-xs font-bold humdam-accent-text tabular-nums">
               {completedWinsCount}/{todayMicroWins.length}
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {todayMicroWins.slice(0, 4).map((win) => (
               <button
                 key={win.id}
                 type="button"
                 onClick={() => onToggleMicroWin(win.id)}
-                className="min-h-[44px] px-3 py-2 rounded-xl bg-white/55 dark:bg-white/8 border border-white/80 dark:border-white/15 flex items-center gap-2.5 text-start"
+                className="min-h-[44px] px-3 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex items-center gap-2.5 text-start hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] transition-colors duration-150 ease-out"
               >
                 <span
-                  className={`h-5 w-5 rounded-md border flex items-center justify-center shrink-0 ${
+                  className={`h-5 w-5 rounded border flex items-center justify-center shrink-0 transition-colors duration-150 ease-out ${
                     win.completed
-                      ? 'humdam-accent-btn'
-                      : 'bg-white/70 dark:bg-white/10 border-slate-400/50'
+                      ? 'bg-[#1E293B] border-[#1E293B] text-white'
+                      : 'bg-white dark:bg-[#181B22] border-slate-300 dark:border-slate-600'
                   }`}
                 >
-                  {win.completed && <Check className="h-3.5 w-3.5" />}
+                  {win.completed && <Check className="h-3.5 w-3.5" strokeWidth={2} />}
                 </span>
                 <span
                   className={`text-xs font-medium ${
-                    win.completed ? 'line-through opacity-60' : 'text-slate-800 dark:text-slate-100'
+                    win.completed ? 'line-through opacity-55' : 'text-slate-800 dark:text-slate-200'
                   }`}
                 >
                   {language === 'en' ? win.titleEn : win.titleUr}
@@ -1252,17 +1249,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </LiquidGlassCard>
 
-        <LiquidGlassCard className="lg:col-span-5 p-5 grid grid-cols-2 gap-3">
+        <LiquidGlassCard className="lg:col-span-5 p-5 sm:p-6 grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => onNavigateTab('journal')}
-            className="min-h-[76px] p-3.5 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between"
+            className="min-h-[82px] p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <BookOpen className="h-4 w-4" />
+              <BookOpen className="h-4 w-4" strokeWidth={1.75} />
               <span className="text-base font-bold tabular-nums">{journalCount}</span>
             </div>
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {language === 'en' ? 'Personal Diary' : 'ذاتی روزنامچہ'}
             </span>
           </button>
@@ -1270,13 +1267,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('capsules')}
-            className="min-h-[76px] p-3.5 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between"
+            className="min-h-[82px] p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" strokeWidth={1.75} />
               <span className="text-base font-bold tabular-nums">{futureLetters.length}</span>
             </div>
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               {readyLettersCount > 0
                 ? language === 'en'
                   ? `${readyLettersCount} Ready`
@@ -1289,17 +1286,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </LiquidGlassCard>
       </div>
 
-      {/* 6. WELLNESS & SUPPORT HUB (Phase 2 Five Modules) */}
+      {/* 7. WELLNESS & SUPPORT HUB */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
             <BiText
               language={language}
               en="Wellness & Support Hub"
               ur="فلاحی و معاون مرکز"
             />
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             <BiText
               language={language}
               en="Track moods, browse your daily timeline, record voice notes, view weekly progress, or reach trusted contacts."
@@ -1312,14 +1309,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenMoodTracker}
-            className="min-h-[86px] p-4 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between transition-all"
+            className="min-h-[86px] p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <Smile className="h-5 w-5" />
+              <Smile className="h-5 w-5" strokeWidth={1.75} />
               <span className="text-sm font-bold tabular-nums">{moodEntriesCount}</span>
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Mood Tracker' : 'موڈ ٹریکر'}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1331,14 +1328,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenDailyTimeline}
-            className="min-h-[86px] p-4 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between transition-all"
+            className="min-h-[86px] p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <CalendarClock className="h-5 w-5" />
+              <CalendarClock className="h-5 w-5" strokeWidth={1.75} />
               <span className="text-sm font-bold tabular-nums">{timelineEventsCount}</span>
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Daily Timeline' : 'روزانہ ٹائم لائن'}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1350,14 +1347,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenSmartVoiceDiary}
-            className="min-h-[86px] p-4 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between transition-all"
+            className="min-h-[86px] p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <Mic className="h-5 w-5" />
+              <Mic className="h-5 w-5" strokeWidth={1.75} />
               <span className="text-sm font-bold tabular-nums">{voiceNotesCount}</span>
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Smart Voice Diary' : 'اسمارٹ صوتی ڈائری'}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1369,14 +1366,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenWeeklyReport}
-            className="min-h-[86px] p-4 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between transition-all"
+            className="min-h-[86px] p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <BarChart3 className="h-5 w-5" />
-              <span className="text-[11px] font-bold">PDF</span>
+              <BarChart3 className="h-5 w-5" strokeWidth={1.75} />
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Weekly Report' : 'ہفتہ وار رپورٹ'}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1388,14 +1384,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           <button
             type="button"
             onClick={onOpenTrustedContacts}
-            className="min-h-[86px] p-4 rounded-2xl bg-white/60 dark:bg-white/8 hover:bg-white/85 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-start flex flex-col justify-between transition-all sm:col-span-2 lg:col-span-1"
+            className="min-h-[86px] p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] text-start flex flex-col justify-between transition-colors duration-150 ease-out sm:col-span-2 lg:col-span-1"
           >
             <div className="flex items-center justify-between humdam-accent-text">
-              <PhoneCall className="h-5 w-5" />
+              <PhoneCall className="h-5 w-5" strokeWidth={1.75} />
               <span className="text-sm font-bold tabular-nums">{trustedContactsCount}</span>
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Trusted Contacts' : 'قابلِ اعتماد رابطے'}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">

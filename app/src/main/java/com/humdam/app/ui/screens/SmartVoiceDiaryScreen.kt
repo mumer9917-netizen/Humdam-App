@@ -11,10 +11,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +25,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -48,7 +45,6 @@ import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -76,7 +72,7 @@ import com.humdam.app.data.AccentPalette
 import com.humdam.app.data.DiaryEntryEntity
 import com.humdam.app.data.LanguageMode
 import com.humdam.app.ui.theme.HumdamBannerTone
-import com.humdam.app.ui.theme.HumdamRadius
+import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
@@ -120,7 +116,7 @@ fun SmartVoiceDiaryScreen(
 ) {
     val context = LocalContext.current
     val isUrdu = languageMode == LanguageMode.URDU
-    val accentPrimary = accentPrimaryColor(accentPalette)
+    val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
     val todayIso = remember { LocalDate.now().toString() }
     val yesterdayIso = remember { LocalDate.now().minusDays(1).toString() }
 
@@ -152,18 +148,15 @@ fun SmartVoiceDiaryScreen(
     var deleteTarget by remember { mutableStateOf<DiaryEntryEntity?>(null) }
     var statusBanner by remember { mutableStateOf<Pair<HumdamBannerTone, String>?>(null) }
 
-    val pulse = rememberInfiniteTransition(label = "smartVoiceBars")
-    val animHeight by pulse.animateFloat(
-        initialValue = 8f,
-        targetValue = 24f,
-        animationSpec = infiniteRepeatable(tween(380), RepeatMode.Reverse),
+    val levelBarH by animateFloatAsState(
+        targetValue = when (recState) {
+            VoiceRecState.RECORDING -> 18f
+            VoiceRecState.PAUSED -> 10f
+            else -> 6f
+        },
+        animationSpec = tween(durationMillis = if (reducedMotion) 0 else 180, easing = FastOutSlowInEasing),
         label = "smartVoiceBar"
     )
-    val levelBarH = when {
-        recState != VoiceRecState.RECORDING -> 6f
-        reducedMotion -> 15f
-        else -> animHeight
-    }
 
     val latestMediaRecorder by rememberUpdatedState(mediaRecorder)
     val latestActivePlayer by rememberUpdatedState(activePlayer)
@@ -345,7 +338,7 @@ fun SmartVoiceDiaryScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -382,8 +375,8 @@ fun SmartVoiceDiaryScreen(
         // Strict Local Audio & STT Disclosure
         LiquidGlassInsetSurface(
             darkTheme = darkTheme,
-            selected = true,
-            accentColor = accentPrimary,
+            selected = false,
+            showBorder = true,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -840,6 +833,7 @@ fun SmartVoiceDiaryScreen(
             confirmButton = {
                 Button(
                     enabled = editTitle.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
                     onClick = {
                         onUpdateVoiceEntry(
                             target.copy(
@@ -905,6 +899,7 @@ fun SmartVoiceDiaryScreen(
             },
             confirmButton = {
                 Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
                     onClick = {
                         showMicPermissionDialog = false
                         runCatching {

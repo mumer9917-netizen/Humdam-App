@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,10 +39,10 @@ import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -77,7 +75,6 @@ import com.humdam.app.ui.theme.LiquidGlassEmptyState
 import com.humdam.app.ui.theme.LiquidGlassInsetSurface
 import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
-import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.UrduSafeText
 import com.humdam.app.ui.theme.accentPrimaryColor
@@ -114,7 +111,7 @@ fun DailyTimelineScreen(
 ) {
     val context = LocalContext.current
     val isUrdu = languageMode == LanguageMode.URDU
-    val accentPrimary = accentPrimaryColor(accentPalette)
+    val accentPrimary = accentPrimaryColor(accentPalette, darkTheme)
     val today = remember { LocalDate.now() }
 
     var selectedDate by remember { mutableStateOf(today) }
@@ -192,7 +189,7 @@ fun DailyTimelineScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = HumdamSpacing.lg, end = HumdamSpacing.lg, top = HumdamSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.lg)
+        verticalArrangement = Arrangement.spacedBy(HumdamSpacing.xxl)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -338,102 +335,89 @@ fun DailyTimelineScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.md)) {
-                filteredItems.forEach { item ->
+            LiquidGlassCard(darkTheme = darkTheme) {
+                filteredItems.forEachIndexed { idx, item ->
                     val (badgeColor, badgeIcon, badgeLabel) = when (item.sourceType) {
-                        TimelineSourceType.MOOD -> Triple(if (darkTheme) HumdamColors.SoftLavender else HumdamColors.DeepPlum, Icons.Rounded.Mood, if (isUrdu) "موڈ" else "Mood")
-                        TimelineSourceType.DIARY -> Triple(Color(0xFF9B82C4), Icons.Rounded.Book, if (isUrdu) "ڈائری" else "Diary")
-                        TimelineSourceType.VOICE_NOTE -> Triple(Color(0xFFD66D92), Icons.Rounded.Mic, if (isUrdu) "صوتی نوٹ" else "Voice Note")
+                        TimelineSourceType.MOOD -> Triple(accentPrimary, Icons.Rounded.Mood, if (isUrdu) "موڈ" else "Mood")
+                        TimelineSourceType.DIARY -> Triple(accentPrimary, Icons.Rounded.Book, if (isUrdu) "ڈائری" else "Diary")
+                        TimelineSourceType.VOICE_NOTE -> Triple(accentPrimary, Icons.Rounded.Mic, if (isUrdu) "صوتی نوٹ" else "Voice Note")
                         TimelineSourceType.EXERCISE -> Triple(if (darkTheme) HumdamColors.SageMint else HumdamColors.SageMintDeep, Icons.Rounded.AccessibilityNew, if (isUrdu) "ورزش" else "Exercise")
                         TimelineSourceType.CHECK_IN -> Triple(accentPrimary, Icons.Rounded.Forum, if (isUrdu) "چیک ان" else "Check-In")
-                        TimelineSourceType.IMPORTANT_EVENT -> Triple(Color(0xFFD99A3B), Icons.Rounded.Star, if (isUrdu) "اہم واقعہ" else "Important")
-                        TimelineSourceType.CUSTOM_EVENT -> Triple(if (darkTheme) HumdamColors.SageMint else Color(0xFF3C7A68), Icons.Rounded.Event, if (isUrdu) "ذاتی واقعہ" else "Custom Event")
+                        TimelineSourceType.IMPORTANT_EVENT -> Triple(if (darkTheme) Color(0xFFFBBF24) else Color(0xFFB45309), Icons.Rounded.Star, if (isUrdu) "اہم واقعہ" else "Important")
+                        TimelineSourceType.CUSTOM_EVENT -> Triple(accentPrimary, Icons.Rounded.Event, if (isUrdu) "ذاتی واقعہ" else "Custom Event")
                     }
 
-                    LiquidGlassCard(darkTheme = darkTheme) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md),
-                            verticalAlignment = Alignment.Top
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.md),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(HumdamRadius.sm))
+                                .background(if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInsetSelected),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(badgeColor.copy(alpha = 0.16f)),
-                                contentAlignment = Alignment.Center
+                            Icon(badgeIcon, contentDescription = null, tint = badgeColor, modifier = Modifier.size(18.dp))
+                        }
+
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(badgeIcon, contentDescription = null, tint = badgeColor, modifier = Modifier.size(20.dp))
-                            }
+                                UrduSafeText(
+                                    text = "${Phase2Analytics.formatEpochTime(item.timestamp)} · $badgeLabel",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
 
-                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        Text(
-                                            text = Phase2Analytics.formatEpochTime(item.timestamp),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = badgeColor
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(6.dp))
-                                                .background(badgeColor.copy(alpha = 0.14f))
-                                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                                        ) {
-                                            UrduSafeText(
-                                                text = badgeLabel,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = badgeColor
-                                            )
-                                        }
-                                    }
-
-                                    item.editableEvent?.let { ev ->
-                                        Row {
-                                            IconButton(
-                                                onClick = { openAddEventDialog(ev) },
-                                                modifier = Modifier.size(48.dp)
-                                            ) {
-                                                Icon(Icons.Rounded.Edit, contentDescription = if (isUrdu) "ترمیم" else "Edit", tint = accentPrimary, modifier = Modifier.size(18.dp))
-                                            }
-                                            IconButton(
-                                                onClick = { deleteEventTarget = ev },
-                                                modifier = Modifier.size(48.dp)
-                                            ) {
-                                                Icon(Icons.Rounded.Delete, contentDescription = if (isUrdu) "حذف" else "Delete", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
-                                            }
-                                        }
-                                    } ?: item.editableMood?.let { moodRow ->
+                                item.editableEvent?.let { ev ->
+                                    Row {
                                         IconButton(
-                                            onClick = { deleteMoodTarget = moodRow },
+                                            onClick = { openAddEventDialog(ev) },
+                                            modifier = Modifier.size(48.dp)
+                                        ) {
+                                            Icon(Icons.Rounded.Edit, contentDescription = if (isUrdu) "ترمیم" else "Edit", tint = accentPrimary, modifier = Modifier.size(18.dp))
+                                        }
+                                        IconButton(
+                                            onClick = { deleteEventTarget = ev },
                                             modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(Icons.Rounded.Delete, contentDescription = if (isUrdu) "حذف" else "Delete", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                                         }
                                     }
+                                } ?: item.editableMood?.let { moodRow ->
+                                    IconButton(
+                                        onClick = { deleteMoodTarget = moodRow },
+                                        modifier = Modifier.size(48.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.Delete, contentDescription = if (isUrdu) "حذف" else "Delete", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
+                                    }
                                 }
-
-                                UrduSafeText(
-                                    text = if (isUrdu) item.titleUr else item.titleEn,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                UrduSafeText(
-                                    text = if (isUrdu) item.descriptionUr else item.descriptionEn,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
                             }
+
+                            UrduSafeText(
+                                text = if (isUrdu) item.titleUr else item.titleEn,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            UrduSafeText(
+                                text = if (isUrdu) item.descriptionUr else item.descriptionEn,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
+                    }
+
+                    if (idx < filteredItems.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = HumdamSpacing.md),
+                            color = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
+                        )
                     }
                 }
             }
@@ -523,6 +507,7 @@ fun DailyTimelineScreen(
             confirmButton = {
                 Button(
                     enabled = titleDraft.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
                     onClick = {
                         val ts = Phase2Analytics.combineDateAndTimeEpoch(
                             dateIso = selectedDate.toString(),
