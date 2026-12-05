@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -72,9 +71,9 @@ import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
 import com.humdam.app.ui.theme.LiquidGlassChip
 import com.humdam.app.ui.theme.LiquidGlassEmptyState
-import com.humdam.app.ui.theme.LiquidGlassInsetSurface
 import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
+import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.UrduSafeText
 import com.humdam.app.ui.theme.accentPrimaryColor
