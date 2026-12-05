@@ -49,7 +49,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -557,7 +556,7 @@ fun LiquidGlassCard(
             colors = if (highContrast) {
                 listOf(Color.White.copy(alpha = 0.98f), Color(0xFFFBF9FC).copy(alpha = 0.96f))
             } else {
-                listOf(Color.White.copy(alpha = 0.88f), Color(0xFFFBF8FD).copy(alpha = 0.78f))
+                listOf(Color.White.copy(alpha = 0.88f), Color(0xFFF7F4F8).copy(alpha = 0.78f))
             }
         )
     }
@@ -565,21 +564,21 @@ fun LiquidGlassCard(
     val borderBrush = if (accentHighlight != null) {
         Brush.linearGradient(
             colors = listOf(
-                accentHighlight.copy(alpha = if (highContrast) 0.94f else 0.68f),
-                accentHighlight.copy(alpha = if (highContrast) 0.58f else 0.28f)
+                accentHighlight.copy(alpha = if (highContrast) 0.94f else 0.44f),
+                accentHighlight.copy(alpha = if (highContrast) 0.58f else 0.18f)
             )
         )
     } else {
         Brush.linearGradient(
             colors = if (darkTheme) {
                 listOf(
-                    HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.62f else 0.30f),
-                    HumdamColors.SageMint.copy(alpha = if (highContrast) 0.38f else 0.16f)
+                    HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.62f else 0.28f),
+                    HumdamColors.SageMint.copy(alpha = if (highContrast) 0.38f else 0.14f)
                 )
             } else {
                 listOf(
-                    if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.96f),
-                    if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.32f) else HumdamColors.SoftLavender.copy(alpha = 0.45f)
+                    if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.95f),
+                    if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.32f) else HumdamColors.DeepPlum.copy(alpha = 0.12f)
                 )
             }
         )
@@ -634,14 +633,14 @@ fun LiquidGlassInsetSurface(
     val highContrast = LocalHumdamHighContrast.current
     val shape = RoundedCornerShape(cornerRadius)
     val bgColor = when {
-        selected -> accentColor.copy(alpha = if (darkTheme) 0.24f else 0.12f)
+        selected -> accentColor.copy(alpha = if (darkTheme) 0.22f else 0.12f)
         darkTheme -> HumdamColors.DarkSurfaceHigh.copy(alpha = if (highContrast) 0.96f else 0.88f)
-        else -> Color.White.copy(alpha = if (highContrast) 0.90f else 0.68f)
+        else -> Color.White.copy(alpha = if (highContrast) 0.92f else 0.70f)
     }
     val borderColor = when {
-        selected -> accentColor.copy(alpha = if (highContrast) 0.92f else 0.56f)
-        darkTheme -> HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.48f else 0.22f)
-        else -> if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.45f) else HumdamColors.DeepPlum.copy(alpha = 0.16f)
+        selected -> accentColor.copy(alpha = if (highContrast) 0.92f else 0.38f)
+        darkTheme -> HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.48f else 0.20f)
+        else -> if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.45f) else HumdamColors.DeepPlum.copy(alpha = 0.09f)
     }
 
     val clickableMod = if (onClick != null) {
@@ -722,15 +721,31 @@ fun LiquidGlassBentoTile(
             contentAlignment = Alignment.CenterStart
         ) {
             if (progress != null) {
-                LinearProgressIndicator(
-                    progress = { progress.coerceIn(0f, 1f) },
+                val animatedRatio by animateFloatAsState(
+                    targetValue = progress.coerceIn(0f, 1f),
+                    animationSpec = tween(durationMillis = 360),
+                    label = "bentoTileProgress"
+                )
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(7.dp)
-                        .clip(RoundedCornerShape(50)),
-                    color = if (darkTheme) HumdamColors.SageMint else accentPrimary,
-                    trackColor = if (darkTheme) Color.White.copy(alpha = 0.14f) else HumdamColors.DeepPlum.copy(alpha = 0.12f)
-                )
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            if (darkTheme) Color.White.copy(alpha = 0.15f)
+                            else HumdamColors.DeepPlum.copy(alpha = 0.11f)
+                        )
+                ) {
+                    if (animatedRatio > 0f) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .fillMaxWidth(animatedRatio)
+                                .clip(RoundedCornerShape(50))
+                                .background(if (darkTheme) HumdamColors.SageMint else accentPrimary)
+                        )
+                    }
+                }
             } else if (!subtitle.isNullOrBlank()) {
                 UrduSafeText(
                     text = subtitle,
@@ -865,10 +880,10 @@ fun LiquidGlassOutlinedButton(
 ) {
     val highContrast = LocalHumdamHighContrast.current
     val effectiveBorder = if (enabled) {
-        if (darkTheme) HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.58f else 0.32f)
-        else HumdamColors.DeepPlum.copy(alpha = if (highContrast) 0.56f else 0.24f)
+        if (darkTheme) HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.58f else 0.28f)
+        else HumdamColors.DeepPlum.copy(alpha = if (highContrast) 0.56f else 0.15f)
     } else {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
     }
 
     OutlinedButton(
@@ -920,6 +935,10 @@ fun LiquidGlassChip(
     accentPalette: AccentPalette,
     modifier: Modifier = Modifier,
     showCheck: Boolean = false,
+    icon: ImageVector? = null,
+    iconSize: Dp = 14.dp,
+    iconSpacing: Dp = 4.dp,
+    showBorder: Boolean = true,
     contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     maxLines: Int = 2,
@@ -931,15 +950,32 @@ fun LiquidGlassChip(
     val lightTint = Color(accentPalette.lightTintHex)
     val bgColor = when {
         selected -> if (darkTheme) accentFill else accentDark
+        !showBorder -> Color.Transparent
         darkTheme -> Color.White.copy(alpha = if (highContrast) 0.14f else 0.09f)
         else -> Color.White.copy(alpha = if (highContrast) 0.94f else 0.78f)
     }
-    val borderColor = when {
-        selected -> if (darkTheme) lightTint.copy(alpha = 0.78f) else accentFill.copy(alpha = if (highContrast) 1f else 0.88f)
-        darkTheme -> HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.48f else 0.22f)
-        else -> HumdamColors.DeepPlum.copy(alpha = if (highContrast) 0.56f else 0.24f)
+    val borderStroke = when {
+        !showBorder && !selected && !highContrast -> null
+        selected -> BorderStroke(
+            if (highContrast) 1.4.dp else 1.dp,
+            if (darkTheme) lightTint.copy(alpha = 0.78f) else accentFill.copy(alpha = if (highContrast) 1f else 0.75f)
+        )
+        darkTheme -> BorderStroke(
+            if (highContrast) 1.4.dp else 1.dp,
+            HumdamColors.SoftLavender.copy(alpha = if (highContrast) 0.48f else 0.22f)
+        )
+        else -> BorderStroke(
+            if (highContrast) 1.4.dp else 1.dp,
+            HumdamColors.DeepPlum.copy(alpha = if (highContrast) 0.56f else 0.18f)
+        )
     }
-    val txtColor = if (selected) Color.White else MaterialTheme.colorScheme.onSurface
+    val txtColor = if (selected) {
+        Color.White
+    } else if (!showBorder) {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = if (highContrast) 0.96f else 0.78f)
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
 
     Surface(
         modifier = modifier
@@ -948,7 +984,7 @@ fun LiquidGlassChip(
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(HumdamRadius.sm),
         color = bgColor,
-        border = BorderStroke(if (highContrast) 1.4.dp else 1.dp, borderColor)
+        border = borderStroke
     ) {
         Box(
             modifier = Modifier.padding(contentPadding),
@@ -956,9 +992,16 @@ fun LiquidGlassChip(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+                horizontalArrangement = Arrangement.spacedBy(if (icon != null) iconSpacing else 6.dp, Alignment.CenterHorizontally)
             ) {
-                if (selected && showCheck) {
+                if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = txtColor,
+                        modifier = Modifier.size(iconSize)
+                    )
+                } else if (selected && showCheck) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = null,
@@ -1050,15 +1093,26 @@ fun LiquidGlassProgressBar(
         animationSpec = tween(if (reducedMotion) 0 else 420),
         label = "glassProgress"
     )
-    LinearProgressIndicator(
-        progress = { animated },
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .height(9.dp)
-            .clip(RoundedCornerShape(50)),
-        color = if (darkTheme) HumdamColors.SageMint else accentPrimaryColor(accentPalette, false),
-        trackColor = if (darkTheme) Color.White.copy(alpha = 0.14f) else HumdamColors.DeepPlum.copy(alpha = 0.12f)
-    )
+            .clip(RoundedCornerShape(50))
+            .background(
+                if (darkTheme) Color.White.copy(alpha = 0.15f)
+                else HumdamColors.DeepPlum.copy(alpha = 0.11f)
+            )
+    ) {
+        if (animated > 0f) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(animated)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (darkTheme) HumdamColors.SageMint else accentPrimaryColor(accentPalette, false))
+            )
+        }
+    }
 }
 
 @Composable
@@ -1403,18 +1457,17 @@ fun <T> FloatingGlassNavBar(
         } else {
             listOf(
                 if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.96f),
-                if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.35f) else HumdamColors.SoftLavender.copy(alpha = 0.48f)
+                if (highContrast) HumdamColors.DeepPlum.copy(alpha = 0.35f) else HumdamColors.DeepPlum.copy(alpha = 0.14f)
             )
         }
     )
 
     val bottomFadeBg = if (darkTheme) HumdamColors.DarkBg else HumdamColors.LightBg
     val bottomFadeBrush = Brush.verticalGradient(
-        colors = listOf(
-            bottomFadeBg.copy(alpha = 0f),
-            bottomFadeBg.copy(alpha = 0.86f),
-            bottomFadeBg.copy(alpha = 0.98f)
-        )
+        0.0f to bottomFadeBg.copy(alpha = 0f),
+        0.28f to bottomFadeBg.copy(alpha = 0f),
+        0.65f to bottomFadeBg.copy(alpha = 0.78f),
+        1.0f to bottomFadeBg.copy(alpha = 0.96f)
     )
 
     Box(
@@ -1673,7 +1726,7 @@ fun LiquidGlassFab(
             imageVector = Icons.Rounded.Add,
             contentDescription = contentDescription,
             tint = Color.White,
-            modifier = Modifier.size(26.dp)
+            modifier = Modifier.size(23.dp)
         )
     }
 ) {
@@ -1689,15 +1742,15 @@ fun LiquidGlassFab(
 
     FloatingActionButton(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(15.dp),
         containerColor = Color.Transparent,
         contentColor = Color.White,
-        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 10.dp),
+        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 8.dp),
         modifier = modifier
-            .size(52.dp)
-            .shadow(12.dp, RoundedCornerShape(16.dp))
-            .background(fabBrush, RoundedCornerShape(16.dp))
-            .border(BorderStroke(1.5.dp, fabBorder), RoundedCornerShape(16.dp))
+            .size(48.dp)
+            .shadow(10.dp, RoundedCornerShape(15.dp))
+            .background(fabBrush, RoundedCornerShape(15.dp))
+            .border(BorderStroke(1.35.dp, fabBorder), RoundedCornerShape(15.dp))
     ) {
         Box(contentAlignment = Alignment.Center) {
             icon()

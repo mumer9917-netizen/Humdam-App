@@ -544,7 +544,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               ur="آج کی روزمرہ نگہداشت"
             />
           </h2>
-          <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-white/55 dark:bg-white/8 border border-white/80 dark:border-[#B9A5D6]/20 w-full sm:w-auto">
+          <div className="flex items-center gap-1 p-1 rounded-2xl bg-white/55 dark:bg-white/8 border border-white/80 dark:border-[#B9A5D6]/20 w-full sm:w-auto">
             {(
               [
                 { id: 'water', en: 'Water', ur: 'پانی', icon: Droplets },
@@ -560,14 +560,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveProgressTab(tab.id)}
-                  className={`min-h-[38px] px-2 sm:px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap transition-colors ${
+                  className={`flex-1 min-h-[38px] px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 whitespace-nowrap transition-colors ${
                     active
                       ? 'humdam-accent-btn'
                       : 'text-[#5C4F66] dark:text-[#C8BED1] hover:bg-white/60 dark:hover:bg-white/10'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{language === 'en' ? tab.en : tab.ur}</span>
+                  <span>{language === 'en' ? tab.en : tab.ur}</span>
                 </button>
               );
             })}

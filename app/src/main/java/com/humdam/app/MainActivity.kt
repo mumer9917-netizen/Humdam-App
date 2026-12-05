@@ -1815,7 +1815,7 @@ private fun MainHumdamApp(
                         .align(Alignment.BottomEnd)
                         .navigationBarsPadding()
                         .imePadding()
-                        .padding(end = HumdamSpacing.md, bottom = 92.dp)
+                        .padding(end = HumdamSpacing.md, bottom = 104.dp)
                 )
             }
 

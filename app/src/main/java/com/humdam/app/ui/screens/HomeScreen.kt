@@ -658,15 +658,32 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     val tabItems = listOf(
-                        Triple(ProgressTab.WATER, if (isUrdu) "پانی" else "Water", if (isUrdu) 1f else 0.90f),
-                        Triple(ProgressTab.MEALS, if (isUrdu) "کھانا" else "Meals", if (isUrdu) 1f else 0.90f),
-                        Triple(ProgressTab.EXERCISE, if (isUrdu) "ورزش" else "Exercise", if (isUrdu) 1f else 1.28f),
-                        Triple(ProgressTab.DIARY, if (isUrdu) "ڈائری" else "Diary", if (isUrdu) 1f else 0.92f)
+                        Triple(
+                            ProgressTab.WATER,
+                            Triple(if (isUrdu) "پانی" else "Water", Icons.Rounded.WaterDrop, if (isUrdu) 1f else 0.94f),
+                            Unit
+                        ),
+                        Triple(
+                            ProgressTab.MEALS,
+                            Triple(if (isUrdu) "کھانا" else "Meals", Icons.Rounded.Restaurant, if (isUrdu) 1f else 0.94f),
+                            Unit
+                        ),
+                        Triple(
+                            ProgressTab.EXERCISE,
+                            Triple(if (isUrdu) "ورزش" else "Exercise", Icons.Rounded.AccessibilityNew, if (isUrdu) 1f else 1.24f),
+                            Unit
+                        ),
+                        Triple(
+                            ProgressTab.DIARY,
+                            Triple(if (isUrdu) "ڈائری" else "Diary", Icons.Rounded.Book, if (isUrdu) 1f else 0.88f),
+                            Unit
+                        )
                     )
-                    tabItems.forEach { (tab, label, colWeight) ->
+                    tabItems.forEach { (tab, meta, _) ->
+                        val (label, tabIcon, colWeight) = meta
                         LiquidGlassChip(
                             label = label,
                             selected = activeProgressTab == tab,
@@ -677,8 +694,15 @@ fun HomeScreen(
                                 .weight(colWeight)
                                 .fillMaxHeight(),
                             showCheck = false,
-                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                            textStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                            icon = tabIcon,
+                            iconSize = 13.dp,
+                            iconSpacing = 3.dp,
+                            showBorder = false,
+                            contentPadding = PaddingValues(horizontal = 3.dp, vertical = 8.dp),
+                            textStyle = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.SemiBold
+                            ),
                             maxLines = 1,
                             softWrap = false
                         )
