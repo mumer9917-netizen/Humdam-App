@@ -120,6 +120,34 @@ object HumdamColors {
     val DarkTextSecondary = Color(0xFFCBC2D6)
 }
 
+@Composable
+fun LtrIsolated(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
+}
+
+object HumdamSpacing {
+    val xs = 4.dp
+    val sm = 8.dp
+    val md = 12.dp
+    val lg = 16.dp
+    val xl = 20.dp
+    val xxl = 24.dp
+    // Clears FloatingGlassNavBar (~84dp) + LiquidGlassFab (bottom=106dp, height=56dp) cleanly
+    val navClearance = 184.dp
+}
+
+object HumdamRadius {
+    val sm = 12.dp
+    val md = 16.dp
+    val lg = 22.dp
+    val xl = 28.dp
+}
+
+object HumdamTouchTarget {
+    val minHeight = 50.dp
+    val chipMinHeight = 44.dp
+}
+
 val LocalHumdamHighContrast = staticCompositionLocalOf { false }
 val LocalHumdamDarkTheme = staticCompositionLocalOf { false }
 val LocalHumdamAccentPalette = staticCompositionLocalOf { AccentPalette.COBALT_LIME }
