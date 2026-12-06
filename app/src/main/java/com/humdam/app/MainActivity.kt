@@ -90,6 +90,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -156,6 +157,8 @@ import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LocalHumdamAccentPalette
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentDarkColor
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.util.CheckInReplyCategory
@@ -931,10 +934,10 @@ private fun PinPadKey(
 ) {
     val shape = RoundedCornerShape(HumdamRadius.sm)
     val bg = when {
-        !enabled -> if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightBg
-        subtle -> if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightInset
-        darkTheme -> HumdamColors.DarkSurfaceHigh
-        else -> HumdamColors.LightInsetSelected
+        !enabled -> if (darkTheme) Color(0x0DFFFFFF) else Color(0x66FFFFFF)
+        subtle -> if (darkTheme) Color(0x12FFFFFF) else HumdamColors.LightInset
+        darkTheme -> Color(0x1CFFFFFF)
+        else -> Color(0xCCFFFFFF)
     }
     val border = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
     Box(
@@ -1213,8 +1216,11 @@ private fun MainHumdamApp(
         )
     }
 
-    val pillContainerBg = if (darkTheme) HumdamColors.DarkSurfaceHigh else HumdamColors.LightInset
+    val pillContainerBg = if (darkTheme) Color(0x16FFFFFF) else Color(0xA6FFFFFF)
     val pillContainerBorder = if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder
+    val activePillBrush = Brush.verticalGradient(
+        listOf(accentFillColor(prefs.accentPalette), accentDarkColor(prefs.accentPalette))
+    )
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -1251,9 +1257,9 @@ private fun MainHumdamApp(
                 trailingContent = {
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(HumdamRadius.sm))
+                            .clip(RoundedCornerShape(50))
                             .background(pillContainerBg)
-                            .border(1.dp, pillContainerBorder, RoundedCornerShape(HumdamRadius.sm))
+                            .border(1.dp, pillContainerBorder, RoundedCornerShape(50))
                             .padding(2.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1263,24 +1269,21 @@ private fun MainHumdamApp(
                         ).forEach { (mode, label) ->
                             val selected = prefs.languageMode == mode
                             val pillMod = if (selected) {
-                                Modifier.background(
-                                    HumdamColors.AccentSlate,
-                                    RoundedCornerShape(6.dp)
-                                )
+                                Modifier.background(activePillBrush, RoundedCornerShape(50))
                             } else {
                                 Modifier
                             }
                             Box(
                                 modifier = Modifier
                                     .heightIn(min = 32.dp)
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(50))
                                     .then(pillMod)
                                     .clickable {
                                         scope.launch {
                                             prefsStore.savePrefs(prefs.copy(languageMode = mode))
                                         }
                                     }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                    .padding(horizontal = 9.dp, vertical = 4.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 UrduSafeText(
@@ -1297,9 +1300,9 @@ private fun MainHumdamApp(
 
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(HumdamRadius.sm))
+                            .clip(RoundedCornerShape(50))
                             .background(pillContainerBg)
-                            .border(1.dp, pillContainerBorder, RoundedCornerShape(HumdamRadius.sm))
+                            .border(1.dp, pillContainerBorder, RoundedCornerShape(50))
                             .padding(2.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1307,18 +1310,18 @@ private fun MainHumdamApp(
                         Box(
                             modifier = Modifier
                                 .heightIn(min = 32.dp)
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(50))
                                 .then(
                                     if (lightSelected) Modifier.background(
-                                        HumdamColors.AccentSlate,
-                                        RoundedCornerShape(6.dp)
+                                        activePillBrush,
+                                        RoundedCornerShape(50)
                                     ) else Modifier
                                 )
                                 .semantics { contentDescription = "Light theme" }
                                 .clickable {
                                     scope.launch { prefsStore.savePrefs(prefs.copy(themeMode = ThemeMode.LIGHT)) }
                                 }
-                                .padding(horizontal = 6.dp, vertical = 4.dp),
+                                .padding(horizontal = 7.dp, vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -1332,18 +1335,18 @@ private fun MainHumdamApp(
                         Box(
                             modifier = Modifier
                                 .heightIn(min = 32.dp)
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(50))
                                 .then(
                                     if (!lightSelected) Modifier.background(
-                                        HumdamColors.AccentSlate,
-                                        RoundedCornerShape(6.dp)
+                                        activePillBrush,
+                                        RoundedCornerShape(50)
                                     ) else Modifier
                                 )
                                 .semantics { contentDescription = "Dark theme" }
                                 .clickable {
                                     scope.launch { prefsStore.savePrefs(prefs.copy(themeMode = ThemeMode.DARK)) }
                                 }
-                                .padding(horizontal = 6.dp, vertical = 4.dp),
+                                .padding(horizontal = 7.dp, vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -1358,17 +1361,14 @@ private fun MainHumdamApp(
                     Box(
                         modifier = Modifier
                             .size(38.dp)
-                            .clip(RoundedCornerShape(HumdamRadius.sm))
+                            .clip(CircleShape)
                             .then(
                                 if (showSettings && activeLegalSection == null) {
-                                    Modifier.background(
-                                        HumdamColors.AccentSlate,
-                                        RoundedCornerShape(HumdamRadius.sm)
-                                    )
+                                    Modifier.background(activePillBrush, CircleShape)
                                 } else {
                                     Modifier
-                                        .background(pillContainerBg, RoundedCornerShape(HumdamRadius.sm))
-                                        .border(1.dp, pillContainerBorder, RoundedCornerShape(HumdamRadius.sm))
+                                        .background(pillContainerBg, CircleShape)
+                                        .border(1.dp, pillContainerBorder, CircleShape)
                                 }
                             )
                             .semantics { contentDescription = if (isUrdu) "ترتیبات" else "Settings" }
@@ -2251,8 +2251,8 @@ private fun QuickActionTile(
         Box(
             modifier = Modifier
                 .size(34.dp)
-                .clip(RoundedCornerShape(HumdamRadius.sm))
-                .background(if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface),
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (darkTheme) Color(0x16FFFFFF) else Color(0xB8FFFFFF)),
             contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(18.dp))
@@ -2301,8 +2301,8 @@ private fun QuickActionRow(
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(HumdamRadius.sm))
-                    .background(if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface),
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (darkTheme) Color(0x16FFFFFF) else Color(0xB8FFFFFF)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(18.dp))

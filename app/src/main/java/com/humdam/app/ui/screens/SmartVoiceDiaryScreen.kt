@@ -84,6 +84,7 @@ import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LtrIsolated
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.util.Phase2Analytics
@@ -833,7 +834,7 @@ fun SmartVoiceDiaryScreen(
             confirmButton = {
                 Button(
                     enabled = editTitle.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentFillColor(accentPalette)),
                     onClick = {
                         onUpdateVoiceEntry(
                             target.copy(
@@ -899,7 +900,7 @@ fun SmartVoiceDiaryScreen(
             },
             confirmButton = {
                 Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentFillColor(accentPalette)),
                     onClick = {
                         showMicPermissionDialog = false
                         runCatching {

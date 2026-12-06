@@ -86,6 +86,7 @@ import com.humdam.app.ui.theme.LiquidGlassSectionHeader
 import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import kotlinx.coroutines.delay
@@ -109,7 +110,7 @@ private val JOURNAL_PROMPTS = listOf(
     "What is one kind, simple promise you can make to yourself for tomorrow?" to "کل کے لیے خود سے کوئی آسان اور پیارا سا وعدہ کریں۔"
 )
 
-private fun moodBadgeColors(mood: String, darkTheme: Boolean): Pair<Color, Color> = when (mood) {
+private fun moodBadgeColors(mood: String, darkTheme: Boolean, accentPalette: AccentPalette): Pair<Color, Color> = when (mood) {
     "hopeful" -> if (darkTheme) {
         HumdamColors.SageMint.copy(alpha = 0.16f) to HumdamColors.SageMint
     } else {
@@ -123,7 +124,7 @@ private fun moodBadgeColors(mood: String, darkTheme: Boolean): Pair<Color, Color
     "heavy" -> if (darkTheme) {
         HumdamColors.DarkSurfaceHigh to HumdamColors.DarkTextPrimary
     } else {
-        HumdamColors.LightInsetSelected to HumdamColors.AccentSlate
+        HumdamColors.LightInsetSelected to accentFillColor(accentPalette)
     }
     "grateful" -> if (darkTheme) {
         HumdamColors.SageMint.copy(alpha = 0.14f) to HumdamColors.SageMint
@@ -816,7 +817,7 @@ fun DiaryScreen(
             items(filteredEntries, key = { it.id }) { entry ->
                 val formattedDate = dateFormatter.format(Date(entry.createdAt))
                 val moodPair = DIARY_MOOD_OPTIONS.firstOrNull { it.first == entry.mood } ?: DIARY_MOOD_OPTIONS.first()
-                val (badgeBg, badgeTxt) = moodBadgeColors(entry.mood, darkTheme)
+                val (badgeBg, badgeTxt) = moodBadgeColors(entry.mood, darkTheme, accentPalette)
                 val isThisPlaying = playingEntryId == entry.id
 
                 LiquidGlassCard(darkTheme = darkTheme) {

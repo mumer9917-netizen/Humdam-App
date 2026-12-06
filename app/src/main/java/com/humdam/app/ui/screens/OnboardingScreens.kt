@@ -69,6 +69,7 @@ import com.humdam.app.ui.theme.LiquidGlassOutlinedButton
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LocalizedText
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.util.HumdamAccessibilityHelper
 
@@ -96,6 +97,7 @@ fun OnboardingScreens(
 
     val scroll = rememberScrollState()
     val accentPrimary = accentPrimaryColor(initialPrefs.accentPalette)
+    val accentFill = accentFillColor(initialPrefs.accentPalette)
     val isUrdu = languageMode == LanguageMode.URDU
 
     Column(
@@ -123,12 +125,12 @@ fun OnboardingScreens(
 
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(HumdamRadius.lg))
-                    .background(if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (darkTheme) Color(0x16FFFFFF) else Color(0xA6FFFFFF))
                     .border(
                         1.dp,
                         if (darkTheme) HumdamColors.DarkBorder else HumdamColors.LightBorder,
-                        RoundedCornerShape(HumdamRadius.lg)
+                        RoundedCornerShape(50)
                     )
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -141,8 +143,8 @@ fun OnboardingScreens(
                     val selected = languageMode == mode
                     val segModifier = if (selected) {
                         Modifier.background(
-                            HumdamColors.AccentSlate,
-                            RoundedCornerShape(HumdamRadius.sm)
+                            accentFill,
+                            RoundedCornerShape(50)
                         )
                     } else {
                         Modifier
@@ -150,13 +152,13 @@ fun OnboardingScreens(
                     Box(
                         modifier = Modifier
                             .heightIn(min = 36.dp)
-                            .clip(RoundedCornerShape(HumdamRadius.sm))
+                            .clip(RoundedCornerShape(50))
                             .then(segModifier)
                             .clickable {
                                 languageMode = mode
                                 onLiveLanguageChange(mode)
                             }
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         UrduSafeText(
@@ -526,19 +528,19 @@ fun OnboardingScreens(
                                             modifier = Modifier
                                                 .padding(top = 2.dp)
                                                 .size(22.dp)
-                                                .clip(RoundedCornerShape(HumdamRadius.sm))
+                                                .clip(RoundedCornerShape(8.dp))
                                                 .background(
                                                     if (isSelected) {
-                                                        HumdamColors.AccentSlate
+                                                        accentFill
                                                     } else {
-                                                        if (darkTheme) HumdamColors.DarkSurface else HumdamColors.LightSurface
+                                                        if (darkTheme) Color(0x16FFFFFF) else Color(0xA6FFFFFF)
                                                     }
                                                 )
                                                 .border(
                                                     1.dp,
-                                                    if (isSelected) HumdamColors.AccentSlate
+                                                    if (isSelected) accentFill
                                                     else if (darkTheme) HumdamColors.DarkBorderStrong else HumdamColors.LightBorderStrong,
-                                                    RoundedCornerShape(HumdamRadius.sm)
+                                                    RoundedCornerShape(8.dp)
                                                 ),
                                             contentAlignment = Alignment.Center
                                         ) {

@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,6 +46,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.RestartAlt
@@ -70,6 +73,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
@@ -95,6 +99,7 @@ import com.humdam.app.data.UserPrefs
 import com.humdam.app.ui.theme.ExerciseVectorIcon
 import com.humdam.app.ui.theme.HumdamBannerTone
 import com.humdam.app.ui.theme.HumdamColors
+import com.humdam.app.ui.theme.HumdamRadius
 import com.humdam.app.ui.theme.HumdamSpacing
 import com.humdam.app.ui.theme.LiquidGlassButton
 import com.humdam.app.ui.theme.LiquidGlassCard
@@ -106,6 +111,8 @@ import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LtrIsolated
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentDarkColor
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.ui.theme.humdamSwitchColors
@@ -353,6 +360,79 @@ fun SettingsScreen(
                         accentPalette = prefs.accentPalette,
                         showCheck = true
                     )
+                }
+            }
+
+            Spacer(Modifier.height(HumdamSpacing.md))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.xs)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Palette,
+                    contentDescription = null,
+                    tint = accentPrimary,
+                    modifier = Modifier.size(18.dp)
+                )
+                UrduSafeText(
+                    text = if (isUrdu) "آپٹیکل گلاس رنگ پیلیٹ (6)" else "Optical Glass Color Palette (6)",
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(Modifier.height(HumdamSpacing.sm))
+            Column(verticalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)) {
+                AccentPalette.entries.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(HumdamSpacing.sm)
+                    ) {
+                        pair.forEach { palette ->
+                            val isSelected = prefs.accentPalette == palette
+                            val pPrimary = accentFillColor(palette)
+                            val pDark = accentDarkColor(palette)
+                            LiquidGlassInsetSurface(
+                                darkTheme = darkTheme,
+                                cornerRadius = HumdamRadius.sm,
+                                selected = isSelected,
+                                accentColor = pPrimary,
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                                onClick = { onUpdatePrefs(prefs.copy(accentPalette = palette)) },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(22.dp)
+                                            .clip(CircleShape)
+                                            .background(Brush.linearGradient(listOf(pPrimary, pDark)))
+                                            .border(1.dp, Color.White.copy(alpha = 0.5f), CircleShape)
+                                    )
+                                    UrduSafeText(
+                                        text = if (isUrdu) palette.titleUr else palette.titleEn,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 1,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    if (isSelected) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Check,
+                                            contentDescription = if (isUrdu) "منتخب" else "Selected",
+                                            tint = accentPrimary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (pair.size == 1) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
                 }
             }
 

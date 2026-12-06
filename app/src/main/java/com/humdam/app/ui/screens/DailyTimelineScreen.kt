@@ -76,6 +76,7 @@ import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.HumdamColors
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.util.Phase2Analytics
@@ -506,7 +507,7 @@ fun DailyTimelineScreen(
             confirmButton = {
                 Button(
                     enabled = titleDraft.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentFillColor(accentPalette)),
                     onClick = {
                         val ts = Phase2Analytics.combineDateAndTimeEpoch(
                             dateIso = selectedDate.toString(),

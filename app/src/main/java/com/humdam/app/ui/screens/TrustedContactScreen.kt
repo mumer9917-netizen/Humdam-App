@@ -63,6 +63,7 @@ import com.humdam.app.ui.theme.LiquidGlassStatusBanner
 import com.humdam.app.ui.theme.LiquidGlassTextField
 import com.humdam.app.ui.theme.LtrIsolated
 import com.humdam.app.ui.theme.UrduSafeText
+import com.humdam.app.ui.theme.accentFillColor
 import com.humdam.app.ui.theme.accentPrimaryColor
 import com.humdam.app.ui.theme.humdamDialogContainerColor
 import com.humdam.app.ui.theme.humdamSwitchColors
@@ -524,7 +525,7 @@ fun TrustedContactScreen(
             },
             confirmButton = {
                 Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentFillColor(accentPalette)),
                     onClick = {
                         val trimmedName = nameDraft.trim()
                         val trimmedPhone = phoneDraft.trim()
@@ -599,7 +600,7 @@ fun TrustedContactScreen(
             },
             confirmButton = {
                 Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = HumdamColors.AccentSlate),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentFillColor(accentPalette)),
                     onClick = {
                         val copy = action
                         pendingAction = null
