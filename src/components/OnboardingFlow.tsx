@@ -77,20 +77,20 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       <div className="w-full max-w-4xl space-y-6">
         {/* Top Utility Strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 px-1">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+          <span className="text-xs font-semibold text-[#525260] dark:text-white/75 tabular-nums">
             {language === 'en' ? `Step ${step} of 3` : `مرحلہ ${step} / 3`}
           </span>
 
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34]">
+          <div className="flex items-center gap-1 p-1 rounded-full lg-pill-group">
             {(['en', 'ur'] as LanguageMode[]).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => handleLanguageSelect(mode)}
-                className={`px-3.5 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out ${
+                className={`px-3.5 py-1.5 min-h-[34px] rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                   language === mode
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]'
+                    : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                 } ${mode === 'ur' ? 'font-urdu' : ''}`}
               >
                 {mode === 'en' ? 'English' : 'اردو'}
@@ -106,7 +106,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
             <div className="space-y-2 max-w-xl">
               <h1
-                className={`font-bold text-slate-900 dark:text-white tracking-tight text-balance ${
+                className={`font-bold text-[#0E0E12] dark:text-white tracking-tight text-balance ${
                   language === 'ur'
                     ? 'font-urdu text-4xl sm:text-5xl'
                     : 'text-3xl sm:text-4xl'
@@ -114,7 +114,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               >
                 {language === 'ur' ? 'ہمدم' : 'Humdam'}
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#525260] dark:text-white/75 leading-relaxed">
                 <BiText
                   language={language}
                   en="Your calm, 100% offline personal care companion & daily diary—built with warmth, dignity, and zero clutter."
@@ -127,7 +127,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="min-h-[46px] px-7 py-2.5 rounded-lg humdam-accent-btn font-semibold text-sm flex items-center gap-2 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[46px] px-7 py-2.5 rounded-full humdam-accent-btn font-semibold text-sm flex items-center gap-2 active:scale-[0.98] whitespace-nowrap"
               >
                 <span>{language === 'en' ? 'Continue' : 'آگے بڑھیں'}</span>
                 {isRtl ? (
@@ -147,7 +147,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     language !== 'en'
                   )
                 }
-                className="min-h-[46px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2 hover:bg-slate-200 dark:hover:bg-[#2A303C] whitespace-nowrap transition-colors duration-150 ease-out"
+                className="min-h-[46px] px-5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center gap-2 whitespace-nowrap transition-colors duration-150 ease-out"
               >
                 <Volume2 className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
@@ -163,14 +163,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <div className="flex items-start gap-3">
                 <ShieldCheck className="h-5 w-5 humdam-accent-text shrink-0 mt-1" strokeWidth={1.75} />
                 <div className="space-y-1">
-                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white text-balance">
+                  <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white text-balance">
                     <BiText
                       language={language}
                       en="Privacy Promise & Companion Guidelines"
                       ur="پرائیویسی کا وعدہ اور استعمال کے اصول"
                     />
                   </h1>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-[#525260] dark:text-white/75">
                     <BiText
                       language={language}
                       en="Clear, honest terms before we personalize your space."
@@ -190,23 +190,23 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     language !== 'en'
                   )
                 }
-                className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text flex items-center gap-1.5 shrink-0 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                className="min-h-[40px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold humdam-accent-text flex items-center gap-1.5 shrink-0 transition-colors duration-150 ease-out"
               >
                 <Volume2 className="h-4 w-4" strokeWidth={1.75} />
                 <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
               </button>
             </div>
 
-            <div className="max-h-[340px] overflow-y-auto divide-y divide-[#E5E7EB] dark:divide-[#262A34] pe-1">
+            <div className="max-h-[340px] overflow-y-auto divide-y divide-black/10 dark:divide-white/12 pe-1">
               <div className="py-3.5 first:pt-0 space-y-1">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm sm:text-base font-bold text-[#0E0E12] dark:text-white">
                   <BiText
                     language={language}
                     en="1. 100% Offline & Zero Data Collection"
                     ur="1. مکمل آف لائن اور صفر ڈیٹا کلیکشن"
                   />
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                   <BiText
                     language={language}
                     en="Humdam collects zero personal data, includes zero internet permissions, uses no external servers, and keeps every diary entry, voice note, and preference strictly on your device."
@@ -216,14 +216,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               </div>
 
               <div className="py-3.5 space-y-1">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm sm:text-base font-bold text-[#0E0E12] dark:text-white">
                   <BiText
                     language={language}
                     en="2. Non-Medical Companion Disclaimer"
                     ur="2. غیر طبی ساتھی کی وضاحت (نگہداشت اور روزنامچہ)"
                   />
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                   <BiText
                     language={language}
                     en="Humdam is not a medical or clinical app. It is a warm personal care companion and daily diary designed to support your day like a caring best friend—not a replacement for licensed healthcare."
@@ -233,14 +233,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               </div>
 
               <div className="py-3.5 last:pb-0 space-y-1">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm sm:text-base font-bold text-[#0E0E12] dark:text-white">
                   <BiText
                     language={language}
                     en="3. Respectful Daily Care Guidelines"
                     ur="3. باوقار اور محفوظ روزمرہ رہنمائی"
                   />
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                   <BiText
                     language={language}
                     en="Move gently at your own comfort pace. Pause immediately if any stretch feels uncomfortable, and hydrate or rest whenever your body asks."
@@ -250,14 +250,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               </div>
             </div>
 
-            <label className="flex items-start gap-3 p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] cursor-pointer">
+            <label className="flex items-start gap-3 p-4 rounded-2xl liquid-glass-inset cursor-pointer">
               <input
                 type="checkbox"
                 checked={agreedToRules}
                 onChange={(e) => setAgreedToRules(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-400 accent-[#1E293B] focus:ring-[#1E293B] shrink-0"
+                className="mt-1 h-4 w-4 rounded border-slate-400 accent-[var(--humdam-accent)] shrink-0"
               />
-              <span className="text-sm font-semibold text-slate-900 dark:text-white">
+              <span className="text-sm font-semibold text-[#0E0E12] dark:text-white">
                 <BiText
                   language={language}
                   en="I Agree & Sign — Start with 100% Offline Privacy"
@@ -270,7 +270,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 text-sm font-medium flex items-center gap-2 hover:bg-slate-200 dark:hover:bg-[#2A303C] whitespace-nowrap transition-colors duration-150 ease-out"
+                className="min-h-[44px] px-5 py-2.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-sm font-medium flex items-center gap-2 whitespace-nowrap transition-colors duration-150 ease-out"
               >
                 {isRtl ? (
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -284,7 +284,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 type="button"
                 disabled={!agreedToRules}
                 onClick={() => setStep(3)}
-                className="min-h-[44px] px-6 py-2.5 rounded-lg humdam-accent-btn font-semibold text-sm flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+                className="min-h-[44px] px-6 py-2.5 rounded-full humdam-accent-btn font-semibold text-sm flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 <span>{language === 'en' ? 'Continue' : 'آگے بڑھیں'}</span>
                 {isRtl ? (
@@ -306,14 +306,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                   <HeartHandshake className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? 'Tailored to Your Routine' : 'آپ کے روزمرہ کے مطابق'}</span>
                 </div>
-                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white text-balance">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white text-balance">
                   <BiText
                     language={language}
                     en="How would you like Humdam to tailor your space?"
                     ur="ہمدم آپ کے لیے اپنا ڈیش بورڈ کس طرح ترتیب دے؟"
                   />
                 </h1>
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+                <p className="text-sm text-[#525260] dark:text-white/75">
                   <BiText
                     language={language}
                     en="Choose the profile that fits you best—each unlocks dedicated tools and exercises. You can switch anytime in Settings."
@@ -332,7 +332,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     language !== 'en'
                   )
                 }
-                className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text flex items-center gap-1.5 shrink-0 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                className="min-h-[40px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold humdam-accent-text flex items-center gap-1.5 shrink-0 transition-colors duration-150 ease-out"
               >
                 <Volume2 className="h-4 w-4" strokeWidth={1.75} />
                 <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
@@ -348,38 +348,38 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     type="button"
                     onClick={() => toggleDisability(cat.id)}
                     aria-pressed={selected}
-                    className={`text-start p-4 rounded-lg transition-colors duration-150 ease-out min-h-[104px] flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#1E293B] dark:focus-visible:outline-slate-200 ${
+                    className={`text-start p-4 rounded-2xl transition-all duration-150 ease-out min-h-[104px] flex items-start justify-between gap-3 ${
                       selected
-                        ? 'bg-[#1E293B] text-white'
-                        : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-900 dark:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C]'
+                        ? 'humdam-accent-btn'
+                        : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                     }`}
                   >
                     <div className="space-y-1">
                       <div className={`font-bold ${language === 'ur' ? 'font-urdu text-lg' : 'text-base'}`}>
                         {language === 'en' ? cat.titleEn : cat.titleUr}
                       </div>
-                      <p className={`text-xs sm:text-sm leading-relaxed ${selected ? 'text-slate-200' : 'text-slate-600 dark:text-slate-300'}`}>
+                      <p className={`text-xs sm:text-sm leading-relaxed ${selected ? 'text-white/85' : 'text-[#525260] dark:text-white/70'}`}>
                         <BiText language={language} en={cat.descEn} ur={cat.descUr} />
                       </p>
                     </div>
                     <span
-                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ease-out ${
+                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-150 ease-out ${
                         selected
-                          ? 'bg-white text-[#1E293B] border-white'
-                          : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#181B22]'
+                          ? 'bg-white text-[var(--humdam-accent)] border-white'
+                          : 'border-black/20 dark:border-white/25 bg-white/60 dark:bg-white/10'
                       }`}
                     >
-                      {selected && <Check className="h-3.5 w-3.5" strokeWidth={2} />}
+                      {selected && <Check className="h-3.5 w-3.5" strokeWidth={2.2} />}
                     </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="space-y-2 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
+            <div className="space-y-2 pt-4 border-t border-black/10 dark:border-white/12">
               <label
                 htmlFor="onboarding-name"
-                className="block text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100"
+                className="block text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white"
               >
                 <BiText
                   language={language}
@@ -393,7 +393,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 value={preferredName}
                 onChange={(e) => setPreferredName(e.target.value)}
                 placeholder={language === 'en' ? 'e.g., Aliyaan, Sara, or Friend' : 'مثلاً: عالیان، سارہ یا دوست'}
-                className="w-full max-w-md min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-200"
+                className="w-full max-w-md min-h-[44px] px-3.5 rounded-2xl lg-input text-sm"
               />
             </div>
 
@@ -401,7 +401,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 text-sm font-medium flex items-center gap-2 hover:bg-slate-200 dark:hover:bg-[#2A303C] whitespace-nowrap transition-colors duration-150 ease-out"
+                className="min-h-[44px] px-5 py-2.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-sm font-medium flex items-center gap-2 whitespace-nowrap transition-colors duration-150 ease-out"
               >
                 {isRtl ? (
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -414,7 +414,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <button
                 type="button"
                 onClick={handleFinish}
-                className="min-h-[44px] px-6 py-2.5 rounded-lg humdam-accent-btn font-semibold text-sm flex items-center gap-2 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] px-6 py-2.5 rounded-full humdam-accent-btn font-semibold text-sm flex items-center gap-2 active:scale-[0.98] whitespace-nowrap"
               >
                 <Check className="h-4 w-4" strokeWidth={1.75} />
                 <span>

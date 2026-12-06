@@ -107,15 +107,15 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label={isEn ? 'Back' : 'واپس'}
-            className="min-h-[42px] min-w-[42px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+            className="min-h-[42px] min-w-[42px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
           >
             <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} strokeWidth={1.75} />
           </button>
           <div className="space-y-0.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white">
               <BiText language={language} en="Weekly Progress Report" ur="ہفتہ وار کارکردگی رپورٹ" />
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
               <BiText
                 language={language}
                 en="Calculated strictly from your real stored records — never estimated."
@@ -129,7 +129,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
           type="button"
           onClick={handleExportPdf}
           disabled={!report.hasSufficientData}
-          className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
+          className="min-h-[42px] px-5 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
         >
           <Download className="h-4 w-4" strokeWidth={1.75} />
           <span>{isEn ? 'Export PDF' : 'پی ڈی ایف برآمد کریں'}</span>
@@ -149,20 +149,20 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
           type="button"
           disabled={weekIdx >= weekStarts.length - 1}
           onClick={() => setWeekIdx((i) => Math.min(weekStarts.length - 1, i + 1))}
-          className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200 disabled:opacity-40"
+          className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
           <span>{isEn ? 'Older Week' : 'پچھلا ہفتہ'}</span>
         </button>
 
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0E0E12] dark:text-white">
           <CalendarRange className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
           <span>
             {formatReadableDate(report.weekStartDate, language)} –{' '}
             {formatReadableDate(report.weekEndDate, language)}
           </span>
           {weekIdx === 0 && (
-            <span className="px-2 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#21252F] humdam-accent-text text-[11px]">
+            <span className="px-2.5 py-0.5 rounded-full liquid-glass-inset humdam-accent-text text-[11px]">
               {isEn ? 'This Week' : 'اس ہفتے'}
             </span>
           )}
@@ -172,7 +172,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
           type="button"
           disabled={weekIdx <= 0}
           onClick={() => setWeekIdx((i) => Math.max(0, i - 1))}
-          className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200 disabled:opacity-40"
+          className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap disabled:opacity-40"
         >
           <span>{isEn ? 'Newer Week' : 'اگلا ہفتہ'}</span>
           <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
@@ -182,12 +182,12 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
       {!report.hasSufficientData ? (
         <LiquidGlassCard className="p-8 text-center space-y-2">
           <BarChart3 className="h-7 w-7 humdam-accent-text mx-auto opacity-80" strokeWidth={1.75} />
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+          <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
             {isEn
               ? 'Not enough activity recorded for this week'
               : 'اس ہفتے کے لیے ابھی کافی ریکارڈ موجود نہیں'}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65 max-w-md mx-auto">
             {isEn
               ? 'Humdam only displays genuine data from your mood check-ins, diary, exercises, and daily habits. Log activities during this week to generate real charts and summaries.'
               : 'ہمدم صرف آپ کے حقیقی موڈ، ڈائری، مشقوں اور روزانہ عادات کا ڈیٹا دکھاتا ہے۔ کوئی فرضی اعداد و شمار نہیں دکھائے جاتے۔'}
@@ -197,15 +197,15 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
         <>
           <LiquidGlassCard className="p-5 sm:p-6">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-1">
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-1">
+                <div className="flex items-center justify-between text-xs text-[#525260] dark:text-white/65">
                   <span>{isEn ? 'Mood Check-Ins' : 'موڈ اندراجات'}</span>
                   <Smile className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 </div>
-                <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {report.totalMoodEntries}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">
+                <div className="text-xs text-[#525260] dark:text-white/75">
                   {report.dominantMood
                     ? isEn
                       ? `Most frequent: ${findMoodMeta(report.dominantMood).labelEn}`
@@ -216,15 +216,15 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-1">
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-1">
+                <div className="flex items-center justify-between text-xs text-[#525260] dark:text-white/65">
                   <span>{isEn ? 'Diary & Voice' : 'ڈائری و صوتی نوٹس'}</span>
                   <BookOpen className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 </div>
-                <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {report.diaryEntriesCount}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                <div className="text-xs text-[#525260] dark:text-white/75 flex items-center gap-1">
                   <Mic className="h-3.5 w-3.5 humdam-accent-text" strokeWidth={1.75} />
                   <span>
                     {isEn
@@ -234,55 +234,55 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-1">
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-1">
+                <div className="flex items-center justify-between text-xs text-[#525260] dark:text-white/65">
                   <span>{isEn ? 'Exercises Done' : 'مکمل مشقیں'}</span>
                   <Activity className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 </div>
-                <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {report.exercisesCompletedCount}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">
+                <div className="text-xs text-[#525260] dark:text-white/75">
                   {isEn
                     ? `${report.activeDaysCount} active day(s) of 7`
                     : `7 میں سے ${report.activeDaysCount} فعال دن`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-1">
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-1">
+                <div className="flex items-center justify-between text-xs text-[#525260] dark:text-white/65">
                   <span>{isEn ? 'Daily Check-Ins' : 'ہمدم گفتگو'}</span>
                   <MessageSquareHeart className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 </div>
-                <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {report.dailyCheckInsCount}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">
+                <div className="text-xs text-[#525260] dark:text-white/75">
                   {isEn
                     ? `${report.importantEventsCount} timeline milestone(s)`
                     : `${report.importantEventsCount} ٹائم لائن واقعات`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-1 col-span-2 lg:col-span-2">
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-1 col-span-2 lg:col-span-2">
+                <div className="flex items-center justify-between text-xs text-[#525260] dark:text-white/65">
                   <span>{isEn ? 'Hydration & Meals Average' : 'پانی اور کھانے کا اوسط'}</span>
                   <Droplets className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 </div>
                 <div className="flex flex-wrap items-baseline gap-4 pt-1">
                   <div>
-                    <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                    <span className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                       {report.averageWaterGlasses.toFixed(1)}
                     </span>{' '}
-                    <span className="text-xs text-slate-600 dark:text-slate-300">
+                    <span className="text-xs text-[#525260] dark:text-white/75">
                       {isEn ? 'avg water glasses / active day' : 'اوسط گلاس پانی روزانہ'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                    <span className="text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                       {report.totalMealsLogged}
                     </span>{' '}
-                    <span className="text-xs text-slate-600 dark:text-slate-300">
+                    <span className="text-xs text-[#525260] dark:text-white/75">
                       {isEn ? 'total meals logged' : 'کل کھانے درج ہوئے'}
                     </span>
                   </div>
@@ -292,7 +292,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
           </LiquidGlassCard>
 
           <LiquidGlassCard className="p-5 sm:p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
               {isEn ? '7-Day Activity Chart' : 'سات دنوں کی سرگرمی کا چارٹ'}
             </h2>
             <div className="h-36 flex items-end gap-2 pt-2" dir="ltr">
@@ -306,7 +306,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                     key={day.date}
                     className="flex-1 h-full flex flex-col justify-end items-center gap-1.5"
                   >
-                    <span className="text-[11px] font-bold tabular-nums text-slate-700 dark:text-slate-300">
+                    <span className="text-[11px] font-bold tabular-nums text-[#525260] dark:text-white/75">
                       {total > 0 ? total : ''}
                     </span>
                     <div
@@ -320,7 +320,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                           : 'rgba(148,163,184,0.3)',
                       }}
                     />
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="text-[11px] text-[#525260] dark:text-white/60 tabular-nums">
                       {day.date.slice(5)}
                     </span>
                   </div>
@@ -331,7 +331,7 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
 
           {report.totalMoodEntries > 0 && (
             <LiquidGlassCard className="p-5 sm:p-6 space-y-3">
-              <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+              <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
                 {isEn ? 'Weekly Mood Statistics' : 'ہفتہ وار موڈ کے اعداد و شمار'}
               </h2>
               {PHASE2_MOOD_OPTIONS.map((opt) => {
@@ -339,16 +339,16 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                 const pct = Math.round((count / report.totalMoodEntries) * 100);
                 return (
                   <div key={opt.key} className="flex items-center gap-3 text-xs">
-                    <span className="w-24 font-semibold text-slate-800 dark:text-slate-200 shrink-0">
+                    <span className="w-24 font-semibold text-[#0E0E12] dark:text-white/90 shrink-0">
                       {isEn ? opt.labelEn : opt.labelUr}
                     </span>
-                    <div className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <div className="flex-1 h-2 rounded-full bg-black/10 dark:bg-white/15 overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${pct}%`, backgroundColor: opt.colorHex }}
                       />
                     </div>
-                    <span className="w-16 text-end font-semibold tabular-nums">
+                    <span className="w-16 text-end font-semibold tabular-nums text-[#525260] dark:text-white/75">
                       {count} ({pct}%)
                     </span>
                   </div>
@@ -358,10 +358,10 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
           )}
 
           <LiquidGlassCard className="p-5 sm:p-6 space-y-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
               {isEn ? 'Day-by-Day Summary' : 'ہر دن کی تفصیل'}
             </h2>
-            <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
+            <div className="divide-y divide-black/10 dark:divide-white/12">
               {report.dailyBreakdown.map((day) => {
                 const domMeta = day.dominantMood ? findMoodMeta(day.dominantMood) : null;
                 return (
@@ -369,18 +369,18 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
                     key={day.date}
                     className="py-3 first:pt-1 last:pb-1 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
-                    <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-100">
+                    <div className="flex items-center gap-2 font-bold text-[#0E0E12] dark:text-white">
                       <span>{formatReadableDate(day.date, language)}</span>
                       {domMeta && (
                         <span
-                          className="px-2 py-0.5 rounded text-[11px] font-semibold text-white"
+                          className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white"
                           style={{ backgroundColor: domMeta.colorHex }}
                         >
                           {isEn ? domMeta.labelEn : domMeta.labelUr}
                         </span>
                       )}
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-3 tabular-nums">
+                    <div className="text-[#525260] dark:text-white/65 flex flex-wrap items-center gap-3 tabular-nums">
                       <span>
                         {isEn ? 'Moods' : 'موڈ'}: {day.moodCount}
                       </span>

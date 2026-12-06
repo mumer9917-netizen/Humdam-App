@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import pkg from '../../package.json';
 import {
+  ACCENT_PALETTES,
   DISABILITY_CATEGORIES,
   ENGLISH_FONT_OPTIONS,
   FRIENDLY_OFFLINE_NOTIFICATIONS,
@@ -337,15 +338,15 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         />
       )}
 
-      {/* 1. Theme Mode, Language & Typography */}
+      {/* 1. Theme Mode, Optical Glass Preset, Language & Typography */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Theme Mode */}
           <div className="space-y-2">
-            <span className="block text-sm font-bold text-slate-900 dark:text-slate-50">
+            <span className="block text-sm font-bold text-[#0E0E12] dark:text-white">
               {language === 'en' ? 'Theme Mode' : 'تھیم موڈ'}
             </span>
-            <div className="p-2 rounded-2xl bg-[#F4F5F8] dark:bg-[#21252F] grid grid-cols-3 gap-2">
+            <div className="p-1.5 rounded-full lg-pill-group grid grid-cols-3 gap-1.5">
               {(
                 [
                   { id: 'light', en: 'Light', ur: 'لائٹ' },
@@ -357,10 +358,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdatePreferences({ theme: opt.id })}
-                  className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out whitespace-nowrap ${
+                  className={`min-h-[38px] px-3 rounded-full text-xs font-semibold transition-all duration-150 ease-out whitespace-nowrap ${
                     preferences.theme === opt.id
-                      ? 'bg-[#1E293B] text-white'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#181B22]'
+                      ? 'humdam-accent-btn'
+                      : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                   }`}
                 >
                   {language === 'en' ? opt.en : opt.ur}
@@ -371,10 +372,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
           {/* Language Mode */}
           <div className="space-y-2">
-            <span className="block text-sm font-bold text-slate-900 dark:text-slate-50">
+            <span className="block text-sm font-bold text-[#0E0E12] dark:text-white">
               {language === 'en' ? 'Display Language' : 'زبان'}
             </span>
-            <div className="p-2 rounded-2xl bg-[#F4F5F8] dark:bg-[#21252F] grid grid-cols-2 gap-2">
+            <div className="p-1.5 rounded-full lg-pill-group grid grid-cols-2 gap-1.5">
               {(
                 [
                   { id: 'en', label: 'English' },
@@ -385,10 +386,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdatePreferences({ language: opt.id })}
-                  className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out whitespace-nowrap ${
+                  className={`min-h-[38px] px-3 rounded-full text-xs font-semibold transition-all duration-150 ease-out whitespace-nowrap ${
                     preferences.language === opt.id
-                      ? 'bg-[#1E293B] text-white'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#181B22]'
+                      ? 'humdam-accent-btn'
+                      : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                   } ${opt.id === 'ur' ? 'font-urdu' : ''}`}
                 >
                   {opt.label}
@@ -398,9 +399,53 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           </div>
         </div>
 
+        {/* Optical Glass Preset Selector */}
+        <div className="space-y-2.5 pt-4 border-t border-black/10 dark:border-white/12">
+          <div className="flex items-center justify-between gap-2">
+            <span className="block text-sm font-bold text-[#0E0E12] dark:text-white">
+              {language === 'en' ? 'Optical Glass Preset' : 'مائع شیشہ رنگ تھیم'}
+            </span>
+            <span className="text-[11px] font-semibold text-[#525260] dark:text-white/60">
+              {language === 'en' ? '6 Optical Palettes' : '6 خصوصی رنگ'}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {ACCENT_PALETTES.map((pal) => {
+              const active = preferences.accentPalette === pal.id;
+              return (
+                <button
+                  key={pal.id}
+                  type="button"
+                  onClick={() => onUpdatePreferences({ accentPalette: pal.id })}
+                  aria-pressed={active}
+                  className={`min-h-[54px] px-3 py-2.5 rounded-2xl text-start transition-all duration-150 ease-out flex items-center justify-between gap-2.5 ${
+                    active
+                      ? 'humdam-accent-btn'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className="h-6 w-6 rounded-full shrink-0 border border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_2px_8px_rgba(0,0,0,0.2)]"
+                      style={{
+                        background: `linear-gradient(145deg, ${pal.sparkHex} 0%, ${pal.swatchHex} 55%, ${pal.darkSwatchHex} 100%)`,
+                      }}
+                    />
+                    <span className={`text-xs font-bold truncate ${language === 'ur' ? 'font-urdu' : ''}`}>
+                      {language === 'en' ? pal.nameEn : pal.nameUr}
+                    </span>
+                  </div>
+                  {active && <Check className="h-4 w-4 shrink-0" strokeWidth={2} />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* English Typography Selector */}
-        <div className="space-y-2.5 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-50">
+        <div className="space-y-2.5 pt-4 border-t border-black/10 dark:border-white/12">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#0E0E12] dark:text-white">
             <Type className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
             <span>
               {language === 'en' ? 'English Typography Style' : 'انگریزی لکھائی کا انداز'}
@@ -414,17 +459,17 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => onUpdatePreferences({ englishFont: opt.id })}
-                  className={`min-h-[54px] p-3.5 rounded-lg text-start transition-colors duration-150 ease-out flex items-center justify-between gap-2 ${
+                  className={`min-h-[54px] p-3.5 rounded-2xl text-start transition-all duration-150 ease-out flex items-center justify-between gap-2 ${
                     active
-                      ? 'bg-[#1E293B] text-white'
-                      : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-900 dark:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                      ? 'humdam-accent-btn'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                   }`}
                 >
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold">
                       {language === 'en' ? opt.nameEn : opt.nameUr}
                     </div>
-                    <div className={`text-[11px] ${active ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>
+                    <div className={`text-[11px] ${active ? 'text-white/80' : 'text-[#525260] dark:text-white/65'}`}>
                       {opt.sample}
                     </div>
                   </div>
@@ -436,9 +481,9 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         </div>
 
         {/* Adjustable Font Size & Accessibility Switches */}
-        <div className="space-y-4 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
+        <div className="space-y-4 pt-4 border-t border-black/10 dark:border-white/12">
           <div className="space-y-2">
-            <span className="block text-sm font-bold text-slate-900 dark:text-slate-50">
+            <span className="block text-sm font-bold text-[#0E0E12] dark:text-white">
               {language === 'en' ? 'Reading Text Size' : 'لکھائی کا سائز'}
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -449,10 +494,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     key={tier.scale}
                     type="button"
                     onClick={() => onUpdatePreferences({ fontScale: tier.scale })}
-                    className={`min-h-[42px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+                    className={`min-h-[42px] px-3 rounded-full text-xs font-semibold transition-all duration-150 ease-out ${
                       active
                         ? 'humdam-accent-btn'
-                        : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                     }`}
                   >
                     {language === 'en' ? tier.en : tier.ur}
@@ -462,15 +507,15 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
             </div>
           </div>
 
-          <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34] pt-2">
+          <div className="divide-y divide-black/10 dark:divide-white/12 pt-2">
             <div className="py-3 flex items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 min-w-0">
                 <Eye className="h-4 w-4 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div className="space-y-0.5">
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <p className="text-xs sm:text-sm font-bold text-[#0E0E12] dark:text-white">
                     {language === 'en' ? 'High Contrast Borders' : 'زیادہ واضح بارڈرز'}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#525260] dark:text-white/65">
                     {language === 'en'
                       ? 'Stronger card edges and crisp focus outlines.'
                       : 'زیادہ گہرے کنارے اور واضح فریم۔'}
@@ -488,10 +533,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               <div className="flex items-start gap-2.5 min-w-0">
                 <Activity className="h-4 w-4 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div className="space-y-0.5">
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <p className="text-xs sm:text-sm font-bold text-[#0E0E12] dark:text-white">
                     {language === 'en' ? 'Reduced Motion' : 'کم حرکت (اسکرین سکون)'}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#525260] dark:text-white/65">
                     {language === 'en'
                       ? 'Disable screen transition effects.'
                       : 'اسکرین کی حرکت اور ٹرانزیشن بند کریں۔'}
@@ -511,7 +556,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* 2. Category Switcher, Name & Privacy PIN */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-5">
         <div className="space-y-2.5">
-          <span className="block text-sm font-bold text-slate-900 dark:text-slate-50">
+          <span className="block text-sm font-bold text-[#0E0E12] dark:text-white">
             <BiText
               language={language}
               en="Personal Accessibility Profile (Switch Anytime)"
@@ -526,10 +571,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => toggleDisabilityCategory(cat.id)}
-                  className={`min-h-[46px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-colors duration-150 ease-out ${
+                  className={`min-h-[46px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-150 ease-out ${
                     active
                       ? 'humdam-accent-btn'
-                      : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                   }`}
                 >
                   <span>{language === 'en' ? cat.titleEn : cat.titleUr}</span>
@@ -542,13 +587,13 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
         <form
           onSubmit={handleSaveNameAndPin}
-          className="space-y-4 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]"
+          className="space-y-4 pt-4 border-t border-black/10 dark:border-white/12"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label
                 htmlFor="settings-name"
-                className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+                className="block text-sm font-semibold text-[#0E0E12] dark:text-white"
               >
                 {language === 'en' ? 'Preferred Name' : 'آپ کا نام'}
               </label>
@@ -557,13 +602,13 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 type="text"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-400"
+                className="w-full min-h-[44px] px-3.5 rounded-2xl lg-input text-sm"
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center gap-1.5">
                   <Lock className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                   <span>{language === 'en' ? '4-Digit PIN Lock' : '4 ہندسوں کا پن لاک'}</span>
                 </span>
@@ -572,7 +617,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     <button
                       type="button"
                       onClick={onLockNow}
-                      className="min-h-[34px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+                      className="min-h-[34px] px-3 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                     >
                       {language === 'en' ? 'Lock Now' : 'لاک کریں'}
                     </button>
@@ -603,7 +648,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                         ? 'Enter 4-digit PIN'
                         : '4 ہندسوں کا پن درج کریں'
                     }
-                    className="w-full min-h-[44px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm tracking-[0.2em] tabular-nums text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[44px] px-3.5 rounded-2xl lg-input text-sm tracking-[0.2em] tabular-nums"
                   />
                   {hasConfiguredPin(preferences) && (
                     <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
@@ -620,7 +665,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <div className="flex justify-end">
             <button
               type="submit"
-              className="min-h-[44px] px-5 rounded-lg humdam-accent-btn text-sm font-semibold"
+              className="min-h-[44px] px-5 rounded-full humdam-accent-btn text-sm font-semibold"
             >
               {language === 'en' ? 'Save Profile & PIN' : 'تبدیلیاں اور پن محفوظ کریں'}
             </button>
@@ -629,17 +674,17 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
         {/* Offline PIN Recovery Setup */}
         {preferences.pinEnabled && (
-          <div className="space-y-4 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
+          <div className="space-y-4 pt-4 border-t border-black/10 dark:border-white/12">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldQuestion className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-50">
+                <h3 className="text-sm font-bold text-[#0E0E12] dark:text-white">
                   {language === 'en'
                     ? 'Offline PIN Recovery Setup'
                     : 'آف لائن پن بحالی کی ترتیب'}
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-[#525260] dark:text-white/65">
                 {hasRecoveryConfigured(preferences)
                   ? language === 'en'
                     ? 'Configured'
@@ -660,7 +705,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     ? 'Security Question (e.g. Childhood friend?)'
                     : 'حفاظتی سوال (مثلاً: بچپن کے دوست کا نام؟)'
                 }
-                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-xs sm:text-sm"
               />
               <input
                 type="text"
@@ -675,7 +720,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     ? 'Secret recovery answer...'
                     : 'خفیہ جواب درج کریں...'
                 }
-                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-xs sm:text-sm"
               />
             </div>
 
@@ -683,7 +728,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               <button
                 type="button"
                 onClick={handleSaveRecoveryQuestion}
-                className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold"
+                className="min-h-[40px] px-4 rounded-full humdam-accent-btn text-xs font-semibold"
               >
                 {language === 'en' ? 'Save Security Question' : 'حفاظتی سوال محفوظ کریں'}
               </button>
@@ -691,7 +736,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               <button
                 type="button"
                 onClick={handleGenerateRecoveryKey}
-                className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+                className="min-h-[40px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white flex items-center gap-1.5 transition-colors duration-150 ease-out"
               >
                 <KeyRound className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
                 <span>
@@ -714,7 +759,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <MessageSquareHeart className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
               <BiText
                 language={language}
                 en="Smart Offline Companion Style"
@@ -726,7 +771,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <button
             type="button"
             onClick={onOpenConversationHistory}
-            className="min-h-[38px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white flex items-center gap-1.5 transition-colors duration-150 ease-out"
           >
             <History className="h-4 w-4" strokeWidth={1.75} />
             <span>
@@ -745,10 +790,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 key={style.id}
                 type="button"
                 onClick={() => onUpdatePreferences({ conversationStyle: style.id })}
-                className={`min-h-[68px] p-3.5 rounded-lg text-start transition-colors duration-150 ease-out space-y-1 ${
+                className={`min-h-[68px] p-3.5 rounded-2xl text-start transition-all duration-150 ease-out space-y-1 ${
                   active
-                    ? 'bg-[#1E293B] text-white'
-                    : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-900 dark:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                    ? 'humdam-accent-btn'
+                    : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -759,7 +804,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 </div>
                 <p
                   className={`text-[11px] leading-snug ${
-                    active ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
+                    active ? 'text-white/80' : 'text-[#525260] dark:text-white/65'
                   }`}
                 >
                   {language === 'en' ? style.descEn : style.descUr}
@@ -775,7 +820,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Bell className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
               <BiText
                 language={language}
                 en="Daily Check-In Notifications & Care Reminders"
@@ -787,15 +832,15 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <button
             type="button"
             onClick={() => onPreviewNotification('checkin')}
-            className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[36px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
           >
             {language === 'en' ? 'Preview Check-In' : 'چیک ان دیکھیں'}
           </button>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl liquid-glass-inset flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
+            <p className="text-xs font-bold text-[#0E0E12] dark:text-white">
               {browserNotifPermission === 'granted'
                 ? language === 'en'
                   ? 'Notification Permission: Allowed'
@@ -812,7 +857,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 ? 'Notification Permission: Using In-App Banner Mode'
                 : 'نوٹیفکیشن: ایپ کے اندر یاددہانی دستیاب ہے'}
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-[#525260] dark:text-white/65">
               {language === 'en'
                 ? 'On Android, Humdam shows exact Android Notification Settings status and respects Quiet Hours.'
                 : 'اینڈرائیڈ فون میں ہمدم سسٹم کی اصل نوٹیفکیشن اجازت چیک کرتا ہے اور خاموش اوقات کا خیال رکھتا ہے۔'}
@@ -827,7 +872,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   setBrowserNotifPermission(res);
                 }
               }}
-              className="min-h-[38px] px-3.5 rounded-lg humdam-accent-btn text-xs font-semibold"
+              className="min-h-[38px] px-3.5 rounded-full humdam-accent-btn text-xs font-semibold"
             >
               {language === 'en' ? 'Allow Notifications' : 'اجازت دیں'}
             </button>
@@ -835,13 +880,13 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         </div>
 
         {/* Master Check-In Schedule & 4 Periods */}
-        <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] space-y-3">
+        <div className="pt-4 border-t border-black/10 dark:border-white/12 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-0.5">
-              <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <p className="text-sm font-bold text-[#0E0E12] dark:text-white">
                 {language === 'en' ? 'Daily Check-In Schedule' : 'روزمرہ حال احوال کا وقت'}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#525260] dark:text-white/65">
                 {language === 'en'
                   ? 'Customize Morning, Afternoon, Evening & Night greetings.'
                   : 'صبح، دوپہر، شام اور رات کی پیاری باتوں کا وقت خود طے کریں۔'}
@@ -852,10 +897,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               onClick={() =>
                 onUpdatePreferences({ checkInsEnabled: !preferences.checkInsEnabled })
               }
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-semibold transition-all duration-150 ease-out ${
                 preferences.checkInsEnabled
                   ? 'humdam-accent-btn'
-                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-300'
+                  : 'liquid-glass-inset text-[#525260] dark:text-white/75'
               }`}
             >
               {preferences.checkInsEnabled
@@ -902,19 +947,19 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               return (
                 <div
                   key={slot.keyEnabled}
-                  className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-2"
+                  className="p-3 rounded-2xl liquid-glass-inset space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                    <span className="text-xs font-bold text-[#0E0E12] dark:text-white">
                       {language === 'en' ? slot.en : slot.ur}
                     </span>
                     <button
                       type="button"
                       onClick={() => onUpdatePreferences({ [slot.keyEnabled]: !enabled })}
-                      className={`min-h-[26px] px-2.5 rounded-lg text-[11px] font-semibold transition-colors duration-150 ease-out ${
+                      className={`min-h-[26px] px-2.5 rounded-full text-[11px] font-semibold transition-all duration-150 ease-out ${
                         enabled
                           ? 'humdam-accent-btn'
-                          : 'bg-white dark:bg-[#181B22] text-slate-600 dark:text-slate-300'
+                          : 'liquid-glass-inset text-[#525260] dark:text-white/75'
                       }`}
                     >
                       {enabled
@@ -931,7 +976,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     dir="ltr"
                     value={timeValue}
                     onChange={(e) => onUpdatePreferences({ [slot.keyTime]: e.target.value })}
-                    className="w-full min-h-[36px] px-2.5 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold tabular-nums text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[36px] px-2.5 rounded-xl lg-input text-xs font-semibold tabular-nums"
                   />
                 </div>
               );
@@ -940,15 +985,15 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         </div>
 
         {/* Quiet Hours */}
-        <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262A34] space-y-3">
+        <div className="pt-4 border-t border-black/10 dark:border-white/12 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MoonStar className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
               <div className="space-y-0.5">
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-bold text-[#0E0E12] dark:text-white">
                   {language === 'en' ? 'Quiet Hours' : 'خاموش اوقات (آرام کا وقت)'}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#525260] dark:text-white/65">
                   {language === 'en'
                     ? 'Silence non-essential reminders during rest hours.'
                     : 'آرام کے اوقات میں غیر ضروری یاددہانیاں خودکار روک دی جائیں گی۔'}
@@ -960,10 +1005,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               onClick={() =>
                 onUpdatePreferences({ quietHoursEnabled: !preferences.quietHoursEnabled })
               }
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-semibold transition-all duration-150 ease-out ${
                 preferences.quietHoursEnabled
                   ? 'humdam-accent-btn'
-                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-300'
+                  : 'liquid-glass-inset text-[#525260] dark:text-white/75'
               }`}
             >
               {preferences.quietHoursEnabled
@@ -978,31 +1023,31 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
           {preferences.quietHoursEnabled && (
             <div className="grid grid-cols-2 gap-3">
-              <label className="space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="space-y-1 text-xs font-semibold text-[#525260] dark:text-white/75">
                 <span>{language === 'en' ? 'Starts At' : 'شروع وقت'}</span>
                 <input
                   type="time"
                   dir="ltr"
                   value={preferences.quietHoursStart}
                   onChange={(e) => onUpdatePreferences({ quietHoursStart: e.target.value })}
-                  className="w-full min-h-[38px] px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold tabular-nums text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[38px] px-3 rounded-xl lg-input text-xs font-semibold tabular-nums"
                 />
               </label>
-              <label className="space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="space-y-1 text-xs font-semibold text-[#525260] dark:text-white/75">
                 <span>{language === 'en' ? 'Ends At' : 'اختتام وقت'}</span>
                 <input
                   type="time"
                   dir="ltr"
                   value={preferences.quietHoursEnd}
                   onChange={(e) => onUpdatePreferences({ quietHoursEnd: e.target.value })}
-                  className="w-full min-h-[38px] px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold tabular-nums text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[38px] px-3 rounded-xl lg-input text-xs font-semibold tabular-nums"
                 />
               </label>
             </div>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 border-t border-[#E5E7EB] dark:border-[#262A34]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 border-t border-black/10 dark:border-white/12">
           {FRIENDLY_OFFLINE_NOTIFICATIONS.map((item) => {
             const isEnabled =
               item.type === 'water'
@@ -1024,7 +1069,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
             return (
               <div
                 key={item.type}
-                className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex flex-col justify-between gap-3"
+                className="p-3.5 rounded-2xl liquid-glass-inset flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
@@ -1034,10 +1079,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                     <button
                       type="button"
                       onClick={toggle}
-                      className={`min-h-[28px] px-2.5 rounded-lg text-[11px] font-semibold transition-colors duration-150 ease-out ${
+                      className={`min-h-[28px] px-2.5 rounded-full text-[11px] font-semibold transition-all duration-150 ease-out ${
                         isEnabled
                           ? 'humdam-accent-btn'
-                          : 'bg-white dark:bg-[#181B22] text-slate-600 dark:text-slate-300'
+                          : 'liquid-glass-inset text-[#525260] dark:text-white/75'
                       }`}
                     >
                       {isEnabled
@@ -1049,7 +1094,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                         : 'بند'}
                     </button>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
                     {language === 'en' ? item.bodyEn : item.bodyUr}
                   </p>
                 </div>
@@ -1057,7 +1102,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onPreviewNotification(item.type)}
-                  className="min-h-[36px] px-3 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#262A34] transition-colors duration-150 ease-out"
+                  className="min-h-[36px] px-3 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   {language === 'en' ? 'Test Reminder' : 'یاددہانی دیکھیں'}
                 </button>
@@ -1091,7 +1136,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
             type="button"
             disabled={isBackupBusy}
             onClick={handleExportBackup}
-            className="min-h-[44px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 disabled:opacity-50"
+            className="min-h-[44px] px-4 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 disabled:opacity-50"
           >
             <Download className="h-4 w-4" strokeWidth={1.75} />
             <span>
@@ -1110,7 +1155,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
             type="button"
             disabled={isBackupBusy}
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[44px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out disabled:opacity-50"
+            className="min-h-[44px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors duration-150 ease-out disabled:opacity-50"
           >
             <Upload className="h-4 w-4" strokeWidth={1.75} />
             <span>
@@ -1134,7 +1179,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 <span>{language === 'en' ? 'About Hamdam' : 'ہمدم کے بارے میں'}</span>
               </div>
               <h2
-                className={`text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 ${
+                className={`text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white ${
                   language === 'ur' ? 'font-urdu text-lg' : ''
                 }`}
               >
@@ -1145,19 +1190,19 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
           <span
             dir="ltr"
-            className="px-3 py-1 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-bold tabular-nums text-slate-800 dark:text-slate-200"
+            className="px-3 py-1 rounded-full liquid-glass-inset text-xs font-bold tabular-nums text-[#0E0E12] dark:text-white"
           >
             {language === 'en' ? `Version ${pkg.version}` : `ورژن ${pkg.version}`}
           </span>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
           {language === 'en'
             ? 'Humdam is an offline-first personal companion with daily reflection prompts, adaptive exercises, Mood Tracker, Daily Timeline, Smart Voice Diary, Weekly Reports, Time Capsule, and Trusted Contacts — stored privately on your device.'
             : 'ہمدم ایک مکمل آف لائن ذاتی ساتھی ہے جس میں روزانہ کے اقوال، آسان ورزشیں، موڈ ٹریکر، ٹائم لائن، صوتی ڈائری، ہفتہ وار رپورٹ، ٹائم کیپسول اور قابلِ اعتماد رابطے شامل ہیں — تمام ڈیٹا صرف آپ کے ڈیوائس میں محفوظ رہتا ہے۔'}
         </p>
 
-        <div className="pt-3 border-t border-[#E5E7EB] dark:border-[#262A34] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+        <div className="pt-3 border-t border-black/10 dark:border-white/12 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#0E0E12] dark:text-white">
           <span className="font-semibold">
             {language === 'en'
               ? 'Created by: Muhammad Aliyaan Umar'
@@ -1177,7 +1222,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* 7. Legal, Privacy & Features Links */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-50">
+          <div className="flex items-center gap-2 text-base font-bold text-[#0E0E12] dark:text-white">
             <Shield className="h-5 w-5 humdam-accent-text shrink-0" strokeWidth={1.75} />
             <h2>
               {language === 'en'
@@ -1185,7 +1230,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 : 'قانونی معلومات، پرائیویسی اور خصوصیات'}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
             {language === 'en'
               ? 'Read clear terms, our zero-internet Privacy Policy, and the full offline feature guide.'
               : 'شرائط و ضوابط، آف لائن پرائیویسی پالیسی اور تمام خصوصیات کی مکمل فہرست کسی بھی وقت پڑھیں۔'}
@@ -1196,7 +1241,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenLegalSection('terms')}
-            className="min-h-[46px] px-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center justify-center gap-2 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] transition-colors duration-150 ease-out"
+            className="min-h-[46px] px-4 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center justify-center gap-2 transition-colors duration-150 ease-out"
           >
             <Gavel className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
             <span>{language === 'en' ? 'Terms & Conditions' : 'شرائط و ضوابط'}</span>
@@ -1204,7 +1249,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenLegalSection('privacy')}
-            className="min-h-[46px] px-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center justify-center gap-2 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] transition-colors duration-150 ease-out"
+            className="min-h-[46px] px-4 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center justify-center gap-2 transition-colors duration-150 ease-out"
           >
             <FileText className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
             <span>{language === 'en' ? 'Privacy Policy' : 'پرائیویسی پالیسی'}</span>
@@ -1212,7 +1257,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenLegalSection('features')}
-            className="min-h-[46px] px-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center justify-center gap-2 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] transition-colors duration-150 ease-out"
+            className="min-h-[46px] px-4 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center justify-center gap-2 transition-colors duration-150 ease-out"
           >
             <ListChecks className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
             <span>{language === 'en' ? 'App Features' : 'ایپ کی خصوصیات'}</span>
@@ -1223,10 +1268,10 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* 8. Reset App Section */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+          <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
             <BiText language={language} en="Reset App" ur="ایپ ری سیٹ کریں" />
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
             <BiText
               language={language}
               en="Restart onboarding & category setup, or clear all local device data cleanly."
@@ -1238,7 +1283,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
         <button
           type="button"
           onClick={() => setResetDialogStep(1)}
-          className="min-h-[44px] px-4 rounded-lg bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-rose-100 dark:hover:bg-rose-950/55 transition-colors duration-150 ease-out"
+          className="min-h-[44px] px-4 rounded-full bg-rose-500/12 dark:bg-rose-500/18 border border-rose-500/35 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-rose-500/20 transition-colors duration-150 ease-out"
         >
           <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
           <span>{language === 'en' ? 'Reset App' : 'ایپ ری سیٹ کریں'}</span>
@@ -1248,7 +1293,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* 2-Step Reset Confirmation Dialog */}
       {resetDialogStep > 0 && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setResetDialogStep(0)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md">
@@ -1256,7 +1301,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               <div className="flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+                  <h3 className="text-lg font-bold text-[#0E0E12] dark:text-white">
                     {resetDialogStep === 1
                       ? language === 'en'
                         ? 'Step 1 of 2: Choose Reset Type'
@@ -1265,7 +1310,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                       ? 'Step 2 of 2: Final Confirmation'
                       : 'مرحلہ 2 / 2: حتمی تصدیق'}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75">
                     {resetDialogStep === 1
                       ? language === 'en'
                         ? 'Would you like to revisit setup & category selection, or clear all local data?'
@@ -1289,7 +1334,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                       setResetMode('onboarding');
                       setResetDialogStep(2);
                     }}
-                    className="w-full min-h-[46px] px-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37] transition-colors duration-150 ease-out"
+                    className="w-full min-h-[46px] px-4 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                   >
                     {language === 'en'
                       ? 'Reset Onboarding & Category Only (Keep Diary & Letters)'
@@ -1301,7 +1346,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                       setResetMode('wipe');
                       setResetDialogStep(2);
                     }}
-                    className="w-full min-h-[46px] px-4 rounded-lg bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 text-start text-xs sm:text-sm font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950/55 transition-colors duration-150 ease-out"
+                    className="w-full min-h-[46px] px-4 rounded-2xl bg-rose-500/12 dark:bg-rose-500/18 border border-rose-500/35 text-start text-xs sm:text-sm font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors duration-150 ease-out"
                   >
                     {language === 'en'
                       ? 'Clear All Local Data & Full Reset'
@@ -1313,7 +1358,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setResetDialogStep(1)}
-                    className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    className="min-h-[40px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white"
                   >
                     {language === 'en' ? 'Go Back' : 'واپس'}
                   </button>
@@ -1327,7 +1372,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                         await onFullResetApp();
                       }
                     }}
-                    className="min-h-[40px] px-4 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition-colors duration-150 ease-out"
+                    className="min-h-[40px] px-4 rounded-full bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition-colors duration-150 ease-out"
                   >
                     {language === 'en' ? 'Confirm Reset' : 'ری سیٹ کی تصدیق کریں'}
                   </button>
@@ -1339,7 +1384,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setResetDialogStep(0)}
-                    className="min-h-[38px] px-4 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400"
+                    className="min-h-[38px] px-4 rounded-full text-xs font-medium text-[#525260] dark:text-white/65"
                   >
                     {language === 'en' ? 'Cancel' : 'منسوخ'}
                   </button>
@@ -1353,17 +1398,17 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* One-Time Generated Recovery Key Modal */}
       {generatedRecoveryKey && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setGeneratedRecoveryKey(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md">
             <LiquidGlassCard className="p-6 space-y-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+                  <h3 className="text-lg font-bold text-[#0E0E12] dark:text-white">
                     {language === 'en' ? 'Save Your Recovery Key' : 'اپنی ریکوری کلید محفوظ کریں'}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75">
                     {language === 'en'
                       ? 'Write this key down safely. Only a salted hash is stored on your device, so it cannot be viewed again after closing.'
                       : 'یہ کلید محفوظ جگہ لکھ لیں۔ ڈیوائس پر صرف خفیہ ہیش محفوظ رہتا ہے۔'}
@@ -1373,7 +1418,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   type="button"
                   onClick={() => setGeneratedRecoveryKey(null)}
                   aria-label="Close"
-                  className="min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-[#21252F]"
+                  className="min-h-[36px] min-w-[36px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -1381,7 +1426,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
 
               <div
                 dir="ltr"
-                className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-center font-mono text-2xl font-bold tracking-widest text-slate-900 dark:text-slate-100 select-all"
+                className="p-4 rounded-2xl liquid-glass-inset text-center font-mono text-2xl font-bold tracking-widest text-[#0E0E12] dark:text-white select-all"
               >
                 {generatedRecoveryKey}
               </div>
@@ -1397,7 +1442,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                       setCopiedRecoveryKey(false);
                     }
                   }}
-                  className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1.5 text-slate-800 dark:text-slate-200"
+                  className="min-h-[40px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1.5 text-[#0E0E12] dark:text-white"
                 >
                   {copiedRecoveryKey ? (
                     <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
@@ -1417,7 +1462,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setGeneratedRecoveryKey(null)}
-                  className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold"
+                  className="min-h-[40px] px-4 rounded-full humdam-accent-btn text-xs font-semibold"
                 >
                   {language === 'en' ? 'Done' : 'مکمل'}
                 </button>
@@ -1430,16 +1475,16 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
       {/* Backup Preview Summary & Merge/Replace Restore Modal */}
       {pendingBackupPreview && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => !isBackupBusy && setPendingBackupPreview(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md">
             <LiquidGlassCard className="p-6 space-y-4">
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+                <h3 className="text-lg font-bold text-[#0E0E12] dark:text-white">
                   {language === 'en' ? 'Backup Summary & Restore' : 'بیک اپ کی تفصیل اور بحالی'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#525260] dark:text-white/65">
                   {language === 'en'
                     ? `Schema v${pendingBackupPreview.schemaVersion} · Review contents before restoring:`
                     : `بیک اپ v${pendingBackupPreview.schemaVersion} · بحال کرنے سے پہلے تفصیل دیکھیں:`}
@@ -1447,59 +1492,59 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Diary Entries' : 'ڈائری تحریریں'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.diaryCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Time Capsules' : 'ٹائم کیپسول'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.capsuleCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Voice Notes' : 'صوتی نوٹس'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.voiceNotesCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Conversations' : 'گفتگو ہسٹری'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.conversationCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Mood Check-Ins' : 'موڈ اندراج'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.moodEntriesCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                  <div className="text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-2xl liquid-glass-inset space-y-0.5">
+                  <div className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Timeline Events' : 'ٹائم لائن'}
                   </div>
-                  <div className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <div className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.timelineEventsCount}
                   </div>
                 </div>
-                <div className="col-span-2 p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">
+                <div className="col-span-2 p-3 rounded-2xl liquid-glass-inset flex items-center justify-between">
+                  <span className="text-[#525260] dark:text-white/65">
                     {language === 'en' ? 'Trusted Contacts' : 'قابلِ اعتماد رابطے'}
                   </span>
-                  <span className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <span className="text-base font-bold text-[#0E0E12] dark:text-white tabular-nums">
                     {pendingBackupPreview.trustedContactsCount}
                   </span>
                 </div>
@@ -1510,7 +1555,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   type="button"
                   disabled={isBackupBusy}
                   onClick={() => handleConfirmBackupRestore(true)}
-                  className="w-full min-h-[44px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold"
+                  className="w-full min-h-[44px] px-4 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold"
                 >
                   {language === 'en'
                     ? 'Merge with Existing Data (Recommended)'
@@ -1520,7 +1565,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   type="button"
                   disabled={isBackupBusy}
                   onClick={() => handleConfirmBackupRestore(false)}
-                  className="w-full min-h-[44px] px-4 rounded-lg bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold"
+                  className="w-full min-h-[44px] px-4 rounded-full bg-rose-500/12 dark:bg-rose-500/18 border border-rose-500/35 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold"
                 >
                   {language === 'en'
                     ? 'Replace Current Device Data'
@@ -1530,7 +1575,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   type="button"
                   disabled={isBackupBusy}
                   onClick={() => setPendingBackupPreview(null)}
-                  className="w-full min-h-[38px] rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400"
+                  className="w-full min-h-[38px] rounded-full text-xs font-medium text-[#525260] dark:text-white/65"
                 >
                   {language === 'en' ? 'Cancel' : 'منسوخ'}
                 </button>

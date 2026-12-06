@@ -80,14 +80,14 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
               : `ہمدم v${pkg.version} — ورژن ڈاؤن لوڈ`}
           </span>
         </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50">
+        <h2 className="text-lg sm:text-xl font-bold text-[#0E0E12] dark:text-white">
           <BiText
             language={language}
             ur="پریویو سے براہِ راست ایپ ورژن ڈاؤن لوڈ کریں"
             en="Download App Versions Directly from Preview"
           />
         </h2>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
           <BiText
             language={language}
             ur="اینڈرائیڈ APK-ریڈی پروجیکٹ، آف لائن پورٹیبل ویب ورژن یا مکمل JSON ڈیٹا فائلز ایک کلک میں حاصل کریں۔"
@@ -97,14 +97,14 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
       </div>
 
       {downloadNotice && (
-        <div className="px-4 py-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
+        <div className="px-4 py-3 rounded-2xl bg-emerald-500/14 border border-emerald-500/35 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>{downloadNotice}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex flex-col justify-between gap-4">
+        <div className="p-4 rounded-2xl liquid-glass-inset flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 humdam-accent-text font-bold text-sm">
               <Smartphone className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -112,7 +112,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
                 {language === 'en' ? 'Complete Source Project' : 'مکمل سورس کوڈ پروجیکٹ'}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
               <BiText
                 language={language}
                 ur="مکمل Kotlin Jetpack Compose + Room DB + GitHub Actions APK بلڈ + ویب پریویو سورس کوڈ ایک ہی زپ فائل (.zip) میں۔"
@@ -125,7 +125,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
             type="button"
             disabled={downloadingAndroid}
             onClick={handleDownloadAndroid}
-            className="min-h-[44px] w-full px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+            className="min-h-[44px] w-full px-4 rounded-full humdam-accent-btn text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60 whitespace-nowrap"
           >
             <FileArchive className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>
@@ -140,7 +140,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
           </button>
         </div>
 
-        <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex flex-col justify-between gap-4">
+        <div className="p-4 rounded-2xl liquid-glass-inset flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 humdam-accent-text font-bold text-sm">
               <Globe className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -148,7 +148,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
                 {language === 'en' ? 'Offline Web Version' : 'آف لائن ویب ورژن'}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
               <BiText
                 language={language}
                 ur="ایک فائل پر مشتمل آف لائن HTML ایپ—کسی بھی موبائل یا کمپیوٹر براؤزر میں انٹرنیٹ کے بغیر کھولیں۔"
@@ -160,7 +160,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
           <button
             type="button"
             onClick={handleDownloadPortableHtml}
-            className="min-h-[44px] w-full px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center justify-center gap-2"
+            className="min-h-[44px] w-full px-4 rounded-full humdam-accent-btn text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>
@@ -169,7 +169,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
           </button>
         </div>
 
-        <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] flex flex-col justify-between gap-4">
+        <div className="p-4 rounded-2xl liquid-glass-inset flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 humdam-accent-text font-bold text-sm">
               <FileCode2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -177,7 +177,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
                 {language === 'en' ? 'Offline JSON Bundle' : 'آف لائن ڈیٹا بنڈل'}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
               <BiText
                 language={language}
                 ur="100 پیغامات، 365 دن کی فہرست اور معذوری کی مشقوں کی تمام JSON فائلیں (.zip)۔"
@@ -190,7 +190,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
             type="button"
             disabled={downloadingAssets}
             onClick={handleDownloadAssets}
-            className="min-h-[44px] w-full px-4 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-[#262A34] transition-colors duration-150 ease-out"
+            className="min-h-[44px] w-full px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>
@@ -206,26 +206,26 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
         </div>
       </div>
 
-      <div className="pt-3 border-t border-[#E5E7EB] dark:border-[#262A34] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="pt-3 border-t border-black/10 dark:border-white/12 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => downloadSingleJsonAsset('quotes100')}
-            className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[36px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white font-medium whitespace-nowrap"
           >
             motivational_quotes_100.json
           </button>
           <button
             type="button"
             onClick={() => downloadSingleJsonAsset('quotes365')}
-            className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[36px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white font-medium whitespace-nowrap"
           >
             quotes_365.json
           </button>
           <button
             type="button"
             onClick={() => downloadSingleJsonAsset('exercises')}
-            className="min-h-[36px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[36px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white font-medium whitespace-nowrap"
           >
             exercises_by_disability.json
           </button>
@@ -235,7 +235,7 @@ export const VersionDownloadCenter: React.FC<VersionDownloadCenterProps> = ({
           <button
             type="button"
             onClick={onExportPersonalBackup}
-            className="min-h-[36px] px-3.5 rounded-lg humdam-accent-btn font-semibold"
+            className="min-h-[36px] px-4 rounded-full humdam-accent-btn font-semibold whitespace-nowrap"
           >
             {language === 'en' ? 'Export Personal Data' : 'ذاتی ڈیٹا بیک اپ'}
           </button>

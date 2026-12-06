@@ -191,15 +191,15 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label={isEn ? 'Back' : 'واپس'}
-            className="min-h-[42px] min-w-[42px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+            className="min-h-[42px] min-w-[42px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
           >
             <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} strokeWidth={1.75} />
           </button>
           <div className="space-y-0.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white">
               <BiText language={language} en="Daily Timeline" ur="روزانہ ٹائم لائن" />
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
               <BiText
                 language={language}
                 en="Chronological view merging moods, diary, exercises, and personal milestones."
@@ -221,7 +221,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
             );
             setShowForm((v) => !v);
           }}
-          className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+          className="min-h-[42px] px-4 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0"
         >
           {showForm ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Plus className="h-4 w-4" strokeWidth={1.75} />}
           <span>
@@ -251,7 +251,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
             type="button"
             onClick={() => setSelectedDate((d) => addDaysToDateKey(d, -1))}
             aria-label="Previous day"
-            className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap"
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             <span>{isEn ? 'Prev Day' : 'پچھلا دن'}</span>
@@ -263,13 +263,13 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
               value={selectedDate}
               onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
               dir="ltr"
-              className="min-h-[38px] px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100"
+              className="min-h-[38px] px-3.5 rounded-full lg-input text-xs sm:text-sm font-bold"
             />
             {selectedDate !== todayKey && (
               <button
                 type="button"
                 onClick={() => setSelectedDate(todayKey)}
-                className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text"
+                className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold humdam-accent-text whitespace-nowrap"
               >
                 {isEn ? 'Today' : 'آج'}
               </button>
@@ -280,7 +280,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
             type="button"
             onClick={() => setSelectedDate((d) => addDaysToDateKey(d, 1))}
             aria-label="Next day"
-            className="min-h-[38px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-150 ease-out"
+            className="min-h-[38px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap"
           >
             <span>{isEn ? 'Next Day' : 'اگلا دن'}</span>
             <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
@@ -302,10 +302,10 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                 filter === f.id
                   ? 'humdam-accent-btn'
-                  : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-700 dark:text-slate-300 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                  : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white/90'
               }`}
             >
               {isEn ? f.en : f.ur}
@@ -317,7 +317,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
       {/* Add / Edit Custom or Important Event Form */}
       {showForm && (
         <LiquidGlassCard className="p-5 sm:p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+          <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
             {editingEvent
               ? isEn
                 ? 'Edit Timeline Event'
@@ -335,7 +335,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={isEn ? 'Event title...' : 'واقعہ یا سرگرمی کا عنوان...'}
-                  className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-sm"
                 />
               </div>
               <input
@@ -343,7 +343,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
                 dir="ltr"
-                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-sm"
               />
             </div>
 
@@ -354,7 +354,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
               placeholder={
                 isEn ? 'Optional details or milestone note...' : 'اختیاری تفصیل یا نوٹ...'
               }
-              className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+              className="w-full p-3.5 rounded-2xl lg-input text-sm"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -362,10 +362,10 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setCategory('custom')}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+                  className={`min-h-[38px] px-4 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                     category === 'custom'
                       ? 'humdam-accent-btn'
-                      : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-300'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                   }`}
                 >
                   {isEn ? 'Personal Event' : 'ذاتی سرگرمی'}
@@ -373,10 +373,10 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setCategory('important')}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 ease-out ${
+                  className={`min-h-[38px] px-4 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all duration-150 ease-out ${
                     category === 'important'
                       ? 'humdam-accent-btn'
-                      : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-700 dark:text-slate-300'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                   }`}
                 >
                   <Star className="h-4 w-4" strokeWidth={1.75} />
@@ -386,7 +386,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
 
               <button
                 type="submit"
-                className="min-h-[42px] px-5 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold"
+                className="min-h-[42px] px-5 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
               >
                 {editingEvent
                   ? isEn
@@ -401,15 +401,15 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
         </LiquidGlassCard>
       )}
 
-      {/* Chronological Timeline List (Single Card with 1px dividers) */}
+      {/* Chronological Timeline List */}
       {visibleItems.length === 0 ? (
         <LiquidGlassCard className="p-8 text-center space-y-2">
-          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <p className="text-sm font-semibold text-[#0E0E12] dark:text-white">
             {isEn
               ? `No activities recorded for ${formatReadableDate(selectedDate, 'en')}`
               : `${formatReadableDate(selectedDate, 'ur')} کے لیے کوئی سرگرمی درج نہیں`}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-[#525260] dark:text-white/65">
             {isEn
               ? 'Moods, diary entries, completed exercises, and custom events appear here automatically in chronological order.'
               : 'موڈ، ڈائری، مکمل شدہ ورزشیں اور ذاتی واقعات خودکار طور پر یہاں وقت کی ترتیب سے نظر آئیں گے۔'}
@@ -417,7 +417,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
         </LiquidGlassCard>
       ) : (
         <LiquidGlassCard className="p-5 sm:p-6">
-          <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
+          <div className="divide-y divide-black/10 dark:divide-white/12">
             {visibleItems.map((item) => {
               const matchedCustom = item.isEditable
                 ? customEvents.find((e) => e.id === item.sourceId)
@@ -425,7 +425,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
               return (
                 <div key={item.id} className="py-3.5 first:pt-1 last:pb-1 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="min-h-[36px] min-w-[36px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="min-h-[36px] min-w-[36px] rounded-xl liquid-glass-inset flex items-center justify-center shrink-0 mt-0.5">
                       {renderIcon(item.type)}
                     </div>
                     <div className="space-y-1 min-w-0">
@@ -436,14 +436,14 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                         >
                           {formatEpochTime(item.timestamp)}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#21252F] text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                        <span className="px-2.5 py-0.5 rounded-full liquid-glass-inset text-[11px] font-semibold text-[#525260] dark:text-white/80">
                           {typeLabel(item.type)}
                         </span>
                       </div>
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0E0E12] dark:text-white">
                         {isEn ? item.titleEn : item.titleUr}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                         {isEn ? item.subtitleEn : item.subtitleUr}
                       </p>
                     </div>
@@ -458,14 +458,14 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                             onDeleteEvent(matchedCustom.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="min-h-[34px] px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold"
+                          className="min-h-[34px] px-3.5 rounded-full bg-rose-600 text-white text-xs font-semibold whitespace-nowrap"
                         >
                           {isEn ? 'Delete' : 'حذف'}
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold"
+                          className="min-h-[34px] px-3 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white whitespace-nowrap"
                         >
                           {isEn ? 'Cancel' : 'منسوخ'}
                         </button>
@@ -484,7 +484,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
                           aria-label="Edit event"
-                          className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] flex items-center justify-center transition-colors duration-150 ease-out"
+                          className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-[#0E0E12] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors duration-150 ease-out"
                         >
                           <Pencil className="h-4 w-4" strokeWidth={1.75} />
                         </button>
@@ -492,7 +492,7 @@ export const DailyTimelineView: React.FC<DailyTimelineViewProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(matchedCustom.id)}
                           aria-label="Delete event"
-                          className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/35 flex items-center justify-center transition-colors duration-150 ease-out"
+                          className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-rose-600 hover:bg-rose-500/12 flex items-center justify-center transition-colors duration-150 ease-out"
                         >
                           <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                         </button>

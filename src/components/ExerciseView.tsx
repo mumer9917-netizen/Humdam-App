@@ -168,14 +168,14 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 px-1">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-[#0E0E12] dark:text-white">
             <BiText
               language={language}
               en="Adaptive Wellness Exercises"
               ur="آسان اور محفوظ ورزشیں"
             />
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-[#525260] dark:text-white/70">
             <BiText
               language={language}
               en={`Tailored for ${timeSlot.titleEn} · Gentle, pain-free guided routines`}
@@ -200,8 +200,8 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
         />
       )}
 
-      {/* Category Switcher (16px outer / 8px padding -> 8px inner radius) */}
-      <LiquidGlassCard className="p-2">
+      {/* Category Switcher */}
+      <LiquidGlassCard className="p-2 rounded-[24px]">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {DISABILITY_CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
@@ -210,10 +210,10 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold text-center transition-colors duration-150 ease-out ${
+                className={`min-h-[42px] px-3 py-2 rounded-2xl text-xs font-semibold text-center transition-all duration-150 ease-out ${
                   active
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]'
+                    : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white/90'
                 }`}
               >
                 {language === 'en' ? cat.titleEn : cat.titleUr}
@@ -260,7 +260,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                   language !== 'en'
                 )
               }
-              className="min-h-[40px] px-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold humdam-accent-text flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+              className="min-h-[40px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold humdam-accent-text flex items-center gap-1.5 whitespace-nowrap"
             >
               <Volume2 className="h-4 w-4" strokeWidth={1.75} />
               <span>{language === 'en' ? 'Listen' : 'سنیں'}</span>
@@ -278,7 +278,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="8"
-                    className="text-slate-200 dark:text-slate-700"
+                    className="text-black/10 dark:text-white/15"
                   />
                   <circle
                     cx="55"
@@ -297,11 +297,11 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     className="transition-all duration-200 ease-out"
                   />
                 </svg>
-                <span className="absolute text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+                <span className="absolute text-2xl font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {remainingSeconds}s
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">
+              <p className="text-xs text-[#525260] dark:text-white/70 mt-2">
                 {isRunning
                   ? remainingSeconds <= 10
                     ? language === 'en'
@@ -324,13 +324,13 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     return (
                       <li
                         key={idx}
-                        className={`text-sm sm:text-base leading-relaxed rounded-lg px-2.5 py-1.5 transition-colors duration-150 ease-out ${
+                        className={`text-sm sm:text-base leading-relaxed rounded-xl px-3 py-2 transition-all duration-150 ease-out ${
                           isStepActive
-                            ? 'bg-[#1E293B] text-white font-semibold'
-                            : 'text-slate-800 dark:text-slate-100'
+                            ? 'humdam-accent-btn font-semibold'
+                            : 'text-[#0E0E12] dark:text-white/90'
                         }`}
                       >
-                        <span className={`font-bold tabular-nums me-2 ${isStepActive ? 'text-slate-200' : 'humdam-accent-text'}`}>
+                        <span className={`font-bold tabular-nums me-2 ${isStepActive ? 'text-white/90' : 'humdam-accent-text'}`}>
                           {idx + 1}.
                         </span>
                         <span>{stepText}</span>
@@ -340,7 +340,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                 </ol>
               </LiquidGlassInset>
 
-              <p className={`text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-[#E5E7EB] dark:border-[#262A34] ${language === 'ur' ? 'font-urdu text-sm' : ''}`}>
+              <p className={`text-xs text-[#525260] dark:text-white/70 pt-2.5 border-t border-black/10 dark:border-white/12 ${language === 'ur' ? 'font-urdu text-sm' : ''}`}>
                 {language === 'en'
                   ? (activeExercise.safety_note_en ?? activeExercise.safety_note_ur)
                   : activeExercise.safety_note_ur}
@@ -357,7 +357,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     setIsRunning((r) => !r);
                     if (isHearingSpeechMode) vibratePulse(false);
                   }}
-                  className="min-h-[42px] px-5 rounded-lg humdam-accent-btn text-sm font-semibold flex items-center gap-2"
+                  className="min-h-[42px] px-5 rounded-full humdam-accent-btn text-sm font-semibold flex items-center gap-2 whitespace-nowrap"
                 >
                   {isRunning ? (
                     <Pause className="h-4 w-4" strokeWidth={1.75} />
@@ -393,7 +393,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                           : 'مشق حفاظت سے روک دی گئی۔ جب آرام محسوس ہو دوبارہ شروع کریں۔',
                     });
                   }}
-                  className="min-h-[42px] px-4 rounded-lg bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-sm font-semibold flex items-center gap-1.5 transition-colors duration-150 ease-out"
+                  className="min-h-[42px] px-4 rounded-full bg-rose-500/12 border border-rose-500/35 text-rose-700 dark:text-rose-300 text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors duration-150 ease-out"
                 >
                   <Square className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? 'Stop' : 'روکیں'}</span>
@@ -406,7 +406,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     setStatusBanner(null);
                     setRemainingSeconds(activeExercise.duration_seconds);
                   }}
-                  className="min-h-[42px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 text-sm font-medium flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                  className="min-h-[42px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-sm font-medium flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? 'Reset' : 'دوبارہ'}</span>
@@ -419,7 +419,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     stopSpeaking();
                     setActiveExercise(null);
                   }}
-                  className="min-h-[42px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 text-sm font-medium flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                  className="min-h-[42px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white text-sm font-medium flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                   <span>{language === 'en' ? 'Close' : 'بند کریں'}</span>
@@ -447,7 +447,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                           className={
                             isTimeMatch
                               ? 'font-bold humdam-accent-text'
-                              : 'text-slate-500 dark:text-slate-400'
+                              : 'text-[#525260] dark:text-white/65'
                           }
                         >
                           <span className="tabular-nums">{ex.duration_seconds}s</span>
@@ -455,7 +455,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                           <span>{formatExerciseTimeSlot(ex.time_of_day, language)}</span>
                         </span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
                         <BiText language={language} ur={ex.title_ur} en={ex.title_en} />
                       </h3>
                     </div>
@@ -469,7 +469,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                   )}
                 </div>
 
-                <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 ${language === 'ur' ? 'font-urdu' : ''}`}>
+                <p className={`text-xs sm:text-sm text-[#525260] dark:text-white/75 ${language === 'ur' ? 'font-urdu' : ''}`}>
                   {language === 'en'
                     ? (ex.accessibility_cue_en ?? ex.accessibility_cue_ur)
                     : ex.accessibility_cue_ur}
@@ -480,7 +480,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                 <button
                   type="button"
                   onClick={() => startExercise(ex)}
-                  className="min-h-[42px] flex-1 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold"
+                  className="min-h-[42px] flex-1 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold whitespace-nowrap"
                 >
                   {language === 'en' ? 'Begin Guided Exercise' : 'مشق شروع کریں'}
                 </button>
@@ -493,7 +493,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({
                     )
                   }
                   aria-label="Listen to steps"
-                  className="min-h-[42px] min-w-[42px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center humdam-accent-text hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                  className="min-h-[42px] min-w-[42px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center humdam-accent-text"
                 >
                   <Volume2 className="h-4 w-4" strokeWidth={1.75} />
                 </button>

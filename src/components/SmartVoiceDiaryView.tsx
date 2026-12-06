@@ -79,7 +79,7 @@ const AudioPlayerBox: React.FC<AudioPlayerBoxProps> = ({ entryId, durationSec, l
   const effectiveTotal = totalSec > 0 ? totalSec : durationSec ?? 0;
 
   return (
-    <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-2">
+    <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-2">
       <audio
         ref={audioRef}
         src={audioUrl}
@@ -98,7 +98,7 @@ const AudioPlayerBox: React.FC<AudioPlayerBoxProps> = ({ entryId, durationSec, l
         <button
           type="button"
           onClick={togglePlay}
-          className="min-h-[38px] px-3.5 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center gap-1.5 shrink-0"
+          className="min-h-[38px] px-4 rounded-full humdam-accent-btn text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap"
         >
           {isPlaying ? <Pause className="h-4 w-4" strokeWidth={1.75} /> : <Play className="h-4 w-4" strokeWidth={1.75} />}
           <span>
@@ -120,10 +120,10 @@ const AudioPlayerBox: React.FC<AudioPlayerBoxProps> = ({ entryId, durationSec, l
           }}
           dir="ltr"
           aria-label="Audio playback progress"
-          className="flex-1 min-w-[120px] accent-[#1E293B] dark:accent-slate-300"
+          className="flex-1 min-w-[120px] accent-[var(--humdam-accent)]"
         />
 
-        <span dir="ltr" className="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-300">
+        <span dir="ltr" className="text-xs font-bold tabular-nums text-[#525260] dark:text-white/75">
           {formatMMSS(currentSec)} / {formatMMSS(effectiveTotal)}
         </span>
       </div>
@@ -427,15 +427,15 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label={isEn ? 'Back' : 'واپس'}
-            className="min-h-[42px] min-w-[42px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+            className="min-h-[42px] min-w-[42px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
           >
             <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} strokeWidth={1.75} />
           </button>
           <div className="space-y-0.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white">
               <BiText language={language} en="Smart Voice Diary" ur="اسمارٹ صوتی ڈائری" />
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
               <BiText
                 language={language}
                 en="Record, pause/resume, playback, organize by date, and search privately."
@@ -448,7 +448,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
 
       <LiquidGlassCard className="p-4 flex items-start gap-3">
         <ShieldCheck className="h-5 w-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.75} />
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
           <BiText
             language={language}
             en="100% Local Audio Storage: Voice recordings are stored only inside your browser/device IndexedDB and are never uploaded. Optional live Speech-to-Text uses your browser's speech engine only when you explicitly tap it."
@@ -467,7 +467,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
 
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+          <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
             {editingEntry
               ? isEn
                 ? 'Rename / Edit Voice Note'
@@ -485,7 +485,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                 setDescription('');
                 setTranscriptNote('');
               }}
-              className="min-h-[34px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200"
+              className="min-h-[34px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
               <span>{isEn ? 'Cancel Edit' : 'ترمیم منسوخ'}</span>
@@ -494,10 +494,10 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
         </div>
 
         {!editingEntry && (
-          <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-3">
+          <div className="p-4 rounded-2xl liquid-glass-inset space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div dir="ltr" className="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
+                <div dir="ltr" className="text-2xl font-bold tabular-nums text-[#0E0E12] dark:text-white">
                   {formatMMSS(elapsedSec)}
                 </div>
                 {recordState === 'recording' && (
@@ -518,7 +518,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                   <button
                     type="button"
                     onClick={startNewRecording}
-                    className="min-h-[42px] px-4 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2"
+                    className="min-h-[42px] px-5 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap"
                   >
                     <Mic className="h-4 w-4" strokeWidth={1.75} />
                     <span>{isEn ? 'Start Recording' : 'ریکارڈنگ شروع کریں'}</span>
@@ -530,7 +530,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                     <button
                       type="button"
                       onClick={pauseRecording}
-                      className="min-h-[40px] px-4 rounded-lg bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5"
+                      className="min-h-[40px] px-4 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Pause className="h-4 w-4" strokeWidth={1.75} />
                       <span>{isEn ? 'Pause' : 'توقف'}</span>
@@ -538,7 +538,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                     <button
                       type="button"
                       onClick={finishRecording}
-                      className="min-h-[40px] px-4 rounded-lg bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5"
+                      className="min-h-[40px] px-4 rounded-full bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Square className="h-3.5 w-3.5 fill-current" strokeWidth={1.75} />
                       <span>{isEn ? 'Stop' : 'ختم کریں'}</span>
@@ -551,7 +551,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                     <button
                       type="button"
                       onClick={resumeRecording}
-                      className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold flex items-center gap-1.5"
+                      className="min-h-[40px] px-4 rounded-full humdam-accent-btn text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Play className="h-4 w-4" strokeWidth={1.75} />
                       <span>{isEn ? 'Resume' : 'دوبارہ چلائیں'}</span>
@@ -559,7 +559,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                     <button
                       type="button"
                       onClick={finishRecording}
-                      className="min-h-[40px] px-4 rounded-lg bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5"
+                      className="min-h-[40px] px-4 rounded-full bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Square className="h-3.5 w-3.5 fill-current" strokeWidth={1.75} />
                       <span>{isEn ? 'Done' : 'مکمل'}</span>
@@ -574,7 +574,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                       type="button"
                       onClick={discardRecording}
                       aria-label="Discard recording"
-                      className="min-h-[38px] px-3 rounded-lg text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 text-xs font-semibold flex items-center gap-1"
+                      className="min-h-[38px] px-3.5 rounded-full text-rose-700 dark:text-rose-300 bg-rose-500/14 border border-rose-500/30 text-xs font-semibold flex items-center gap-1 whitespace-nowrap"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                       <span>{isEn ? 'Discard' : 'ختم'}</span>
@@ -596,7 +596,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
             placeholder={
               isEn ? 'Voice note title (optional)...' : 'صوتی نوٹ کا عنوان (اختیاری)...'
             }
-            className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+            className="w-full min-h-[42px] px-4 rounded-2xl lg-input text-sm"
           />
 
           <textarea
@@ -606,12 +606,12 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
             placeholder={
               isEn ? 'Optional description or context...' : 'اختیاری تفصیل یا یادداشت...'
             }
-            className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+            className="w-full p-3.5 rounded-2xl lg-input text-sm"
           />
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="text-xs font-semibold text-[#525260] dark:text-white/75">
                 {isEn
                   ? 'Optional Transcript / Keywords Note'
                   : 'اختیاری تحریری خلاصہ (ٹرانسکرپٹ)'}
@@ -619,10 +619,10 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
               <button
                 type="button"
                 onClick={toggleOptionalSpeechNote}
-                className={`min-h-[32px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+                className={`min-h-[32px] px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                   sttActive
                     ? 'bg-rose-600 text-white'
-                    : 'bg-[#F1F5F9] dark:bg-[#21252F] humdam-accent-text hover:bg-slate-200 dark:hover:bg-slate-700'
+                    : 'liquid-glass-inset liquid-glass-inset-interactive humdam-accent-text'
                 }`}
               >
                 {sttActive
@@ -643,7 +643,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                   ? 'Write keywords or optional transcript locally so you can search easily later...'
                   : 'تلاش میں آسانی کے لیے الفاظ یا خلاصہ مقامی طور پر لکھیں...'
               }
-              className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+              className="w-full p-3.5 rounded-2xl lg-input text-xs sm:text-sm"
             />
           </div>
 
@@ -651,7 +651,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
             <button
               type="submit"
               disabled={!editingEntry && !recordedBlob}
-              className="min-h-[44px] px-5 rounded-lg humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
+              className="min-h-[44px] px-5 rounded-full humdam-accent-btn text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <Save className="h-4 w-4" strokeWidth={1.75} />
               <span>
@@ -671,7 +671,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
       {voiceEntries.length > 0 && (
         <LiquidGlassCard className="p-4">
           <div className="relative">
-            <Search className="h-4 w-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" strokeWidth={1.75} />
+            <Search className="h-4 w-4 text-[#525260] dark:text-white/50 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" strokeWidth={1.75} />
             <input
               type="text"
               value={searchQuery}
@@ -681,14 +681,14 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                   ? 'Search voice recordings by title, description, or note...'
                   : 'عنوان، تفصیل یا نوٹ کے ذریعے صوتی ریکارڈنگ تلاش کریں...'
               }
-              className="w-full min-h-[42px] ps-10 pe-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+              className="w-full min-h-[42px] ps-10 pe-4 rounded-2xl lg-input text-sm"
             />
           </div>
         </LiquidGlassCard>
       )}
 
       {filteredGroupedByDate.length === 0 ? (
-        <LiquidGlassCard className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <LiquidGlassCard className="p-8 text-center text-sm text-[#525260] dark:text-white/65">
           {voiceEntries.length === 0
             ? isEn
               ? 'No voice recordings yet. Tap "Start Recording" above whenever you want to speak privately.'
@@ -705,15 +705,15 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                 {formatReadableDate(group.date, language)} ({group.items.length})
               </h3>
               <LiquidGlassCard className="p-5 sm:p-6">
-                <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
+                <div className="divide-y divide-black/10 dark:divide-white/12">
                   {group.items.map((item) => (
                     <div key={item.id} className="py-4 first:pt-1 last:pb-1 space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1 min-w-0">
-                          <h4 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                          <h4 className="text-base font-bold text-[#0E0E12] dark:text-white">
                             {item.title}
                           </h4>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                          <div className="text-xs text-[#525260] dark:text-white/60 tabular-nums">
                             {formatEpochTime(item.createdAt)} ·{' '}
                             {formatMMSS(item.voiceNoteDurationSec ?? 0)}
                           </div>
@@ -724,14 +724,14 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleDelete(item.id)}
-                              className="min-h-[34px] px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold"
+                              className="min-h-[34px] px-3.5 rounded-full bg-rose-600 text-white text-xs font-semibold whitespace-nowrap"
                             >
                               {isEn ? 'Delete' : 'حذف'}
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold"
+                              className="min-h-[34px] px-3 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white whitespace-nowrap"
                             >
                               {isEn ? 'Cancel' : 'منسوخ'}
                             </button>
@@ -748,7 +748,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                               }}
                               aria-label="Rename or edit voice entry"
-                              className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] flex items-center justify-center transition-colors duration-150 ease-out"
+                              className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-[#0E0E12] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors duration-150 ease-out"
                             >
                               <Pencil className="h-4 w-4" strokeWidth={1.75} />
                             </button>
@@ -756,7 +756,7 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                               type="button"
                               onClick={() => setConfirmDeleteId(item.id)}
                               aria-label="Delete voice entry"
-                              className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/35 flex items-center justify-center transition-colors duration-150 ease-out"
+                              className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-rose-600 hover:bg-rose-500/12 flex items-center justify-center transition-colors duration-150 ease-out"
                             >
                               <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                             </button>
@@ -765,13 +765,13 @@ export const SmartVoiceDiaryView: React.FC<SmartVoiceDiaryViewProps> = ({
                       </div>
 
                       {item.content && (
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                           {item.content}
                         </p>
                       )}
 
                       {item.transcriptNote && (
-                        <div className="p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] text-xs text-slate-700 dark:text-slate-200">
+                        <div className="p-3 rounded-2xl liquid-glass-inset text-xs text-[#0E0E12] dark:text-white/90">
                           <span className="font-bold humdam-accent-text">
                             {isEn ? 'Transcript Note: ' : 'تحریری خلاصہ: '}
                           </span>

@@ -21,17 +21,93 @@
   :root {
     --font-urdu: 'Noto Naskh Arabic', serif;
     --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --humdam-accent: #1e293b;
-    --humdam-accent-dark: #0f172a;
-    --humdam-accent-light: #e2e8f0;
-    --humdam-accent-soft: #f1f5f9;
-    --humdam-light-bg: #f4f5f8;
-    --humdam-light-surface: #ffffff;
-    --humdam-light-border: #e5e7eb;
-    --humdam-dark-bg: #0f1117;
-    --humdam-dark-surface: #181b22;
-    --humdam-dark-inset: #21252f;
-    --humdam-dark-border: #262a34;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Default Liquid Glass v3.0 Preset: Obsidian Crimson */
+    --humdam-accent: #c82b52;
+    --humdam-accent-dark: #9e1b3b;
+    --humdam-accent-light: #ff7a98;
+    --humdam-accent-soft: rgba(200, 43, 82, 0.12);
+    --humdam-accent-rgb: 200, 43, 82;
+
+    /* Daylight Pearl Polarity */
+    --lg-bg: #f2f2f6;
+    --lg-ink: #0e0e12;
+    --lg-ink-dim: #525260;
+    --lg-glass-bg: rgba(255, 255, 255, 0.72);
+    --lg-glass-elev: rgba(255, 255, 255, 0.84);
+    --lg-glass-inset: rgba(255, 255, 255, 0.56);
+    --lg-glass-inset-hover: rgba(255, 255, 255, 0.80);
+    --lg-border: rgba(14, 14, 18, 0.10);
+    --lg-border-strong: rgba(14, 14, 18, 0.18);
+    --lg-rim-top: rgba(255, 255, 255, 0.96);
+    --lg-shadow: 0 14px 34px rgba(15, 15, 24, 0.08), 0 2px 6px rgba(15, 15, 24, 0.04);
+    --lg-shadow-dock: 0 18px 40px rgba(15, 15, 24, 0.14), 0 2px 8px rgba(15, 15, 24, 0.06);
+  }
+
+  /* Optical Glass Preset Variables */
+  html[data-accent='jet_cherry'] {
+    --humdam-accent: #c82b52;
+    --humdam-accent-dark: #9e1b3b;
+    --humdam-accent-light: #ff7a98;
+    --humdam-accent-soft: rgba(200, 43, 82, 0.13);
+    --humdam-accent-rgb: 200, 43, 82;
+  }
+
+  html[data-accent='cobalt_lime'] {
+    --humdam-accent: #1558c9;
+    --humdam-accent-dark: #0e3d91;
+    --humdam-accent-light: #7cb2ff;
+    --humdam-accent-soft: rgba(21, 88, 201, 0.13);
+    --humdam-accent-rgb: 21, 88, 201;
+  }
+
+  html[data-accent='sage_burgundy'] {
+    --humdam-accent: #9e1b3b;
+    --humdam-accent-dark: #741028;
+    --humdam-accent-light: #f47292;
+    --humdam-accent-soft: rgba(158, 27, 59, 0.14);
+    --humdam-accent-rgb: 158, 27, 59;
+  }
+
+  html[data-accent='emerald_tangerine'] {
+    --humdam-accent: #0f7657;
+    --humdam-accent-dark: #094f3a;
+    --humdam-accent-light: #36d399;
+    --humdam-accent-soft: rgba(15, 118, 87, 0.13);
+    --humdam-accent-rgb: 15, 118, 87;
+  }
+
+  html[data-accent='orchid_eggplant'] {
+    --humdam-accent: #9333ea;
+    --humdam-accent-dark: #6b21a8;
+    --humdam-accent-light: #e780de;
+    --humdam-accent-soft: rgba(147, 51, 234, 0.13);
+    --humdam-accent-rgb: 147, 51, 234;
+  }
+
+  html[data-accent='navy_coral'] {
+    --humdam-accent: #dc3f35;
+    --humdam-accent-dark: #a62820;
+    --humdam-accent-light: #ff8379;
+    --humdam-accent-soft: rgba(220, 63, 53, 0.13);
+    --humdam-accent-rgb: 220, 63, 53;
+  }
+
+  /* Obsidian Silk Dark Polarity */
+  html.dark {
+    --lg-bg: #070608;
+    --lg-ink: #ffffff;
+    --lg-ink-dim: rgba(255, 255, 255, 0.68);
+    --lg-glass-bg: rgba(20, 20, 26, 0.70);
+    --lg-glass-elev: rgba(28, 28, 36, 0.82);
+    --lg-glass-inset: rgba(255, 255, 255, 0.06);
+    --lg-glass-inset-hover: rgba(255, 255, 255, 0.11);
+    --lg-border: rgba(255, 255, 255, 0.15);
+    --lg-border-strong: rgba(255, 255, 255, 0.28);
+    --lg-rim-top: rgba(255, 255, 255, 0.34);
+    --lg-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.28);
+    --lg-shadow-dock: 0 20px 48px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.36);
   }
 
   html {
@@ -41,7 +117,7 @@
   }
 
   html[data-en-font='rounded'] {
-    --font-latin: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-latin: 'Nunito', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   html[data-en-font='editorial'] {
@@ -67,14 +143,9 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--humdam-light-bg);
-    color: #0f172a;
-    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  html.dark body {
-    background-color: var(--humdam-dark-bg);
-    color: #f8fafc;
+    background-color: var(--lg-bg);
+    color: var(--lg-ink);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -98,78 +169,113 @@
   font-family: var(--font-latin);
 }
 
-/* Minimalist Neutral Canvas & Single-Surface Cards */
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optical Ambient Wrapper (transparent over #lg-bg canvas backdrop) */
 .humdam-ambient-bg {
-  background-color: var(--humdam-light-bg);
-  color: #0f172a;
+  position: relative;
+  color: var(--lg-ink);
 }
 
-html.dark .humdam-ambient-bg {
-  background-color: var(--humdam-dark-bg);
-  color: #f8fafc;
-}
-
+/* Liquid Glass Optical Surfaces — Fresnel Top Rim + Frosted Backdrop + Depth Shadow */
 .liquid-glass-card {
   position: relative;
-  background-color: var(--humdam-light-surface);
-  border: 1px solid var(--humdam-light-border);
-}
-
-html.dark .liquid-glass-card {
-  background-color: var(--humdam-dark-surface);
-  border: 1px solid var(--humdam-dark-border);
+  background: linear-gradient(180deg, var(--lg-glass-elev) 0%, var(--lg-glass-bg) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow);
 }
 
 .liquid-glass-inset {
-  background-color: #f8fafc;
+  position: relative;
+  background-color: var(--lg-glass-inset);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-html.dark .liquid-glass-inset {
-  background-color: var(--humdam-dark-inset);
+.liquid-glass-inset-interactive:hover {
+  background-color: var(--lg-glass-inset-hover);
+  border-color: var(--lg-border-strong);
 }
 
 .liquid-glass-bar {
-  background-color: var(--humdam-light-surface);
-  border: 1px solid var(--humdam-light-border);
-}
-
-html.dark .liquid-glass-bar {
-  background-color: var(--humdam-dark-surface);
-  border: 1px solid var(--humdam-dark-border);
+  position: relative;
+  background: linear-gradient(180deg, var(--lg-glass-elev) 0%, var(--lg-glass-bg) 100%);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow);
 }
 
 .liquid-glass-floating-nav {
-  background-color: var(--humdam-light-surface);
-  border: 1px solid var(--humdam-light-border);
+  position: relative;
+  background: linear-gradient(180deg, var(--lg-glass-elev) 0%, var(--lg-glass-bg) 100%);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow-dock);
 }
 
-html.dark .liquid-glass-floating-nav {
-  background-color: var(--humdam-dark-surface);
-  border: 1px solid var(--humdam-dark-border);
+/* Segmented Optical Pill Group & Inputs */
+.lg-pill-group {
+  background-color: var(--lg-glass-inset);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* Single Dark Accent Controls */
+.lg-input {
+  background-color: var(--lg-glass-inset);
+  border: 1px solid var(--lg-border);
+  color: var(--lg-ink);
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.lg-input:focus {
+  outline: none;
+  border-color: var(--humdam-accent);
+  background-color: var(--lg-glass-elev);
+  box-shadow: 0 0 0 3px rgba(var(--humdam-accent-rgb), 0.18);
+}
+
+/* Refractive Active Lens Bubble on Floating Dock */
+.lg-dock-bubble {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--humdam-accent-rgb), 0.92) 0%,
+    var(--humdam-accent-dark) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 6px 18px rgba(var(--humdam-accent-rgb), 0.36);
+}
+
+/* Refractive Optical Accent Controls */
 .humdam-accent-btn {
-  background-color: var(--humdam-accent);
+  background: linear-gradient(180deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
   color: #ffffff;
-  border: 1px solid var(--humdam-accent);
-  transition: background-color 180ms ease-out, border-color 180ms ease-out, transform 150ms ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 4px 14px rgba(var(--humdam-accent-rgb), 0.28);
+  transition: filter 160ms ease-out, transform 160ms ease-out, box-shadow 160ms ease-out;
 }
 
 .humdam-accent-btn:hover {
-  background-color: var(--humdam-accent-dark);
-  border-color: var(--humdam-accent-dark);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 6px 20px rgba(var(--humdam-accent-rgb), 0.36);
 }
 
-html.dark .humdam-accent-btn {
-  background-color: var(--humdam-accent);
-  color: #f8fafc;
-  border-color: #334155;
-}
-
-html.dark .humdam-accent-btn:hover {
-  background-color: #273549;
-  border-color: #475569;
+.humdam-accent-btn:active {
+  transform: scale(0.97);
 }
 
 .humdam-accent-text {
@@ -182,29 +288,22 @@ html.dark .humdam-accent-text {
 
 .humdam-accent-soft {
   background-color: var(--humdam-accent-soft);
-  border-color: #cbd5e1;
-}
-
-html.dark .humdam-accent-soft {
-  background-color: #252b38;
-  border-color: #334155;
+  border-color: rgba(var(--humdam-accent-rgb), 0.34);
 }
 
 .liquid-glass-fab {
-  background-color: var(--humdam-accent);
-  border: 1px solid var(--humdam-accent);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-  transition: background-color 180ms ease-out, transform 150ms ease-out;
+  background: linear-gradient(180deg, var(--humdam-accent) 0%, var(--humdam-accent-dark) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 10px 26px rgba(var(--humdam-accent-rgb), 0.40),
+    0 4px 12px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms cubic-bezier(0.22, 1.25, 0.36, 1), filter 160ms ease-out;
 }
 
 .liquid-glass-fab:hover {
-  background-color: var(--humdam-accent-dark);
-}
-
-html.dark .liquid-glass-fab {
-  background-color: var(--humdam-accent);
-  border-color: #334155;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -227,35 +326,45 @@ html[data-reduced-motion='true'] *::after {
 html[data-high-contrast='true'] .liquid-glass-card,
 html[data-high-contrast='true'] .liquid-glass-bar,
 html[data-high-contrast='true'] .liquid-glass-floating-nav {
-  background-color: #ffffff;
-  border: 2px solid #1e293b;
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #0e0e12;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 }
 
-html[data-high-contrast='true'] .liquid-glass-inset {
-  background-color: #f1f5f9;
+html[data-high-contrast='true'] .liquid-glass-inset,
+html[data-high-contrast='true'] .lg-pill-group {
+  background: #f1f5f9;
+  border: 1.5px solid #0e0e12;
 }
 
 html.dark[data-high-contrast='true'] .liquid-glass-card,
 html.dark[data-high-contrast='true'] .liquid-glass-bar,
 html.dark[data-high-contrast='true'] .liquid-glass-floating-nav {
-  background-color: #111318;
-  border: 2px solid #94a3b8;
+  background: #0d0d12;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
 }
 
-html.dark[data-high-contrast='true'] .liquid-glass-inset {
-  background-color: #1e222b;
+html.dark[data-high-contrast='true'] .liquid-glass-inset,
+html.dark[data-high-contrast='true'] .lg-pill-group {
+  background: #171720;
+  border: 1.5px solid #94a3b8;
 }
 
 html[data-high-contrast='true'] button:focus-visible,
 html[data-high-contrast='true'] input:focus-visible,
 html[data-high-contrast='true'] textarea:focus-visible {
-  outline: 2px solid #1e293b !important;
+  outline: 2px solid #0e0e12 !important;
   outline-offset: 2px;
 }
 
 html.dark[data-high-contrast='true'] button:focus-visible,
 html.dark[data-high-contrast='true'] input:focus-visible,
 html.dark[data-high-contrast='true'] textarea:focus-visible {
-  outline: 2px solid #e2e8f0 !important;
+  outline: 2px solid #ffffff !important;
   outline-offset: 2px;
 }

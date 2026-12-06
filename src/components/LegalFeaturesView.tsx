@@ -287,20 +287,20 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
               onBack();
             }}
             aria-label={isEn ? 'Back to Settings' : 'ترتیبات پر واپس جائیں'}
-            className="min-h-[44px] min-w-[44px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-900 dark:text-slate-100 shrink-0 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+            className="min-h-[44px] min-w-[44px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white shrink-0"
           >
             <ArrowLeft className="h-5 w-5 rtl:rotate-180" strokeWidth={1.75} />
           </button>
           <div className="min-w-0 space-y-0.5">
             <h1
-              className={`text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 leading-snug ${
+              className={`text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white leading-snug ${
                 !isEn ? 'font-urdu' : ''
               }`}
             >
               {headerTitle}
             </h1>
             <p
-              className={`text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed ${
+              className={`text-xs sm:text-sm text-[#525260] dark:text-white/65 leading-relaxed ${
                 !isEn ? 'font-urdu' : ''
               }`}
             >
@@ -312,7 +312,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         <button
           type="button"
           onClick={handleToggleSpeak}
-          className="min-h-[44px] px-4 rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out shrink-0"
+          className="min-h-[44px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white flex items-center gap-2 whitespace-nowrap shrink-0"
         >
           {isSpeaking ? (
             <VolumeX className="h-4 w-4 humdam-accent-text" strokeWidth={1.75} />
@@ -332,15 +332,15 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
       </div>
 
       {/* Section Switcher */}
-      <LiquidGlassCard className="p-2">
+      <LiquidGlassCard className="p-2 rounded-[24px]">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => setSection('terms')}
-            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+            className={`min-h-[42px] px-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-150 ease-out whitespace-nowrap ${
               section === 'terms'
                 ? 'humdam-accent-btn'
-                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+                : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
             }`}
           >
             <Gavel className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -350,10 +350,10 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
           <button
             type="button"
             onClick={() => setSection('privacy')}
-            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+            className={`min-h-[42px] px-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-150 ease-out whitespace-nowrap ${
               section === 'privacy'
                 ? 'humdam-accent-btn'
-                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+                : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
             }`}
           >
             <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -363,10 +363,10 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
           <button
             type="button"
             onClick={() => setSection('features')}
-            className={`min-h-[42px] px-4 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 ease-out ${
+            className={`min-h-[42px] px-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-150 ease-out whitespace-nowrap ${
               section === 'features'
                 ? 'humdam-accent-btn'
-                : 'text-slate-800 dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-[#21252F]'
+                : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
             }`}
           >
             <ListChecks className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -387,11 +387,11 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
               >
                 {isEn ? block.titleEn : block.titleUr}
               </h2>
-              <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
+              <div className="divide-y divide-black/10 dark:divide-white/12">
                 {(isEn ? block.bulletsEn : block.bulletsUr).map((bullet, i) => (
                   <p
                     key={i}
-                    className={`py-2.5 first:pt-1 last:pb-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed ${
+                    className={`py-2.5 first:pt-1 last:pb-1 text-xs sm:text-sm text-[#0E0E12] dark:text-white/85 leading-relaxed ${
                       !isEn ? 'font-urdu' : ''
                     }`}
                   >
@@ -414,7 +414,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
                 {isEn ? clause.titleEn : clause.titleUr}
               </h2>
               <p
-                className={`text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line ${
+                className={`text-xs sm:text-sm text-[#0E0E12] dark:text-white/85 leading-relaxed whitespace-pre-line ${
                   !isEn ? 'font-urdu' : ''
                 }`}
               >
@@ -431,7 +431,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
           <div className="text-xs font-bold humdam-accent-text">
             {isEn ? 'Humdam · ہمدم' : 'ہمدم · Humdam'}
           </div>
-          <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <div className="text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white">
             {isEn
               ? 'Created by Muhammad Aliyaan Umar'
               : 'تخلیق کار: محمد عالیان عمر'}
@@ -439,7 +439,7 @@ export const LegalFeaturesView: React.FC<LegalFeaturesViewProps> = ({
         </div>
         <span
           dir="ltr"
-          className="px-3 py-1 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-bold tabular-nums text-slate-800 dark:text-slate-200"
+          className="px-3.5 py-1 rounded-full liquid-glass-inset text-xs font-bold tabular-nums text-[#0E0E12] dark:text-white"
         >
           {installedVersion}
         </span>

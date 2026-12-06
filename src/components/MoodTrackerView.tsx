@@ -158,15 +158,15 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label={isEn ? 'Back' : 'واپس'}
-            className="min-h-[42px] min-w-[42px] rounded-lg bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+            className="min-h-[42px] min-w-[42px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
           >
             <ArrowLeft className={`h-4 w-4 ${!isEn ? 'rotate-180' : ''}`} strokeWidth={1.75} />
           </button>
           <div className="space-y-0.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0E0E12] dark:text-white">
               <BiText language={language} en="Mood Tracker" ur="موڈ ٹریکر" />
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65">
               <BiText
                 language={language}
                 en="Track your daily emotions, notes, calendar history, and trends."
@@ -180,7 +180,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
       {/* Mandatory Non-Medical Disclaimer */}
       <LiquidGlassCard className="p-4 flex items-start gap-3">
         <Info className="h-4 w-4 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs text-[#525260] dark:text-white/75 leading-relaxed">
           <BiText
             language={language}
             en="Personal Reflection Only: Humdam Mood Tracker helps you notice emotional patterns for self-care and does not provide medical, psychological, or clinical diagnosis."
@@ -202,7 +202,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Smile className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
               {editingEntry
                 ? isEn
                   ? 'Edit Mood Entry'
@@ -220,7 +220,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                 setNote('');
                 setDateKey(todayKey);
               }}
-              className="min-h-[34px] px-3 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold flex items-center gap-1 text-slate-800 dark:text-slate-200"
+              className="min-h-[34px] px-3.5 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold flex items-center gap-1 text-[#0E0E12] dark:text-white whitespace-nowrap"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
               <span>{isEn ? 'Cancel' : 'منسوخ'}</span>
@@ -238,10 +238,10 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                   key={opt.key}
                   type="button"
                   onClick={() => setSelectedMood(opt.key)}
-                  className={`min-h-[46px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-colors duration-150 ease-out ${
+                  className={`min-h-[46px] px-3.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-150 ease-out ${
                     active
                       ? 'humdam-accent-btn'
-                      : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-800 dark:text-slate-200 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                      : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                   }`}
                 >
                   <span
@@ -255,24 +255,24 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="space-y-1 text-xs font-semibold text-[#525260] dark:text-white/75">
               <span>{isEn ? 'Date' : 'تاریخ'}</span>
               <input
                 type="date"
                 value={dateKey}
                 onChange={(e) => setDateKey(e.target.value)}
                 dir="ltr"
-                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-sm"
               />
             </label>
-            <label className="space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="space-y-1 text-xs font-semibold text-[#525260] dark:text-white/75">
               <span>{isEn ? 'Time' : 'وقت'}</span>
               <input
                 type="time"
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
                 dir="ltr"
-                className="w-full min-h-[42px] px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[42px] px-3.5 rounded-2xl lg-input text-sm"
               />
             </label>
           </div>
@@ -286,13 +286,13 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                 ? 'Optional personal note about how you feel...'
                 : 'اپنی کیفیت کے بارے میں اختیاری ذاتی نوٹ...'
             }
-            className="w-full p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-2 focus:outline-[#1E293B] dark:focus:outline-slate-400"
+            className="w-full p-3.5 rounded-2xl lg-input text-sm"
           />
 
           <div className="flex justify-end">
             <button
               type="submit"
-              className="min-h-[44px] px-5 rounded-lg humdam-accent-btn text-sm font-semibold flex items-center gap-2"
+              className="min-h-[44px] px-5 rounded-full humdam-accent-btn text-sm font-semibold flex items-center gap-2 whitespace-nowrap"
             >
               <Plus className="h-4 w-4" strokeWidth={1.75} />
               <span>
@@ -314,19 +314,19 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
               {isEn ? 'Mood Trends & Charts' : 'موڈ کے رجحانات اور چارٹ'}
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 p-2 rounded-2xl bg-[#F4F5F8] dark:bg-[#21252F]">
+          <div className="lg-pill-group rounded-full p-1 flex items-center gap-1">
             <button
               type="button"
               onClick={() => setTrendRange('weekly')}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                 trendRange === 'weekly'
-                  ? 'bg-[#1E293B] text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'humdam-accent-btn'
+                  : 'text-[#525260] dark:text-white/75 hover:text-[#0E0E12] dark:hover:text-white'
               }`}
             >
               {isEn ? 'Weekly (7d)' : 'ہفتہ وار (7 دن)'}
@@ -334,10 +334,10 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
             <button
               type="button"
               onClick={() => setTrendRange('monthly')}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition-colors duration-150 ease-out ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out ${
                 trendRange === 'monthly'
-                  ? 'bg-[#1E293B] text-white'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'humdam-accent-btn'
+                  : 'text-[#525260] dark:text-white/75 hover:text-[#0E0E12] dark:hover:text-white'
               }`}
             >
               {isEn ? 'Monthly (30d)' : 'ماہانہ (30 دن)'}
@@ -346,7 +346,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         </div>
 
         {trendSummary.totalEntries === 0 ? (
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-4 text-center">
+          <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65 py-4 text-center">
             {isEn
               ? 'No mood entries recorded in this range yet. Add a check-in above to see real trend charts.'
               : 'اس مدت میں ابھی تک کوئی موڈ درج نہیں کیا گیا۔ چارٹ دیکھنے کے لیے اوپر اندراج کریں۔'}
@@ -354,19 +354,19 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         ) : (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                <div className="text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-0.5">
+                <div className="text-[#525260] dark:text-white/65">
                   {isEn ? 'Logged Check-Ins' : 'کل اندراجات'}
                 </div>
-                <div className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-lg font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {trendSummary.totalEntries}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                <div className="text-slate-500 dark:text-slate-400">
+              <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-0.5">
+                <div className="text-[#525260] dark:text-white/65">
                   {isEn ? 'Most Frequent Mood' : 'سب سے زیادہ موڈ'}
                 </div>
-                <div className="text-base font-bold text-slate-900 dark:text-slate-100">
+                <div className="text-base font-bold text-[#0E0E12] dark:text-white">
                   {trendSummary.dominantMood
                     ? isEn
                       ? findMoodMeta(trendSummary.dominantMood).labelEn
@@ -374,19 +374,19 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                     : '—'}
                 </div>
               </div>
-              <div className="col-span-2 sm:col-span-1 p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-0.5">
-                <div className="text-slate-500 dark:text-slate-400">
+              <div className="col-span-2 sm:col-span-1 p-3.5 rounded-2xl liquid-glass-inset space-y-0.5">
+                <div className="text-[#525260] dark:text-white/65">
                   {isEn ? 'Average Balance (1–6)' : 'اوسط موڈ اسکور'}
                 </div>
-                <div className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <div className="text-lg font-bold text-[#0E0E12] dark:text-white tabular-nums">
                   {trendSummary.averageScore !== null ? trendSummary.averageScore.toFixed(1) : '—'}
                 </div>
               </div>
             </div>
 
             {/* Daily Trend Bar Chart */}
-            <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-2">
-              <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <div className="p-4 rounded-2xl liquid-glass-inset space-y-2">
+              <div className="text-xs font-semibold text-[#0E0E12] dark:text-white/85">
                 {trendRange === 'weekly'
                   ? isEn
                     ? 'Last 7 Days Emotional Pattern'
@@ -418,7 +418,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                         }}
                       />
                       {trendRange === 'weekly' && (
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        <span className="text-[10px] text-[#525260] dark:text-white/60 tabular-nums">
                           {pt.date.slice(8)}
                         </span>
                       )}
@@ -438,16 +438,16 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                     : 0;
                 return (
                   <div key={opt.key} className="flex items-center gap-3 text-xs">
-                    <span className="w-24 font-semibold text-slate-800 dark:text-slate-200 shrink-0">
+                    <span className="w-24 font-semibold text-[#0E0E12] dark:text-white/90 shrink-0">
                       {isEn ? opt.labelEn : opt.labelUr}
                     </span>
-                    <div className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <div className="flex-1 h-2 rounded-full bg-black/10 dark:bg-white/15 overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-200 ease-out"
                         style={{ width: `${pct}%`, backgroundColor: opt.colorHex }}
                       />
                     </div>
-                    <span className="w-12 text-end font-semibold tabular-nums text-slate-700 dark:text-slate-300">
+                    <span className="w-12 text-end font-semibold tabular-nums text-[#525260] dark:text-white/75">
                       {count} ({pct}%)
                     </span>
                   </div>
@@ -463,7 +463,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CalendarDays className="h-5 w-5 humdam-accent-text" strokeWidth={1.75} />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
               {isEn ? 'Mood Calendar' : 'موڈ کیلنڈر'}
             </h2>
           </div>
@@ -475,11 +475,11 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                 setCalendarMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))
               }
               aria-label="Previous month"
-              className="min-h-[36px] min-w-[36px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center text-slate-800 dark:text-slate-200"
+              className="min-h-[36px] min-w-[36px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             </button>
-            <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-50 min-w-[120px] text-center">
+            <span className="text-xs sm:text-sm font-bold text-[#0E0E12] dark:text-white min-w-[120px] text-center">
               {monthLabel}
             </span>
             <button
@@ -488,14 +488,14 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                 setCalendarMonth((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))
               }
               aria-label="Next month"
-              className="min-h-[36px] min-w-[36px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center text-slate-800 dark:text-slate-200"
+              className="min-h-[36px] min-w-[36px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-[#525260] dark:text-white/60">
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
             <div key={d}>{d}</div>
           ))}
@@ -513,12 +513,12 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                 key={dk}
                 type="button"
                 onClick={() => setCalendarSelectedDay(dk)}
-                className={`min-h-[44px] rounded-lg flex flex-col items-center justify-center gap-1 transition-colors duration-150 ease-out ${
+                className={`min-h-[44px] rounded-xl flex flex-col items-center justify-center gap-1 transition-all duration-150 ease-out ${
                   selected
-                    ? 'bg-[#1E293B] text-white'
+                    ? 'humdam-accent-btn'
                     : isToday
-                    ? 'bg-[#E2E8F0] dark:bg-[#2A3241] text-slate-900 dark:text-slate-100'
-                    : 'bg-[#F8FAFC] dark:bg-[#21252F] text-slate-900 dark:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#262B37]'
+                    ? 'liquid-glass-inset border-[rgba(var(--humdam-accent-rgb),0.45)] text-[#0E0E12] dark:text-white'
+                    : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
                 }`}
               >
                 <span className="text-xs font-semibold tabular-nums">
@@ -536,12 +536,12 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
         </div>
 
         {calendarSelectedDay && (
-          <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] space-y-2">
-            <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
+          <div className="p-3.5 rounded-2xl liquid-glass-inset space-y-2">
+            <div className="text-xs font-bold text-[#0E0E12] dark:text-white">
               {formatReadableDate(calendarSelectedDay, language)}
             </div>
             {daySelectedEntries.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#525260] dark:text-white/65">
                 {isEn
                   ? 'No mood logged on this date.'
                   : 'اس تاریخ کو کوئی موڈ درج نہیں ہوا۔'}
@@ -553,7 +553,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                   return (
                     <div
                       key={item.id}
-                      className="text-xs flex items-center justify-between gap-2 text-slate-800 dark:text-slate-200"
+                      className="text-xs flex items-center justify-between gap-2 text-[#0E0E12] dark:text-white/90"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
@@ -562,12 +562,12 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                         />
                         <span className="font-semibold">{isEn ? meta.labelEn : meta.labelUr}</span>
                         {item.note && (
-                          <span className="text-slate-500 dark:text-slate-400 truncate">
+                          <span className="text-[#525260] dark:text-white/65 truncate">
                             · {item.note}
                           </span>
                         )}
                       </div>
-                      <span className="tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
+                      <span className="tabular-nums text-[#525260] dark:text-white/65 shrink-0">
                         {formatEpochTime(item.timestamp)}
                       </span>
                     </div>
@@ -581,18 +581,18 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
 
       {/* Mood History List */}
       <LiquidGlassCard as="section" className="p-5 sm:p-6 space-y-4">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+        <h2 className="text-base sm:text-lg font-bold text-[#0E0E12] dark:text-white">
           {isEn ? `Mood History (${sortedEntries.length})` : `موڈ ہسٹری (${sortedEntries.length})`}
         </h2>
 
         {sortedEntries.length === 0 ? (
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-4 text-center">
+          <p className="text-xs sm:text-sm text-[#525260] dark:text-white/65 py-4 text-center">
             {isEn
               ? 'Your mood history is empty. Log how you feel whenever you like.'
               : 'موڈ ہسٹری ابھی خالی ہے۔ جب چاہیں اپنا احساس درج کریں۔'}
           </p>
         ) : (
-          <div className="divide-y divide-[#E5E7EB] dark:divide-[#262A34]">
+          <div className="divide-y divide-black/10 dark:divide-white/12">
             {sortedEntries.map((entry) => {
               const meta = findMoodMeta(entry.moodKey);
               return (
@@ -606,15 +606,15 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                         className="h-2.5 w-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: meta.colorHex }}
                       />
-                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                      <span className="text-sm font-bold text-[#0E0E12] dark:text-white">
                         {isEn ? meta.labelEn : meta.labelUr}
                       </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="text-xs text-[#525260] dark:text-white/60 tabular-nums">
                         {formatReadableDate(entry.date, language)} · {formatEpochTime(entry.timestamp)}
                       </span>
                     </div>
                     {entry.note && (
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                         {entry.note}
                       </p>
                     )}
@@ -628,14 +628,14 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                           onDeleteMoodEntry(entry.id);
                           setConfirmDeleteId(null);
                         }}
-                        className="min-h-[34px] px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold"
+                        className="min-h-[34px] px-3.5 rounded-full bg-rose-600 text-white text-xs font-semibold whitespace-nowrap"
                       >
                         {isEn ? 'Delete' : 'حذف'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="min-h-[34px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] text-xs font-semibold"
+                        className="min-h-[34px] px-3 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white whitespace-nowrap"
                       >
                         {isEn ? 'Cancel' : 'منسوخ'}
                       </button>
@@ -646,7 +646,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                         type="button"
                         onClick={() => startEdit(entry)}
                         aria-label="Edit mood"
-                        className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] flex items-center justify-center transition-colors duration-150 ease-out"
+                        className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-[#0E0E12] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
                         <Pencil className="h-4 w-4" strokeWidth={1.75} />
                       </button>
@@ -654,7 +654,7 @@ export const MoodTrackerView: React.FC<MoodTrackerViewProps> = ({
                         type="button"
                         onClick={() => setConfirmDeleteId(entry.id)}
                         aria-label="Delete mood"
-                        className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/35 flex items-center justify-center transition-colors duration-150 ease-out"
+                        className="min-h-[36px] min-w-[36px] rounded-full text-[#525260] dark:text-white/70 hover:text-rose-600 hover:bg-rose-500/12 flex items-center justify-center transition-colors duration-150 ease-out"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                       </button>

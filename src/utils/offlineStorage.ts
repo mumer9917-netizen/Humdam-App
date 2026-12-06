@@ -81,7 +81,7 @@ function normalizeAccentPalette(raw: unknown): AccentPaletteId {
   ) {
     return raw;
   }
-  return 'cobalt_lime';
+  return 'jet_cherry';
 }
 
 export function migrateLegacyPinPreferences(prefs: UserPreferences): UserPreferences {

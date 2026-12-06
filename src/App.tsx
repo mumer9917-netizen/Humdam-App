@@ -57,6 +57,7 @@ import {
 import {
   FloatingGlassNavBar,
   HumdamLogoBadge,
+  LiquidGlassBackdrop,
   LiquidGlassCard,
   LiquidGlassFab,
 } from './components/LiquidGlass';
@@ -186,7 +187,7 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-accent', accentPalette || 'cobalt_lime');
+    root.setAttribute('data-accent', accentPalette || 'jet_cherry');
     root.setAttribute('data-en-font', englishFont || 'modern');
     root.setAttribute('data-font-scale', String(fontScale ?? 1));
     root.setAttribute('data-high-contrast', highContrast ? 'true' : 'false');
@@ -526,7 +527,7 @@ export default function App() {
 
   const ownerModal = showDownloadModal ? (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={() => setShowDownloadModal(false)}
     >
       <div className="w-full max-w-3xl relative" onClick={(e) => e.stopPropagation()}>
@@ -534,7 +535,7 @@ export default function App() {
           type="button"
           onClick={() => setShowDownloadModal(false)}
           aria-label="Close downloads"
-          className="absolute top-4 end-4 z-10 min-h-[38px] min-w-[38px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors duration-150 ease-out"
+          className="absolute top-4 end-4 z-10 min-h-[38px] min-w-[38px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-slate-800 dark:text-slate-100 transition-colors duration-150 ease-out"
         >
           <X className="h-4 w-4" strokeWidth={1.75} />
         </button>
@@ -543,19 +544,31 @@ export default function App() {
     </div>
   ) : null;
 
+  const backdropNode = (
+    <LiquidGlassBackdrop
+      dark={resolvedDark}
+      accentPalette={accentPalette}
+      reducedMotion={reducedMotion}
+      highContrast={highContrast}
+    />
+  );
+
   if (!preferences.isOnboardingCompleted) {
     return (
       <>
-        <OnboardingFlow
-          initialPrefs={preferences}
-          onLiveLanguageChange={(nextLang: LanguageMode) =>
-            updatePreferences({ language: nextLang })
-          }
-          onComplete={(completedPrefs) => {
-            setAppState((prev) => ({ ...prev, preferences: completedPrefs }));
-            setIsLocked(false);
-          }}
-        />
+        {backdropNode}
+        <div className="relative z-10">
+          <OnboardingFlow
+            initialPrefs={preferences}
+            onLiveLanguageChange={(nextLang: LanguageMode) =>
+              updatePreferences({ language: nextLang })
+            }
+            onComplete={(completedPrefs) => {
+              setAppState((prev) => ({ ...prev, preferences: completedPrefs }));
+              setIsLocked(false);
+            }}
+          />
+        </div>
         {ownerModal}
       </>
     );
@@ -564,20 +577,23 @@ export default function App() {
   if (isLocked && preferences.pinEnabled && hasConfiguredPin(preferences)) {
     return (
       <>
-        <PinLockScreen
-          language={language}
-          preferences={preferences}
-          onUnlock={() => setIsLocked(false)}
-          onRecoverPin={(newPin) => {
-            const hashed = hashSecret(newPin);
-            updatePreferences({
-              pinEnabled: true,
-              pinCode: '',
-              pinHash: hashed.hash,
-              pinSalt: hashed.salt,
-            });
-          }}
-        />
+        {backdropNode}
+        <div className="relative z-10">
+          <PinLockScreen
+            language={language}
+            preferences={preferences}
+            onUnlock={() => setIsLocked(false)}
+            onRecoverPin={(newPin) => {
+              const hashed = hashSecret(newPin);
+              updatePreferences({
+                pinEnabled: true,
+                pinCode: '',
+                pinHash: hashed.hash,
+                pinSalt: hashed.salt,
+              });
+            }}
+          />
+        </div>
         {ownerModal}
       </>
     );
@@ -607,11 +623,13 @@ export default function App() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="humdam-ambient-bg min-h-screen w-full flex flex-col"
+      className="humdam-ambient-bg min-h-screen w-full flex flex-col relative"
     >
-      {/* Minimalist Top Bar */}
+      {backdropNode}
+
+      {/* Liquid Glass Floating Header */}
       <header className="sticky top-2.5 z-30 px-3 sm:px-6 pt-2.5">
-        <div className="liquid-glass-bar max-w-6xl mx-auto rounded-2xl min-h-[58px] px-3 sm:px-4 py-2 flex items-center justify-between gap-3">
+        <div className="liquid-glass-bar max-w-6xl mx-auto rounded-[24px] min-h-[58px] px-3 sm:px-4 py-2 flex items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={() => {
@@ -620,10 +638,10 @@ export default function App() {
               setActiveTab('home');
               handleSecretBrandTap();
             }}
-            className="flex items-center gap-2.5 text-slate-900 dark:text-slate-50 font-bold text-base sm:text-lg whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 text-[#0E0E12] dark:text-white font-bold text-base sm:text-lg whitespace-nowrap shrink-0"
           >
             <HumdamLogoBadge size="sm" />
-            <span className={isUrduHeader ? 'font-urdu text-lg leading-none' : 'font-latin'}>
+            <span className={isUrduHeader ? 'font-urdu text-lg leading-none' : 'font-latin tracking-tight'}>
               {isUrduHeader ? 'ہمدم' : 'Humdam'}
             </span>
           </button>
@@ -631,7 +649,7 @@ export default function App() {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1.5 text-sm font-semibold"
+            className="hidden md:flex items-center gap-1 p-1 rounded-full lg-pill-group text-sm font-semibold"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id && activeHub === null && legalSection === null;
@@ -644,10 +662,10 @@ export default function App() {
                     setActiveHub(null);
                     setActiveTab(item.id);
                   }}
-                  className={`min-h-[38px] px-3.5 rounded-lg transition-colors duration-150 ease-out whitespace-nowrap shrink-0 ${
+                  className={`min-h-[36px] px-4 rounded-full transition-all duration-150 ease-out whitespace-nowrap shrink-0 ${
                     active
                       ? 'humdam-accent-btn font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F]'
+                      : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                   }`}
                 >
                   {language === 'en' ? item.en : item.ur}
@@ -657,15 +675,15 @@ export default function App() {
           </nav>
 
           {/* Language, Theme & Settings Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#21252F] gap-0.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center p-1 rounded-full lg-pill-group gap-0.5">
               <button
                 type="button"
                 onClick={() => updatePreferences({ language: 'en' })}
-                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold transition-colors duration-150 ease-out whitespace-nowrap ${
+                className={`min-h-[30px] px-2.5 rounded-full text-[11px] font-semibold transition-all duration-150 ease-out whitespace-nowrap ${
                   language === 'en'
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
+                    : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
                 EN
@@ -673,40 +691,40 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => updatePreferences({ language: 'ur' })}
-                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold font-urdu transition-colors duration-150 ease-out whitespace-nowrap ${
+                className={`min-h-[30px] px-2.5 rounded-full text-[11px] font-semibold font-urdu transition-all duration-150 ease-out whitespace-nowrap ${
                   language === 'ur'
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
+                    : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
                 اردو
               </button>
             </div>
 
-            <div className="flex items-center p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#21252F] gap-0.5">
+            <div className="flex items-center p-1 rounded-full lg-pill-group gap-0.5">
               <button
                 type="button"
                 onClick={() => updatePreferences({ theme: 'light' })}
                 aria-label="Light theme"
-                className={`min-h-[30px] px-2 rounded-lg flex items-center justify-center transition-colors duration-150 ease-out ${
+                className={`min-h-[30px] px-2 rounded-full flex items-center justify-center transition-all duration-150 ease-out ${
                   !resolvedDark
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
+                    : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
-                <Sun className="h-4 w-4" strokeWidth={1.75} />
+                <Sun className="h-3.5 w-3.5" strokeWidth={1.9} />
               </button>
               <button
                 type="button"
                 onClick={() => updatePreferences({ theme: 'dark' })}
                 aria-label="Dark theme"
-                className={`min-h-[30px] px-2 rounded-lg flex items-center justify-center transition-colors duration-150 ease-out ${
+                className={`min-h-[30px] px-2 rounded-full flex items-center justify-center transition-all duration-150 ease-out ${
                   resolvedDark
                     ? 'humdam-accent-btn'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/5'
+                    : 'text-[#525260] dark:text-white/75 hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
-                <Moon className="h-4 w-4" strokeWidth={1.75} />
+                <Moon className="h-3.5 w-3.5" strokeWidth={1.9} />
               </button>
             </div>
 
@@ -722,10 +740,10 @@ export default function App() {
                 }
               }}
               aria-label={language === 'en' ? 'Settings' : 'ترتیبات'}
-              className={`min-h-[38px] min-w-[38px] rounded-lg flex items-center justify-center transition-colors duration-150 ease-out shrink-0 ${
+              className={`min-h-[38px] min-w-[38px] rounded-full flex items-center justify-center transition-all duration-150 ease-out shrink-0 ${
                 activeTab === 'settings' && legalSection === null
                   ? 'humdam-accent-btn'
-                  : 'bg-[#F1F5F9] dark:bg-[#21252F] text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-[#2A303C]'
+                  : 'liquid-glass-inset liquid-glass-inset-interactive text-[#0E0E12] dark:text-white'
               }`}
             >
               <Settings className="h-4 w-4" strokeWidth={1.75} />
@@ -736,13 +754,13 @@ export default function App() {
 
       {/* Friendly Notification Preview Banner */}
       {reminderBanner && (
-        <div className="max-w-3xl w-full mx-auto px-4 pt-4">
-          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3 border-[#1E293B]/35 dark:border-slate-600">
+        <div className="relative z-20 max-w-3xl w-full mx-auto px-4 pt-4">
+          <LiquidGlassCard className="p-4 flex items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
               <div className="space-y-0.5">
                 <p className="text-xs font-bold humdam-accent-text">{reminderBanner.title}</p>
-                <p className="text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
+                <p className="text-xs sm:text-sm font-medium text-[#0E0E12] dark:text-white">
                   {reminderBanner.body}
                 </p>
               </div>
@@ -751,7 +769,7 @@ export default function App() {
               type="button"
               onClick={() => setReminderBanner(null)}
               aria-label="Dismiss reminder"
-              className="min-h-[32px] min-w-[32px] rounded-lg flex items-center justify-center text-slate-500 hover:bg-[#F1F5F9] dark:hover:bg-[#21252F] transition-colors duration-150 ease-out"
+              className="min-h-[32px] min-w-[32px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#525260] dark:text-white/75 transition-colors duration-150 ease-out"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -759,7 +777,7 @@ export default function App() {
         </div>
       )}
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-32 md:pb-14">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-36 md:pb-16">
         {legalSection !== null ? (
           <LegalFeaturesView
             initialSection={legalSection}
@@ -959,15 +977,15 @@ export default function App() {
 
       {showQuickActionSheet && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setShowQuickActionSheet(false)}
         >
-          <LiquidGlassCard className="w-full sm:max-w-lg rounded-t-2xl rounded-b-none sm:rounded-2xl p-5 sm:p-6 space-y-4">
+          <LiquidGlassCard className="w-full sm:max-w-lg rounded-t-3xl rounded-b-none sm:rounded-3xl p-5 sm:p-6 space-y-4">
             <div className="space-y-4" onClick={(e) => e.stopPropagation()}>
               <div className="flex justify-center sm:hidden -mt-1">
                 <span
                   aria-hidden="true"
-                  className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600"
+                  className="h-1 w-10 rounded-full bg-black/20 dark:bg-white/25"
                 />
               </div>
 
@@ -975,10 +993,10 @@ export default function App() {
                 <div className="flex items-center gap-2.5">
                   <HumdamLogoBadge size="sm" />
                   <div className="space-y-0.5">
-                    <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-base font-bold text-[#0E0E12] dark:text-white">
                       {language === 'en' ? 'Quick Actions' : 'فوری عمل'}
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-[#525260] dark:text-white/65">
                       {language === 'en'
                         ? 'Jump straight to any offline companion tool'
                         : 'کسی بھی آف لائن سہولت پر فوراً جائیں'}
@@ -989,7 +1007,7 @@ export default function App() {
                   type="button"
                   onClick={() => setShowQuickActionSheet(false)}
                   aria-label="Close"
-                  className="min-h-[36px] min-w-[36px] rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#2A303C] transition-colors duration-150 ease-out"
+                  className="min-h-[36px] min-w-[36px] rounded-full liquid-glass-inset liquid-glass-inset-interactive flex items-center justify-center text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -1002,7 +1020,7 @@ export default function App() {
                     setActiveHub('mood_tracker');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <Smile className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Log Mood' : 'موڈ درج کریں'}</span>
@@ -1014,7 +1032,7 @@ export default function App() {
                     setActiveHub('daily_timeline');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <CalendarClock className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Daily Timeline' : 'ٹائم لائن'}</span>
@@ -1026,7 +1044,7 @@ export default function App() {
                     setActiveHub('smart_voice');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <Mic className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Voice Diary' : 'صوتی ڈائری'}</span>
@@ -1038,7 +1056,7 @@ export default function App() {
                     setActiveHub('weekly_report');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <BarChart3 className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Weekly Report' : 'ہفتہ وار رپورٹ'}</span>
@@ -1050,7 +1068,7 @@ export default function App() {
                     setActiveHub('trusted_contacts');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <PhoneCall className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Trusted Contacts' : 'قابلِ اعتماد رابطے'}</span>
@@ -1063,7 +1081,7 @@ export default function App() {
                     setActiveTab('exercises');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <Accessibility className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Start Exercise' : 'آسان مشق شروع کریں'}</span>
@@ -1077,7 +1095,7 @@ export default function App() {
                     setActiveTab('journal');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <BookHeart className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Write Diary' : 'ڈائری میں لکھیں'}</span>
@@ -1091,7 +1109,7 @@ export default function App() {
                     setActiveTab('capsules');
                     setShowQuickActionSheet(false);
                   }}
-                  className="min-h-[56px] p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#21252F] hover:bg-[#F1F5F9] dark:hover:bg-[#2A303C] flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors duration-150 ease-out"
+                  className="min-h-[56px] p-3 rounded-2xl liquid-glass-inset liquid-glass-inset-interactive flex items-center gap-2.5 text-start text-xs sm:text-sm font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   <Mail className="h-4 w-4 humdam-accent-text shrink-0" strokeWidth={1.75} />
                   <span className="leading-snug">{language === 'en' ? 'Future Letter' : 'مستقبل کے نام خط'}</span>
@@ -1126,18 +1144,18 @@ export default function App() {
 
       {/* Warm Notification Permission Explainer Modal (First Launch after Onboarding) */}
       {!preferences.notifPermissionPromptShown && !isLocked && (
-        <div className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <LiquidGlassCard className="p-6 space-y-4">
               <div className="flex items-start gap-3">
                 <Bell className="h-5 w-5 humdam-accent-text shrink-0 mt-0.5" strokeWidth={1.75} />
                 <div className="space-y-1">
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-lg font-bold text-[#0E0E12] dark:text-white">
                     {language === 'en'
                       ? 'Gentle Offline Check-Ins from Humdam'
                       : 'ہمدم کی پیاری آف لائن یاددہانیاں'}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#525260] dark:text-white/75 leading-relaxed">
                     {language === 'en'
                       ? 'Humdam can softly check how you are feeling in the Morning, Afternoon, Evening, and Night, plus gentle water & posture reminders — 100% offline with zero internet.'
                       : 'ہمدم صبح، دوپہر، شام اور رات کو آپ کا حال پوچھنے اور پانی و آرام کی پیاری یاددہانی بھیج سکتا ہے — مکمل طور پر آف لائن، بغیر کسی انٹرنیٹ کے۔'}
@@ -1148,7 +1166,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => updatePreferences({ notifPermissionPromptShown: true })}
-                  className="min-h-[40px] px-4 rounded-lg bg-[#F1F5F9] dark:bg-[#21252F] border border-[#E5E7EB] dark:border-[#262A34] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-150 ease-out"
+                  className="min-h-[40px] px-4 rounded-full liquid-glass-inset liquid-glass-inset-interactive text-xs font-semibold text-[#0E0E12] dark:text-white transition-colors duration-150 ease-out"
                 >
                   {language === 'en' ? 'Not Now' : 'ابھی نہیں'}
                 </button>
@@ -1164,7 +1182,7 @@ export default function App() {
                       }
                     }
                   }}
-                  className="min-h-[40px] px-4 rounded-lg humdam-accent-btn text-xs font-semibold"
+                  className="min-h-[40px] px-4 rounded-full humdam-accent-btn text-xs font-semibold"
                 >
                   {language === 'en' ? 'Continue & Allow' : 'جاری رکھیں اور اجازت دیں'}
                 </button>
@@ -1179,6 +1197,7 @@ export default function App() {
         <FloatingGlassNavBar
           items={floatingNavItems}
           activeId={activeHub ? 'home' : activeTab}
+          isRtl={isRtl}
           onSelect={(tab) => {
             setLegalSection(null);
             setActiveHub(null);
